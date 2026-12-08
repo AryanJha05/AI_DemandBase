@@ -3,36 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Invest in Your Intelligence — Interactive AI Learning Platform taking students from AI fundamentals to prompt engineering, coding agents, and production verification.">
-  <title>Invest in Your Intelligence — AI Learning Platform</title>
+  <meta name="description" content="Foundations to Agents — An original interactive AI learning studio taking students from AI fundamentals to prompt engineering, coding agents, and verified workflows.">
+  <title>Foundations to Agents — AI Learning Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="app-backdrop">
-    <div class="app-window" id="app-window">
+  <div class="canvas-shell">
+    <div class="studio-frame">
 
-      <!-- Mobile Compact Top Bar -->
-      <header class="mobile-topbar">
-        <div class="mobile-brand">
-          <span class="brand-mark-sm" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M5 4l14 4-6 4 6 8-14-4 5-5z"/>
+      <!-- Original Top Studio Bar -->
+      <header class="studio-header" id="top">
+        <a href="#top" class="studio-brand" data-view-jump="explore">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L4 8l8 5 8-5-8-5z"/>
+              <path d="M4 12.5l8 5 8-5"/>
+              <path d="M4 17l8 4.5 8-4.5"/>
             </svg>
           </span>
-          <strong>AI Studio</strong>
-        </div>
-        <div class="mobile-topbar-actions">
-          <span class="mobile-progress-pill" id="mobile-progress-pill">0 / 24</span>
-          <button type="button" class="icon-circle-btn" id="mobile-profile-btn" aria-label="Jump to learning activity">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
+          <span class="brand-meta">
+            <strong>Foundations to Agents</strong>
+            <small>AI Learning Studio</small>
+          </span>
+        </a>
+
+        <nav class="studio-nav" id="studio-nav" aria-label="Workspace views">
+          <button type="button" class="nav-tab is-active" data-view="explore">Explore Curriculum</button>
+          <button type="button" class="nav-tab" data-view="studio">Lesson Studio</button>
+          <button type="button" class="nav-tab" data-view="workbench">Practice Workbench</button>
+        </nav>
+
+        <div class="studio-status">
+          <button type="button" class="progress-badge" id="header-progress-btn" title="View learning progress">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="header-progress-text">0 / 24 Completed</span>
           </button>
-          <button type="button" class="icon-circle-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="left-sidebar" aria-label="Toggle navigation menu">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="studio-nav" aria-label="Toggle navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="4" y1="7" x2="20" y2="7"/>
               <line x1="4" y1="12" x2="20" y2="12"/>
               <line x1="4" y1="17" x2="20" y2="17"/>
@@ -41,541 +50,400 @@
         </div>
       </header>
 
-      <div class="dashboard-shell">
-        <!-- ==================== LEFT SIDEBAR ==================== -->
-        <aside class="left-sidebar" id="left-sidebar" aria-label="Primary platform navigation">
-          <div class="sidebar-top">
-            <a href="#top" class="brand-logo" aria-label="AI Learning Platform Home">
-              <svg viewBox="0 0 28 28" width="24" height="24" fill="currentColor" aria-hidden="true">
-                <path d="M6 4l16 5.5-7.5 4.8L22 24 6 18.2l6.2-6.1z"/>
-              </svg>
-            </a>
-            <button type="button" class="sidebar-btn has-badge" data-scroll-target="lesson-workspace" title="Jump to active lesson" aria-label="Active lesson updates">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-              <span class="notif-dot" aria-hidden="true"></span>
-            </button>
-          </div>
+      <main id="main-content" class="studio-body">
 
-          <nav class="sidebar-nav" aria-label="Dashboard sections">
-            <button type="button" class="sidebar-btn is-active" data-nav="dashboard" data-scroll-target="modules-section" title="Dashboard &amp; Modules" aria-label="Dashboard &amp; Modules">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>
-              </svg>
-              <span class="nav-label">Dashboard</span>
-            </button>
-
-            <button type="button" class="sidebar-btn" data-nav="roadmap" data-scroll-target="curriculum-accordion" title="Full 24-Lesson Curriculum" aria-label="Full 24-Lesson Curriculum">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="17" rx="3"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-              <span class="nav-label">Curriculum</span>
-            </button>
-
-            <button type="button" class="sidebar-btn" data-nav="lesson" data-scroll-target="lesson-workspace" title="Lesson Reader &amp; Quizzes" aria-label="Lesson Reader &amp; Quizzes">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22z"/>
-                <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5a2.5 2.5 0 0 1 2.5 2z"/>
-              </svg>
-              <span class="nav-label">Active Lesson</span>
-            </button>
-
-            <button type="button" class="sidebar-btn" data-nav="labs" data-scroll-target="practice-labs" title="Prompt Lab &amp; Verification" aria-label="Prompt Lab &amp; Verification">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7.5" height="7.5" rx="2"/>
-                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>
-                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/>
-                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
-              </svg>
-              <span class="nav-label">Practice Labs</span>
-            </button>
-          </nav>
-
-          <div class="sidebar-bottom">
-            <button type="button" class="sidebar-btn" id="sidebar-settings-btn" title="Settings &amp; Reset Progress" aria-label="Settings &amp; Reset Progress">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
-              </svg>
-              <span class="nav-label">Settings</span>
-            </button>
-            <button type="button" class="avatar-btn" data-scroll-target="right-panel" title="View Learner Profile" aria-label="View Learner Profile">
-              <span class="avatar-ring">
-                <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
-                  <rect width="40" height="40" rx="20" fill="#E6D5F7"/>
-                  <path d="M20 0h20v40H20z" fill="#FAD7DF"/>
-                  <circle cx="20" cy="15.5" r="6.5" fill="#1F2937"/>
-                  <path d="M8.5 36c1.5-6.8 6-10.5 11.5-10.5S30 29.2 31.5 36" fill="#1F2937"/>
-                </svg>
-              </span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- ==================== CENTER MAIN CONTENT ==================== -->
-        <main class="main-dashboard" id="main-content">
-          <div class="hero-header" id="top">
-            <div class="hero-title-wrap">
-              <h1>Invest in Your<br>Intelligence</h1>
-              <p class="hero-subtitle">
-                From AI first principles and prompt engineering to context engineering, coding agents, and verified production workflows — grounded in <em>Working with AI: Student Notes</em>.
+        <!-- ================================================================
+             VIEW 1: EXPLORE CURRICULUM (Discovery Hub + Track Cards + Catalog)
+             ================================================================ -->
+        <section class="workspace-view is-active" id="view-explore" aria-labelledby="explore-heading">
+          <!-- Welcome & Track Mastery Overview -->
+          <div class="overview-banner">
+            <div class="overview-copy">
+              <span class="eyebrow-pill">Progressive 24-Lesson Journey</span>
+              <h1 id="explore-heading">Learn Artificial Intelligence from First Principles to Agentic Engineering</h1>
+              <p class="overview-lead">
+                Discover core AI concepts, craft structured prompts, engineer complete project context, and collaborate safely with AI coding agents. Primary workflow concepts are grounded in <em>Working with AI: Student Notes</em>.
               </p>
+              <div class="overview-actions">
+                <button type="button" class="btn-solid" id="resume-lesson-btn">Resume Lesson 1</button>
+                <button type="button" class="btn-soft" id="open-workbench-btn">Open Practice Workbench</button>
+              </div>
             </div>
-            <div class="search-box">
-              <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7"/>
-                <line x1="16.5" y1="16.5" x2="21" y2="21"/>
-              </svg>
-              <label class="sr-only" for="module-search">Search AI learning modules</label>
-              <input type="search" id="module-search" placeholder="Search 24 AI lessons (e.g., Codex, tokens, prompt)..." autocomplete="off">
+
+            <aside class="mastery-card" aria-label="Course progress summary">
+              <div class="mastery-head">
+                <div>
+                  <span class="mastery-kicker">Your Mastery</span>
+                  <h2 class="mastery-percent" id="mastery-percent">0%</h2>
+                </div>
+                <button type="button" class="reset-link" id="reset-progress-btn">Reset Progress</button>
+              </div>
+              <div class="mastery-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-progressbar">
+                <div class="mastery-fill" id="mastery-fill"></div>
+              </div>
+              <p class="mastery-caption" id="mastery-caption">0 of 24 lessons completed · 0 quizzes solved</p>
+
+              <div class="track-meters">
+                <div class="track-meter">
+                  <div class="tm-top"><span>Beginner</span><strong id="beg-meter-text">0 / 7</strong></div>
+                  <div class="tm-bar"><span id="beg-meter-fill"></span></div>
+                </div>
+                <div class="track-meter">
+                  <div class="tm-top"><span>Intermediate</span><strong id="int-meter-text">0 / 8</strong></div>
+                  <div class="tm-bar"><span id="int-meter-fill"></span></div>
+                </div>
+                <div class="track-meter">
+                  <div class="tm-top"><span>Advanced</span><strong id="adv-meter-text">0 / 9</strong></div>
+                  <div class="tm-bar"><span id="adv-meter-fill"></span></div>
+                </div>
+              </div>
+
+              <div class="up-next-box" id="up-next-box">
+                <span class="up-next-label">Up Next</span>
+                <button type="button" class="up-next-btn" id="up-next-btn">1. Introduction to Artificial Intelligence &rarr;</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Three Learning Track Cards -->
+          <div class="tracks-row" role="group" aria-label="Filter by learning stage">
+            <button type="button" class="stage-card stage-mint" data-stage-filter="Beginner">
+              <div class="stage-top">
+                <span class="stage-badge">Stage 01 · Beginner</span>
+                <span class="stage-count" id="stage-beg-count">7 Lessons</span>
+              </div>
+              <h3>AI Foundations &amp; LLMs</h3>
+              <p>How AI works, history, types of AI, ML vs. Deep Learning, data, and token basics.</p>
+            </button>
+
+            <button type="button" class="stage-card stage-peach" data-stage-filter="Intermediate">
+              <div class="stage-top">
+                <span class="stage-badge">Stage 02 · Intermediate</span>
+                <span class="stage-count" id="stage-int-count">8 Lessons</span>
+              </div>
+              <h3>Prompt &amp; Context Engineering</h3>
+              <p>Six prompt components, First Chat alignment, Generative AI, and ChatGPT + Codex workflows.</p>
+            </button>
+
+            <button type="button" class="stage-card stage-lavender" data-stage-filter="Advanced">
+              <div class="stage-top">
+                <span class="stage-badge">Stage 03 · Advanced</span>
+                <span class="stage-count" id="stage-adv-count">9 Lessons</span>
+              </div>
+              <h3>Agents, Testing &amp; Production</h3>
+              <p>AGENTS.md, system architecture, token budgets, anti-hallucination rules, debugging &amp; security.</p>
+            </button>
+          </div>
+
+          <!-- Discovery Toolbar -->
+          <div class="discovery-toolbar">
+            <div class="category-row" role="group" aria-label="Filter modules by topic">
+              <button type="button" class="filter-pill is-active" data-cat="all">All Topics</button>
+              <button type="button" class="filter-pill" data-cat="AI Fundamentals">AI Fundamentals</button>
+              <button type="button" class="filter-pill" data-cat="Prompt Engineering">Prompt Engineering</button>
+              <button type="button" class="filter-pill" data-cat="Machine Learning">Machine Learning</button>
+              <button type="button" class="filter-pill" data-cat="Generative AI">Generative AI</button>
+              <button type="button" class="filter-pill" data-cat="AI Development">AI Development</button>
+              <button type="button" class="filter-pill" data-cat="Advanced AI">Advanced AI</button>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="level-select-group" role="group" aria-label="Level filter">
+                <button type="button" class="mini-level-btn is-active" data-level="all">All</button>
+                <button type="button" class="mini-level-btn" data-level="Beginner">Beginner</button>
+                <button type="button" class="mini-level-btn" data-level="Intermediate">Intermediate</button>
+                <button type="button" class="mini-level-btn" data-level="Advanced">Advanced</button>
+              </div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                </svg>
+                <label class="sr-only" for="catalog-search">Search AI lessons</label>
+                <input type="search" id="catalog-search" placeholder="Search topics, tools, or concepts..." autocomplete="off">
+              </div>
             </div>
           </div>
 
-          <!-- Horizontal Category Filter Pills -->
-          <div class="category-filters" role="group" aria-label="Filter modules by category" id="category-filters">
-            <button type="button" class="cat-pill is-active" data-category="all">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/>
-                  <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/>
-                </svg>
-              </span>
-              <span>All</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="AI Fundamentals">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v3.5l2.5 1.5"/>
-                </svg>
-              </span>
-              <span>AI Fundamentals</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="Prompt Engineering">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <path d="M4 6h12M4 10h8M4 14h10"/>
-                </svg>
-              </span>
-              <span>Prompt Engineering</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="Machine Learning">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <circle cx="5" cy="10" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="15" cy="14.5" r="2"/>
-                  <path d="M7 9l6-3M7 11l6 3"/>
-                </svg>
-              </span>
-              <span>Machine Learning</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="Generative AI">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/>
-                </svg>
-              </span>
-              <span>Generative AI</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="AI Development">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <path d="M7 6L3.5 10 7 14M13 6l3.5 4L13 14"/>
-                </svg>
-              </span>
-              <span>AI Development</span>
-            </button>
-            <button type="button" class="cat-pill" data-category="Advanced AI">
-              <span class="cat-icon">
-                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
-                  <path d="M10 3l6 3.5v7L10 17l-6-3.5v-7z"/>
-                </svg>
-              </span>
-              <span>Advanced AI</span>
-            </button>
+          <div class="catalog-meta">
+            <h2 id="catalog-title">All Learning Modules</h2>
+            <span class="catalog-count" id="catalog-count">24 modules</span>
           </div>
 
-          <!-- Popular Learning Modules -->
-          <section class="modules-section" id="modules-section" aria-labelledby="modules-heading">
-            <div class="section-bar">
+          <div class="catalog-grid" id="catalog-grid"></div>
+          <p class="empty-msg hidden" id="catalog-empty">No lessons match your filter. Try clearing the search or choosing "All Topics".</p>
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: FOCUSED LESSON STUDIO (Syllabus Drawer + Reading Pane)
+             ================================================================ -->
+        <section class="workspace-view" id="view-studio" aria-labelledby="studio-lesson-title" hidden>
+          <div class="studio-layout">
+            <!-- Collapsible Curriculum Syllabus -->
+            <aside class="syllabus-rail" aria-label="Lesson navigator">
+              <div class="syllabus-head">
+                <h2>Curriculum Syllabus</h2>
+                <button type="button" class="syllabus-toggle-btn" id="syllabus-toggle-btn" aria-expanded="true" aria-controls="syllabus-list">Hide</button>
+              </div>
+              <div class="syllabus-list" id="syllabus-list"></div>
+            </aside>
+
+            <!-- Focused Reading & Practice Canvas -->
+            <article class="lesson-reader" id="lesson-reader">
+              <div class="reader-topbar">
+                <div class="reader-crumbs">
+                  <button type="button" class="crumb-back" data-view-jump="explore">&larr; All Modules</button>
+                  <span class="crumb-sep" aria-hidden="true">/</span>
+                  <span id="reader-level-label">Beginner</span>
+                  <span class="crumb-sep" aria-hidden="true">/</span>
+                  <span id="reader-category-label">AI Fundamentals</span>
+                </div>
+                <div class="reader-controls">
+                  <span class="source-pill" id="reader-source-pill">Working with AI: Student Notes</span>
+                  <span class="duration-text" id="reader-time">8 min read</span>
+                  <button type="button" class="complete-btn" id="reader-complete-btn" aria-pressed="false">Mark as Completed</button>
+                </div>
+              </div>
+
+              <h1 class="reader-title" id="studio-lesson-title">1. Introduction to Artificial Intelligence</h1>
+              <p class="reader-lead" id="reader-lead"></p>
+
+              <!-- Core Concepts + Practical Example + Use Cases + Takeaways -->
+              <div class="reader-sections" id="reader-sections"></div>
+
+              <!-- Interactive Knowledge Check -->
+              <div class="knowledge-check" id="knowledge-check">
+                <div class="kc-header">
+                  <span class="kc-eyebrow">Knowledge Check</span>
+                  <span class="kc-status" id="kc-status">Not answered</span>
+                </div>
+                <p class="kc-question" id="kc-question"></p>
+                <div class="kc-options" id="kc-options"></div>
+                <p class="kc-feedback" id="kc-feedback" aria-live="polite"></p>
+              </div>
+
+              <!-- Previous / Next Lesson Navigation -->
+              <footer class="reader-pager">
+                <button type="button" class="pager-card" id="studio-prev-btn">
+                  <span class="pager-dir">&larr; Previous Lesson</span>
+                  <strong id="studio-prev-title">None</strong>
+                </button>
+                <button type="button" class="pager-card pager-next" id="studio-next-btn">
+                  <span class="pager-dir">Next Lesson &rarr;</span>
+                  <strong id="studio-next-title">2. History and Evolution of AI</strong>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: PRACTICE WORKBENCH (Labs, Blueprints, Classifier, Glossary)
+             ================================================================ -->
+        <section class="workspace-view" id="view-workbench" aria-labelledby="workbench-heading" hidden>
+          <div class="workbench-header">
+            <div>
+              <span class="eyebrow-pill">Hands-On Tools</span>
+              <h1 id="workbench-heading">Practice Workbench</h1>
+              <p>Experiment with the Six Components of a Good Prompt, inspect repository documentation blueprints, practice classifying AI claims, and review key terminology.</p>
+            </div>
+            <button type="button" class="btn-soft" data-view-jump="studio">Back to Active Lesson</button>
+          </div>
+
+          <div class="workbench-tabs" role="tablist" aria-label="Workbench tools">
+            <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" aria-controls="wb-prompt" id="wb-tab-prompt">6-Component Prompt Lab</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="wb-docs" id="wb-tab-docs">Project Docs Blueprints</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="wb-verify" id="wb-tab-verify">Fact vs. Assumption Lab</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="wb-checklist" id="wb-tab-checklist">18-Point Checklist</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" aria-controls="wb-glossary" id="wb-tab-glossary">AI Glossary</button>
+          </div>
+
+          <!-- Panel 1: 6-Component Prompt Lab -->
+          <div class="wb-panel is-active" role="tabpanel" id="wb-prompt" aria-labelledby="wb-tab-prompt">
+            <div class="wb-panel-head">
               <div>
-                <h2 id="modules-heading">Popular Learning Modules</h2>
-                <p class="section-caption" id="modules-caption">Showing 24 structured lessons across Beginner, Intermediate, and Advanced tracks.</p>
+                <h2>6-Component Prompt Builder</h2>
+                <p>Toggle <strong>Role, Task, Context, Constraints, Output Format, and Examples</strong> or switch workflow presets.</p>
               </div>
-              <div class="level-switch" role="group" aria-label="Filter by difficulty level">
-                <button type="button" class="level-chip is-active" data-level="all">All (24)</button>
-                <button type="button" class="level-chip" data-level="Beginner">Beginner (7)</button>
-                <button type="button" class="level-chip" data-level="Intermediate">Intermediate (8)</button>
-                <button type="button" class="level-chip" data-level="Advanced">Advanced (9)</button>
-              </div>
-            </div>
-
-            <div class="modules-grid" id="modules-grid"></div>
-            <p class="empty-banner hidden" id="modules-empty">No learning modules match that search or filter. Try clearing the search box or choosing "All".</p>
-          </section>
-
-          <!-- Active Lesson Reader & Quiz Workspace -->
-          <section class="lesson-workspace" id="lesson-workspace" aria-labelledby="active-lesson-title">
-            <div class="workspace-topbar">
-              <div class="workspace-badges">
-                <span class="pill-tag" id="active-level-badge">Beginner</span>
-                <span class="pill-tag pill-muted" id="active-category-badge">AI Fundamentals</span>
-                <span class="pill-tag pill-source" id="active-source-badge">Supplementary Curriculum</span>
-              </div>
-              <div class="workspace-actions">
-                <span class="lesson-time" id="active-lesson-time">8 min read</span>
-                <button type="button" class="btn-dark-pill" id="mark-complete-btn" aria-pressed="false">Mark as Completed</button>
+              <div class="preset-row">
+                <button type="button" class="preset-btn is-active" data-preset="codex">Codex Feature Task</button>
+                <button type="button" class="preset-btn" data-preset="firstchat">First Chat Prep</button>
+                <button type="button" class="preset-btn" data-preset="debug">Debug with Evidence</button>
               </div>
             </div>
-
-            <h2 class="workspace-title" id="active-lesson-title">1. Introduction to Artificial Intelligence</h2>
-            <p class="workspace-summary" id="active-lesson-summary"></p>
-
-            <!-- Expandable Lesson Sections -->
-            <div class="lesson-panels" id="lesson-panels"></div>
-
-            <!-- Interactive Knowledge Check for Active Lesson -->
-            <div class="lesson-quiz-card" id="lesson-quiz-card">
-              <div class="quiz-head">
-                <span class="quiz-eyebrow">Knowledge Check</span>
-                <span class="quiz-status-badge" id="active-quiz-status">Not answered</span>
+            <div class="prompt-builder-grid">
+              <div class="prompt-checks">
+                <label class="toggle-card"><input type="checkbox" data-part="role" checked><span><strong>1. Role</strong> — Senior engineer or mentor persona</span></label>
+                <label class="toggle-card"><input type="checkbox" data-part="task" checked><span><strong>2. Task</strong> — Single focused objective</span></label>
+                <label class="toggle-card"><input type="checkbox" data-part="context" checked><span><strong>3. Context</strong> — Docs, stack &amp; real files</span></label>
+                <label class="toggle-card"><input type="checkbox" data-part="constraints" checked><span><strong>4. Constraints</strong> — Minimal edits &amp; boundaries</span></label>
+                <label class="toggle-card"><input type="checkbox" data-part="format" checked><span><strong>5. Output Format</strong> — Diff summary &amp; test logs</span></label>
+                <label class="toggle-card"><input type="checkbox" data-part="examples" checked><span><strong>6. Examples</strong> — Acceptance criteria / dry run</span></label>
+                <div class="score-banner">
+                  <span>Prompt Completeness</span>
+                  <strong id="wb-prompt-score">6 / 6 (Engineered)</strong>
+                </div>
               </div>
-              <p class="quiz-prompt" id="active-quiz-question"></p>
-              <div class="quiz-choices" id="active-quiz-choices"></div>
-              <p class="quiz-feedback" id="active-quiz-feedback" aria-live="polite"></p>
-            </div>
-
-            <div class="lesson-pager">
-              <button type="button" class="pager-btn" id="prev-lesson-btn">&larr; Previous Lesson</button>
-              <span class="pager-position" id="pager-position">Lesson 1 of 24</span>
-              <button type="button" class="pager-btn pager-btn-primary" id="next-lesson-btn">Next Lesson &rarr;</button>
-            </div>
-          </section>
-
-          <!-- Interactive Practice Labs (Prompt Builder, Classifier, Checklist, Glossary) -->
-          <section class="practice-labs" id="practice-labs" aria-labelledby="labs-heading">
-            <div class="section-bar">
-              <div>
-                <h2 id="labs-heading">Interactive AI Practice Labs</h2>
-                <p class="section-caption">Apply the Six Components of a Prompt, Reliability Classification, and the 18-Point Assessment Checklist.</p>
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>Assembled Prompt</span>
+                  <button type="button" class="copy-btn" id="wb-copy-prompt">Copy Prompt</button>
+                </div>
+                <pre id="wb-prompt-preview"><code></code></pre>
               </div>
             </div>
-
-            <!-- Lab Tabs -->
-            <div class="lab-tabs" role="tablist" aria-label="Practice tools">
-              <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" aria-controls="lab-prompt" id="tab-prompt">6-Component Prompt Lab</button>
-              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-docs" id="tab-docs">Project Docs Blueprints</button>
-              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-verify" id="tab-verify">Fact vs. Assumption Lab</button>
-              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-checklist" id="tab-checklist">Pre-Submission Checklist</button>
-            </div>
-
-            <!-- Tab 1: Prompt Builder -->
-            <div class="lab-panel is-active" role="tabpanel" id="lab-prompt" aria-labelledby="tab-prompt">
-              <div class="lab-subhead">
-                <p>Toggle the six prompt components (<strong>Role, Task, Context, Constraints, Output Format, Examples</strong>) or load a workflow preset.</p>
-                <div class="preset-group">
-                  <button type="button" class="preset-chip is-active" data-preset="codex">Codex Feature Task</button>
-                  <button type="button" class="preset-chip" data-preset="firstchat">First Chat Prep</button>
-                  <button type="button" class="preset-chip" data-preset="debug">Debug with Evidence</button>
-                </div>
-              </div>
-              <div class="prompt-lab-grid">
-                <div class="prompt-toggles">
-                  <label class="check-tile"><input type="checkbox" data-part="role" checked><span><strong>1. Role</strong> — Senior engineer / mentor persona</span></label>
-                  <label class="check-tile"><input type="checkbox" data-part="task" checked><span><strong>2. Task</strong> — Single focused objective</span></label>
-                  <label class="check-tile"><input type="checkbox" data-part="context" checked><span><strong>3. Context</strong> — Stack, docs &amp; real files</span></label>
-                  <label class="check-tile"><input type="checkbox" data-part="constraints" checked><span><strong>4. Constraints</strong> — No assumptions or scope creep</span></label>
-                  <label class="check-tile"><input type="checkbox" data-part="format" checked><span><strong>5. Output Format</strong> — Diffs, complexity &amp; report</span></label>
-                  <label class="check-tile"><input type="checkbox" data-part="examples" checked><span><strong>6. Examples</strong> — Acceptance criteria / dry run</span></label>
-                  <div class="prompt-score-box">
-                    <span>Prompt Completeness</span>
-                    <strong id="prompt-score-label">6 / 6 (Engineered)</strong>
-                  </div>
-                </div>
-                <div class="code-preview-card">
-                  <div class="code-preview-head">
-                    <span>Assembled Prompt</span>
-                    <button type="button" class="copy-pill" data-copy-id="prompt-output">Copy Prompt</button>
-                  </div>
-                  <pre id="prompt-output"><code></code></pre>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 2: Project Docs Blueprints -->
-            <div class="lab-panel" role="tabpanel" id="lab-docs" aria-labelledby="tab-docs" hidden>
-              <p>From <em>Working with AI: Student Notes</em> — create these four files before coding so AI agents never have to rediscover or guess project rules.</p>
-              <div class="docs-grid">
-                <div class="doc-card">
-                  <div class="doc-card-head">
-                    <strong>README.md</strong>
-                    <span class="doc-badge">Essential</span>
-                  </div>
-                  <p>12 verified sections: Overview, Problem, Features, Tech Stack, Prerequisites, Installation, Env Vars, Running, API Overview, DB Overview, Conventions, Current Status.</p>
-                  <small>Rule: Only verified facts, never unverified AI suggestions.</small>
-                </div>
-                <div class="doc-card">
-                  <div class="doc-card-head">
-                    <strong>architecture.md</strong>
-                    <span class="doc-badge">Essential</span>
-                  </div>
-                  <p>Documents high-level architecture, exact folder tree, and Architectural Decisions (Decision, Reason, Alternatives, Trade-offs) to keep agents consistent.</p>
-                  <small>Prevents Codex from introducing unapproved libraries.</small>
-                </div>
-                <div class="doc-card">
-                  <div class="doc-card-head">
-                    <strong>AGENTS.md</strong>
-                    <span class="doc-badge">Recommended</span>
-                  </div>
-                  <p>Repository-level rules read by Codex before any work (not an executable <code>agent.py</code>). Verify by asking: <em>"Summarize the current instructions."</em></p>
-                  <small>Eliminates repeating rules across 30+ tasks.</small>
-                </div>
-                <div class="doc-card">
-                  <div class="doc-card-head">
-                    <strong>description.md / docs/tasks/</strong>
-                    <span class="doc-badge">Most Important</span>
-                  </div>
-                  <p>Individual task specifications with Objective, Requirements, Technical Constraints, Expected Files, Acceptance Criteria, and explicit <strong>Out of Scope</strong>.</p>
-                  <small>Stops AI from guessing boundaries.</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 3: Fact vs Assumption Classifier -->
-            <div class="lab-panel" role="tabpanel" id="lab-verify" aria-labelledby="tab-verify" hidden>
-              <p>Practice Anti-Hallucination Rule 2 from the PDF: classify each statement as <strong>Verified</strong>, <strong>Assumption</strong>, <strong>Recommendation</strong>, or <strong>Unknown</strong>.</p>
-              <div class="classifier-list" id="classifier-list">
-                <div class="classifier-item" data-expected="verified">
-                  <span>"I inspected <code>package.json</code> and confirmed Express 4.18 is installed."</span>
-                  <select aria-label="Classify statement 1">
-                    <option value="">Select label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-item" data-expected="assumption">
-                  <span>"Users probably authenticate with email and password rather than OAuth."</span>
-                  <select aria-label="Classify statement 2">
-                    <option value="">Select label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-item" data-expected="recommendation">
-                  <span>"We could add rate-limiting middleware on <code>/api/login</code>."</span>
-                  <select aria-label="Classify statement 3">
-                    <option value="">Select label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-item" data-expected="unknown">
-                  <span>"The specification does not mention whether refresh tokens are required."</span>
-                  <select aria-label="Classify statement 4">
-                    <option value="">Select label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-              </div>
-              <div class="classifier-footer">
-                <button type="button" class="btn-dark-pill" id="verify-claims-btn">Check Classifications</button>
-                <span class="classifier-msg" id="classifier-msg" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <!-- Tab 4: Pre-Submission Checklist -->
-            <div class="lab-panel" role="tabpanel" id="lab-checklist" aria-labelledby="tab-checklist" hidden>
-              <div class="checklist-topbar">
-                <span>Part 11 Final Assessment Checklist — saved in localStorage</span>
-                <strong id="checklist-badge">0 / 18 Verified</strong>
-              </div>
-              <div class="checklist-grid" id="checklist-grid">
-                <div class="check-group">
-                  <h4>1. Before Starting</h4>
-                  <label><input type="checkbox" data-chk="c1"> Dedicated planning conversation created</label>
-                  <label><input type="checkbox" data-chk="c2"> Full requirements &amp; constraints shared</label>
-                  <label><input type="checkbox" data-chk="c3"> Senior engineer AI role &amp; gaps clarified</label>
-                </div>
-                <div class="check-group">
-                  <h4>2. Project Setup</h4>
-                  <label><input type="checkbox" data-chk="c4"> Repository inspected read-only first</label>
-                  <label><input type="checkbox" data-chk="c5"> <code>README.md</code>, <code>architecture.md</code> &amp; <code>AGENTS.md</code> ready</label>
-                  <label><input type="checkbox" data-chk="c6"> Git checkpoints &amp; <code>.env</code> secrets isolated</label>
-                </div>
-                <div class="check-group">
-                  <h4>3. Before Each Feature</h4>
-                  <label><input type="checkbox" data-chk="c7"> Feature split into a small task spec</label>
-                  <label><input type="checkbox" data-chk="c8"> Acceptance criteria &amp; out-of-scope defined</label>
-                  <label><input type="checkbox" data-chk="c9"> Focused Codex prompt &amp; plan reviewed</label>
-                </div>
-                <div class="check-group">
-                  <h4>4. During Implementation</h4>
-                  <label><input type="checkbox" data-chk="c10"> Agent inspected files before editing</label>
-                  <label><input type="checkbox" data-chk="c11"> Existing conventions kept; minimal diff only</label>
-                  <label><input type="checkbox" data-chk="c12"> Diff inspected &amp; relevant tests executed</label>
-                </div>
-                <div class="check-group">
-                  <h4>5. After Implementation</h4>
-                  <label><input type="checkbox" data-chk="c13"> Output checked against requirements &amp; logs</label>
-                  <label><input type="checkbox" data-chk="c14"> Issues fixed &amp; documentation updated</label>
-                  <label><input type="checkbox" data-chk="c15"> Verified changes committed cleanly</label>
-                </div>
-                <div class="check-group">
-                  <h4>6. Before Submission</h4>
-                  <label><input type="checkbox" data-chk="c16"> Full app &amp; test suite run cleanly</label>
-                  <label><input type="checkbox" data-chk="c17"> Security, auth &amp; error handling checked</label>
-                  <label><input type="checkbox" data-chk="c18"> You can explain every key code path yourself</label>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Complete 24-Lesson Progressive Roadmap Directory -->
-          <section class="curriculum-accordion" id="curriculum-accordion" aria-labelledby="roadmap-heading">
-            <div class="section-bar">
-              <div>
-                <h2 id="roadmap-heading">Complete 24-Lesson Roadmap</h2>
-                <p class="section-caption">Click any lesson to expand its objectives or load it directly into the Active Lesson Reader above.</p>
-              </div>
-            </div>
-            <div class="roadmap-tracks" id="roadmap-tracks"></div>
-          </section>
-        </main>
-
-        <!-- ==================== RIGHT PROFILE & ACTIVITY PANEL ==================== -->
-        <aside class="right-panel" id="right-panel" aria-label="Student profile and learning activity">
-          <div class="right-top-actions">
-            <button type="button" class="plain-icon-btn" id="notif-toggle-btn" title="Learning notifications" aria-label="Learning notifications">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-              </svg>
-            </button>
-            <button type="button" class="plain-icon-btn" id="panel-settings-btn" title="Profile &amp; progress settings" aria-label="Profile &amp; progress settings">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
-              </svg>
-            </button>
           </div>
 
-          <!-- Profile Identity -->
-          <div class="profile-card">
-            <div class="profile-avatar" aria-hidden="true">
-              <svg viewBox="0 0 88 88" width="78" height="78">
-                <rect width="88" height="88" rx="44" fill="#D9CCF5"/>
-                <path d="M44 0h44v88H44z" fill="#F4C7D2"/>
-                <circle cx="44" cy="34" r="14" fill="#1F2937"/>
-                <path d="M19 80c3-14.5 12.5-22 25-22s22 7.5 25 22" fill="#1F2937"/>
-              </svg>
+          <!-- Panel 2: Project Docs Blueprints -->
+          <div class="wb-panel" role="tabpanel" id="wb-docs" aria-labelledby="wb-tab-docs" hidden>
+            <h2>Essential Pre-Coding Files (Student Notes)</h2>
+            <p>Give each file one clear responsibility so AI coding agents understand your repository before writing a single line.</p>
+            <div class="blueprint-grid">
+              <div class="blueprint-card pastel-mint">
+                <div class="bp-head"><strong>README.md</strong><span>Essential</span></div>
+                <p>Project knowledge &amp; setup guide: overview, problem, features, tech stack, prerequisites, installation, env vars, running commands, API &amp; DB overviews, conventions, and status.</p>
+                <small>Rule: Must contain verified facts, never unverified AI suggestions.</small>
+              </div>
+              <div class="blueprint-card pastel-peach">
+                <div class="bp-head"><strong>architecture.md</strong><span>Essential</span></div>
+                <p>Technical design: high-level architecture, folder tree, and Architectural Decisions recording Decision, Reason, Alternatives, and Trade-offs.</p>
+                <small>Keeps agents from introducing conflicting libraries or state tools.</small>
+              </div>
+              <div class="blueprint-card pastel-lavender">
+                <div class="bp-head"><strong>AGENTS.md</strong><span>Recommended</span></div>
+                <p>Repository-root coding rules read by Codex before any task (not an executable <code>agent.py</code>). Verify loading by asking: <em>"Summarize the current instructions."</em></p>
+                <small>Saves repeating rules across dozens of tasks.</small>
+              </div>
+              <div class="blueprint-card pastel-yellow">
+                <div class="bp-head"><strong>description.md / docs/tasks/</strong><span>Most Important</span></div>
+                <p>Task-level specifications: Objective, Requirements, Technical Constraints, Expected Files, Acceptance Criteria, and explicit <strong>Out of Scope</strong>.</p>
+                <small>Narrows AI decisions so it never guesses boundaries.</small>
+              </div>
             </div>
-            <h2 class="profile-name" id="profile-name">Alex Morgan</h2>
-            <p class="profile-role">AI Engineering Student</p>
           </div>
 
-          <!-- Streak & Overall Course Progress Pill -->
-          <div class="streak-pill-card">
-            <div class="streak-left">
-              <span class="streak-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>
+          <!-- Panel 3: Fact vs Assumption Classifier -->
+          <div class="wb-panel" role="tabpanel" id="wb-verify" aria-labelledby="wb-tab-verify" hidden>
+            <h2>Fact vs. Assumption Lab (Anti-Hallucination Rule 2)</h2>
+            <p>Classify each statement as <strong>Verified</strong>, <strong>Assumption</strong>, <strong>Recommendation</strong>, or <strong>Unknown</strong> so suggestions aren't mistaken for requirements.</p>
+            <div class="classifier-stack" id="wb-classifier-list">
+              <div class="classifier-row" data-expected="verified">
+                <span>"I inspected <code>package.json</code> and confirmed Express 4.18 is listed."</span>
+                <select aria-label="Classify statement 1">
+                  <option value="">Choose label...</option>
+                  <option value="verified">Verified</option>
+                  <option value="assumption">Assumption</option>
+                  <option value="recommendation">Recommendation</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </div>
+              <div class="classifier-row" data-expected="assumption">
+                <span>"Users probably log in with email and password instead of phone OTP."</span>
+                <select aria-label="Classify statement 2">
+                  <option value="">Choose label...</option>
+                  <option value="verified">Verified</option>
+                  <option value="assumption">Assumption</option>
+                  <option value="recommendation">Recommendation</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </div>
+              <div class="classifier-row" data-expected="recommendation">
+                <span>"Consider adding rate limiting on <code>/api/login</code> to block brute-force attacks."</span>
+                <select aria-label="Classify statement 3">
+                  <option value="">Choose label...</option>
+                  <option value="verified">Verified</option>
+                  <option value="assumption">Assumption</option>
+                  <option value="recommendation">Recommendation</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </div>
+              <div class="classifier-row" data-expected="unknown">
+                <span>"The client brief does not state whether password reset emails are required."</span>
+                <select aria-label="Classify statement 4">
+                  <option value="">Choose label...</option>
+                  <option value="verified">Verified</option>
+                  <option value="assumption">Assumption</option>
+                  <option value="recommendation">Recommendation</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </div>
+            </div>
+            <div class="classifier-actions">
+              <button type="button" class="btn-solid" id="wb-check-claims">Check Classifications</button>
+              <span class="classifier-feedback" id="wb-claim-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Panel 4: 18-Point Checklist -->
+          <div class="wb-panel" role="tabpanel" id="wb-checklist" aria-labelledby="wb-tab-checklist" hidden>
+            <div class="wb-panel-head">
+              <div>
+                <h2>Final Assessment Checklist (Part 11)</h2>
+                <p>Verify every stage of an AI-assisted software build before submitting.</p>
+              </div>
+              <span class="checklist-counter" id="wb-checklist-counter">0 / 18 Verified</span>
+            </div>
+            <div class="checklist-columns" id="wb-checklist-grid">
+              <div class="cl-card">
+                <h3>1. Before Starting</h3>
+                <label><input type="checkbox" data-chk="c1"> Dedicated planning chat created</label>
+                <label><input type="checkbox" data-chk="c2"> Complete requirements &amp; constraints shared</label>
+                <label><input type="checkbox" data-chk="c3"> Senior engineer AI role &amp; gaps clarified</label>
+              </div>
+              <div class="cl-card">
+                <h3>2. Project Setup</h3>
+                <label><input type="checkbox" data-chk="c4"> Repository inspected read-only first</label>
+                <label><input type="checkbox" data-chk="c5"> <code>README.md</code>, <code>architecture.md</code>, <code>AGENTS.md</code> ready</label>
+                <label><input type="checkbox" data-chk="c6"> Git checkpoints &amp; <code>.env</code> hygiene configured</label>
+              </div>
+              <div class="cl-card">
+                <h3>3. Before Each Feature</h3>
+                <label><input type="checkbox" data-chk="c7"> Feature split into a small task spec</label>
+                <label><input type="checkbox" data-chk="c8"> Acceptance criteria &amp; out-of-scope defined</label>
+                <label><input type="checkbox" data-chk="c9"> Focused Codex prompt &amp; plan reviewed</label>
+              </div>
+              <div class="cl-card">
+                <h3>4. During Implementation</h3>
+                <label><input type="checkbox" data-chk="c10"> Agent inspected files before editing</label>
+                <label><input type="checkbox" data-chk="c11"> Existing conventions kept; minimal diff only</label>
+                <label><input type="checkbox" data-chk="c12"> Git diff inspected &amp; tests executed</label>
+              </div>
+              <div class="cl-card">
+                <h3>5. After Implementation</h3>
+                <label><input type="checkbox" data-chk="c13"> Output checked against requirements &amp; logs</label>
+                <label><input type="checkbox" data-chk="c14"> Issues fixed &amp; docs/decisions updated</label>
+                <label><input type="checkbox" data-chk="c15"> Verified changes committed cleanly</label>
+              </div>
+              <div class="cl-card">
+                <h3>6. Before Submission</h3>
+                <label><input type="checkbox" data-chk="c16"> Full application &amp; test suite run cleanly</label>
+                <label><input type="checkbox" data-chk="c17"> Security, auth &amp; error handling verified</label>
+                <label><input type="checkbox" data-chk="c18"> You can explain every important code path</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: Searchable Glossary -->
+          <div class="wb-panel" role="tabpanel" id="wb-glossary" aria-labelledby="wb-tab-glossary" hidden>
+            <div class="wb-panel-head">
+              <div>
+                <h2>AI &amp; Engineering Glossary</h2>
+                <p>Core AI vocabulary paired with the terms from <em>Working with AI: Student Notes</em>.</p>
+              </div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21"/>
                 </svg>
-              </span>
-              <div>
-                <strong id="streak-text">7-Day Streak</strong>
-                <small id="overall-progress-text">0 / 24 lessons (0%)</small>
+                <label class="sr-only" for="glossary-search">Filter glossary terms</label>
+                <input type="search" id="glossary-search" placeholder="Filter glossary terms..." autocomplete="off">
               </div>
             </div>
-            <div class="mini-avatars" aria-hidden="true">
-              <span class="mini-dot dot-pink">A</span>
-              <span class="mini-dot dot-mint">K</span>
-              <span class="mini-dot dot-lav">R</span>
-            </div>
+            <div class="glossary-grid" id="glossary-grid"></div>
           </div>
+        </section>
 
-          <!-- Overall Progress Bar -->
-          <div class="overall-meter-card">
-            <div class="meter-row">
-              <span>Course Progress</span>
-              <strong id="overall-percent-label">0%</strong>
-            </div>
-            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
-              <div class="meter-fill" id="overall-meter-fill"></div>
-            </div>
-            <div class="level-mini-stats">
-              <span>Beg: <strong id="beg-progress">0/7</strong></span>
-              <span>Int: <strong id="int-progress">0/8</strong></span>
-              <span>Adv: <strong id="adv-progress">0/9</strong></span>
-            </div>
-          </div>
-
-          <!-- Activity Card with Stacked Pastel Capsule Chart -->
-          <div class="activity-card">
-            <div class="activity-head">
-              <span class="activity-title">Activity</span>
-              <button type="button" class="period-toggle" id="period-toggle" aria-label="Switch activity timeframe">
-                <span id="period-label">Month</span>
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M4 6l4 4 4-4"/>
-                </svg>
-              </button>
-            </div>
-            <div class="activity-metric-row">
-              <strong class="activity-hours" id="activity-hours">3.5h</strong>
-              <span class="result-badge" id="activity-badge">Great result!</span>
-            </div>
-            <div class="capsule-chart" id="activity-chart" role="img" aria-label="Learning activity chart"></div>
-          </div>
-
-          <!-- Currently Learning (My Courses) -->
-          <div class="my-courses-block">
-            <div class="block-head">
-              <h3>Currently Learning</h3>
-              <span class="quiz-pill" id="quizzes-passed-pill">0 Quizzes</span>
-            </div>
-            <div class="my-courses-list" id="currently-learning-list"></div>
-          </div>
-
-          <!-- Recently Accessed -->
-          <div class="recent-block">
-            <h3>Recently Accessed</h3>
-            <ul class="recent-list" id="recent-lessons-list"></ul>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings / Reset Modal -->
-  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="settings-modal-title">Learning Preferences</h3>
-        <button type="button" class="plain-icon-btn" id="close-modal-btn" aria-label="Close settings">&times;</button>
-      </div>
-      <div class="modal-body">
-        <label class="modal-field">
-          <span>Student Display Name</span>
-          <input type="text" id="student-name-input" value="Alex Morgan" maxlength="32">
-        </label>
-        <p class="modal-note">All lesson completions, quiz answers, activity updates, and checklist items are saved locally in your browser.</p>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline-danger" id="reset-all-btn">Reset All Progress</button>
-        <button type="button" class="btn-dark-pill" id="save-settings-btn">Save</button>
-      </div>
+      </main>
     </div>
   </div>
 
