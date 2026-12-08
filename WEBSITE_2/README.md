@@ -1,0 +1,76 @@
+# MarketPulse — AI-Powered B2B Sales & Marketing Intelligence Platform
+
+Full-stack MERN application built from `PROJECT DOCUMENTATION.docx.pdf` (inspired by Demandbase — Account-Based Marketing and Go-to-Market Platform), centered on a Jewellery ERP software B2B sales workflow.
+
+## Technology Stack
+- **Frontend:** React 18, Vite, React Router v6, Axios, Recharts, Socket.IO Client, Lucide Icons
+- **Backend:** Node.js, Express.js, Mongoose, JWT, bcryptjs, express-validator, Helmet, express-rate-limit, Multer, Socket.IO
+- **Database:** MongoDB (local or MongoDB Atlas)
+
+## Directory Structure
+```
+WEBSITE_2/
+├── backend/
+│   ├── config/        # Environment & MongoDB connection
+│   ├── controllers/   # Request handlers (Auth, Users, Companies, Contacts, Leads, Activities, Campaigns, Tasks, Notifications, Analytics, AI)
+│   ├── middleware/    # JWT protect, RBAC authorize, ObjectId validation, error handling
+│   ├── models/        # 9 Mongoose schemas (Users, Companies, Contacts, Leads, Activities, Campaigns, CampaignAccounts, Tasks, Notifications)
+│   ├── routes/        # RESTful API route definitions
+│   ├── services/      # Intent scoring engine, Socket.IO notifications, campaign matcher, AI extensions
+│   ├── tests/         # Node test runner + Supertest integration suite
+│   ├── utils/         # ApiError, asyncHandler, domain constants
+│   ├── app.js         # Express app configuration
+│   ├── server.js      # HTTP + Socket.IO entrypoint
+│   └── seed.js        # Database seed script
+├── frontend/
+│   └── src/
+│       ├── api/       # Axios client with JWT interceptor
+│       ├── components/# ProtectedRoute, AppLayout, Modal, IntentBadge, Pagination, StateBlocks
+│       ├── context/   # AuthContext, NotificationContext (Socket.IO)
+│       ├── pages/     # 13 application pages + Module 4 Demo Jewellery ERP Website (/demo-site)
+│       └── styles/    # Responsive B2B SaaS CSS design system
+├── docs/              # Database Design & API Documentation
+└── postman/           # MarketPulse.postman_collection.json
+```
+
+## Quick Start (Local Development)
+
+### 1. Prerequisites
+- Node.js `>= 18`
+- MongoDB running locally on `mongodb://127.0.0.1:27017` (or MongoDB Atlas URI)
+
+### 2. Configure Environment Variables
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+Update `JWT_SECRET` and `MONGODB_URI` in `backend/.env` before running in production.
+
+### 3. Install Dependencies & Seed MongoDB
+```bash
+cd backend && npm install && npm run seed
+cd ../frontend && npm install
+```
+
+### 4. Run Backend & Frontend
+Terminal 1 (Backend API + Socket.IO on port `5000`):
+```bash
+cd backend && npm run dev
+```
+Terminal 2 (React Frontend on port `5173`):
+```bash
+cd frontend && npm run dev
+```
+Open `http://localhost:5173` (or visit `http://localhost:5173/demo-site` for the Module 4 SwarnaERP Demo Website).
+
+### Seeded Evaluation Accounts (`Password@123` for all)
+- **Admin:** `admin@marketpulse.dev`
+- **Sales Manager:** `salesmanager@marketpulse.dev`
+- **Sales Representative:** `salesrep@marketpulse.dev`
+- **Marketing Manager:** `marketing@marketpulse.dev`
+
+## Automated Tests
+```bash
+cd backend && npm test
+cd ../frontend && npm run build
+```
