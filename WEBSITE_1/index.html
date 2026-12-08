@@ -3,1673 +3,581 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A structured, progressive guide to Artificial Intelligence — from AI fundamentals and prompt engineering to context engineering, coding agents, and production verification.">
-  <title>Working with AI — From Fundamentals to Agentic Engineering</title>
+  <meta name="description" content="Invest in Your Intelligence — Interactive AI Learning Platform taking students from AI fundamentals to prompt engineering, coding agents, and production verification.">
+  <title>Invest in Your Intelligence — AI Learning Platform</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Working with AI Home">
-        <span class="brand-mark" aria-hidden="true">AI</span>
-        <span class="brand-text">
-          <strong>Working with AI</strong>
-          <small>Beginner to Advanced</small>
-        </span>
-      </a>
+  <div class="app-backdrop">
+    <div class="app-window" id="app-window">
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a href="#roadmap">Roadmap</a></li>
-          <li><a href="#beginner">Beginner</a></li>
-          <li><a href="#intermediate">Intermediate</a></li>
-          <li><a href="#advanced">Advanced</a></li>
-          <li><a href="#glossary">Glossary</a></li>
-          <li><a href="#assessment">Final Check</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <div class="header-progress" aria-live="polite" title="Completed lessons">
-          <span class="progress-dot" aria-hidden="true"></span>
-          <span id="header-progress-text">0 / 12 Done</span>
+      <!-- Mobile Compact Top Bar -->
+      <header class="mobile-topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M5 4l14 4-6 4 6 8-14-4 5-5z"/>
+            </svg>
+          </span>
+          <strong>AI Studio</strong>
         </div>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Structured AI Curriculum</p>
-          <h1 id="hero-title">Learn Artificial Intelligence from First Principles to Agentic Engineering</h1>
-          <p class="lead">
-            A practical, progressive course that moves beyond one-off prompting. Start with how AI works, master the six components of a strong prompt, engineer full project context, and collaborate safely with AI coding agents.
-          </p>
-          <blockquote class="core-principle">
-            <strong>Core Principle:</strong> Make the AI understand the project before you ask it to implement anything.
-          </blockquote>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#lesson-1">Start Lesson 1</a>
-            <a class="btn btn-secondary" href="#prompt-lab">Try Prompt Lab</a>
-            <a class="btn btn-ghost" href="#roadmap">View All 12 Modules</a>
-          </div>
+        <div class="mobile-topbar-actions">
+          <span class="mobile-progress-pill" id="mobile-progress-pill">0 / 24</span>
+          <button type="button" class="icon-circle-btn" id="mobile-profile-btn" aria-label="Jump to learning activity">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-circle-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="left-sidebar" aria-label="Toggle navigation menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
         </div>
+      </header>
 
-        <aside class="hero-panel" aria-label="Course progress overview">
-          <div class="panel-header">
-            <span class="panel-label">Your Learning Progress</span>
-            <span class="panel-percent" id="overall-percent">0%</span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
-            <div class="progress-fill" id="overall-progress-fill"></div>
-          </div>
-          <p class="panel-summary" id="overall-summary">0 of 12 lessons completed. Select any module below or mark lessons complete as you study.</p>
-
-          <div class="track-stats">
-            <div class="track-stat">
-              <span class="track-badge badge-beginner">Beginner</span>
-              <span class="track-count" id="beginner-count">0 / 4</span>
-            </div>
-            <div class="track-stat">
-              <span class="track-badge badge-intermediate">Intermediate</span>
-              <span class="track-count" id="intermediate-count">0 / 3</span>
-            </div>
-            <div class="track-stat">
-              <span class="track-badge badge-advanced">Advanced</span>
-              <span class="track-count" id="advanced-count">0 / 5</span>
-            </div>
+      <div class="dashboard-shell">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="left-sidebar" id="left-sidebar" aria-label="Primary platform navigation">
+          <div class="sidebar-top">
+            <a href="#top" class="brand-logo" aria-label="AI Learning Platform Home">
+              <svg viewBox="0 0 28 28" width="24" height="24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4l16 5.5-7.5 4.8L22 24 6 18.2l6.2-6.1z"/>
+              </svg>
+            </a>
+            <button type="button" class="sidebar-btn has-badge" data-scroll-target="lesson-workspace" title="Jump to active lesson" aria-label="Active lesson updates">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
           </div>
 
-          <div class="panel-footer">
-            <span class="quiz-score-label">Quizzes Answered: <strong id="quiz-score-summary">0 / 12</strong></span>
-            <button type="button" class="link-btn" id="reset-progress-btn">Reset Progress</button>
+          <nav class="sidebar-nav" aria-label="Dashboard sections">
+            <button type="button" class="sidebar-btn is-active" data-nav="dashboard" data-scroll-target="modules-section" title="Dashboard &amp; Modules" aria-label="Dashboard &amp; Modules">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>
+              </svg>
+              <span class="nav-label">Dashboard</span>
+            </button>
+
+            <button type="button" class="sidebar-btn" data-nav="roadmap" data-scroll-target="curriculum-accordion" title="Full 24-Lesson Curriculum" aria-label="Full 24-Lesson Curriculum">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="3"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span class="nav-label">Curriculum</span>
+            </button>
+
+            <button type="button" class="sidebar-btn" data-nav="lesson" data-scroll-target="lesson-workspace" title="Lesson Reader &amp; Quizzes" aria-label="Lesson Reader &amp; Quizzes">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22z"/>
+                <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5a2.5 2.5 0 0 1 2.5 2z"/>
+              </svg>
+              <span class="nav-label">Active Lesson</span>
+            </button>
+
+            <button type="button" class="sidebar-btn" data-nav="labs" data-scroll-target="practice-labs" title="Prompt Lab &amp; Verification" aria-label="Prompt Lab &amp; Verification">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="2"/>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/>
+                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
+              </svg>
+              <span class="nav-label">Practice Labs</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-bottom">
+            <button type="button" class="sidebar-btn" id="sidebar-settings-btn" title="Settings &amp; Reset Progress" aria-label="Settings &amp; Reset Progress">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+              </svg>
+              <span class="nav-label">Settings</span>
+            </button>
+            <button type="button" class="avatar-btn" data-scroll-target="right-panel" title="View Learner Profile" aria-label="View Learner Profile">
+              <span class="avatar-ring">
+                <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+                  <rect width="40" height="40" rx="20" fill="#E6D5F7"/>
+                  <path d="M20 0h20v40H20z" fill="#FAD7DF"/>
+                  <circle cx="20" cy="15.5" r="6.5" fill="#1F2937"/>
+                  <path d="M8.5 36c1.5-6.8 6-10.5 11.5-10.5S30 29.2 31.5 36" fill="#1F2937"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ==================== CENTER MAIN CONTENT ==================== -->
+        <main class="main-dashboard" id="main-content">
+          <div class="hero-header" id="top">
+            <div class="hero-title-wrap">
+              <h1>Invest in Your<br>Intelligence</h1>
+              <p class="hero-subtitle">
+                From AI first principles and prompt engineering to context engineering, coding agents, and verified production workflows — grounded in <em>Working with AI: Student Notes</em>.
+              </p>
+            </div>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+              </svg>
+              <label class="sr-only" for="module-search">Search AI learning modules</label>
+              <input type="search" id="module-search" placeholder="Search 24 AI lessons (e.g., Codex, tokens, prompt)..." autocomplete="off">
+            </div>
+          </div>
+
+          <!-- Horizontal Category Filter Pills -->
+          <div class="category-filters" role="group" aria-label="Filter modules by category" id="category-filters">
+            <button type="button" class="cat-pill is-active" data-category="all">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/>
+                  <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/>
+                </svg>
+              </span>
+              <span>All</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="AI Fundamentals">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v3.5l2.5 1.5"/>
+                </svg>
+              </span>
+              <span>AI Fundamentals</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="Prompt Engineering">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 6h12M4 10h8M4 14h10"/>
+                </svg>
+              </span>
+              <span>Prompt Engineering</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="Machine Learning">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="5" cy="10" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="15" cy="14.5" r="2"/>
+                  <path d="M7 9l6-3M7 11l6 3"/>
+                </svg>
+              </span>
+              <span>Machine Learning</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="Generative AI">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/>
+                </svg>
+              </span>
+              <span>Generative AI</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="AI Development">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 6L3.5 10 7 14M13 6l3.5 4L13 14"/>
+                </svg>
+              </span>
+              <span>AI Development</span>
+            </button>
+            <button type="button" class="cat-pill" data-category="Advanced AI">
+              <span class="cat-icon">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M10 3l6 3.5v7L10 17l-6-3.5v-7z"/>
+                </svg>
+              </span>
+              <span>Advanced AI</span>
+            </button>
+          </div>
+
+          <!-- Popular Learning Modules -->
+          <section class="modules-section" id="modules-section" aria-labelledby="modules-heading">
+            <div class="section-bar">
+              <div>
+                <h2 id="modules-heading">Popular Learning Modules</h2>
+                <p class="section-caption" id="modules-caption">Showing 24 structured lessons across Beginner, Intermediate, and Advanced tracks.</p>
+              </div>
+              <div class="level-switch" role="group" aria-label="Filter by difficulty level">
+                <button type="button" class="level-chip is-active" data-level="all">All (24)</button>
+                <button type="button" class="level-chip" data-level="Beginner">Beginner (7)</button>
+                <button type="button" class="level-chip" data-level="Intermediate">Intermediate (8)</button>
+                <button type="button" class="level-chip" data-level="Advanced">Advanced (9)</button>
+              </div>
+            </div>
+
+            <div class="modules-grid" id="modules-grid"></div>
+            <p class="empty-banner hidden" id="modules-empty">No learning modules match that search or filter. Try clearing the search box or choosing "All".</p>
+          </section>
+
+          <!-- Active Lesson Reader & Quiz Workspace -->
+          <section class="lesson-workspace" id="lesson-workspace" aria-labelledby="active-lesson-title">
+            <div class="workspace-topbar">
+              <div class="workspace-badges">
+                <span class="pill-tag" id="active-level-badge">Beginner</span>
+                <span class="pill-tag pill-muted" id="active-category-badge">AI Fundamentals</span>
+                <span class="pill-tag pill-source" id="active-source-badge">Supplementary Curriculum</span>
+              </div>
+              <div class="workspace-actions">
+                <span class="lesson-time" id="active-lesson-time">8 min read</span>
+                <button type="button" class="btn-dark-pill" id="mark-complete-btn" aria-pressed="false">Mark as Completed</button>
+              </div>
+            </div>
+
+            <h2 class="workspace-title" id="active-lesson-title">1. Introduction to Artificial Intelligence</h2>
+            <p class="workspace-summary" id="active-lesson-summary"></p>
+
+            <!-- Expandable Lesson Sections -->
+            <div class="lesson-panels" id="lesson-panels"></div>
+
+            <!-- Interactive Knowledge Check for Active Lesson -->
+            <div class="lesson-quiz-card" id="lesson-quiz-card">
+              <div class="quiz-head">
+                <span class="quiz-eyebrow">Knowledge Check</span>
+                <span class="quiz-status-badge" id="active-quiz-status">Not answered</span>
+              </div>
+              <p class="quiz-prompt" id="active-quiz-question"></p>
+              <div class="quiz-choices" id="active-quiz-choices"></div>
+              <p class="quiz-feedback" id="active-quiz-feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="lesson-pager">
+              <button type="button" class="pager-btn" id="prev-lesson-btn">&larr; Previous Lesson</button>
+              <span class="pager-position" id="pager-position">Lesson 1 of 24</span>
+              <button type="button" class="pager-btn pager-btn-primary" id="next-lesson-btn">Next Lesson &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Interactive Practice Labs (Prompt Builder, Classifier, Checklist, Glossary) -->
+          <section class="practice-labs" id="practice-labs" aria-labelledby="labs-heading">
+            <div class="section-bar">
+              <div>
+                <h2 id="labs-heading">Interactive AI Practice Labs</h2>
+                <p class="section-caption">Apply the Six Components of a Prompt, Reliability Classification, and the 18-Point Assessment Checklist.</p>
+              </div>
+            </div>
+
+            <!-- Lab Tabs -->
+            <div class="lab-tabs" role="tablist" aria-label="Practice tools">
+              <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" aria-controls="lab-prompt" id="tab-prompt">6-Component Prompt Lab</button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-docs" id="tab-docs">Project Docs Blueprints</button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-verify" id="tab-verify">Fact vs. Assumption Lab</button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-checklist" id="tab-checklist">Pre-Submission Checklist</button>
+            </div>
+
+            <!-- Tab 1: Prompt Builder -->
+            <div class="lab-panel is-active" role="tabpanel" id="lab-prompt" aria-labelledby="tab-prompt">
+              <div class="lab-subhead">
+                <p>Toggle the six prompt components (<strong>Role, Task, Context, Constraints, Output Format, Examples</strong>) or load a workflow preset.</p>
+                <div class="preset-group">
+                  <button type="button" class="preset-chip is-active" data-preset="codex">Codex Feature Task</button>
+                  <button type="button" class="preset-chip" data-preset="firstchat">First Chat Prep</button>
+                  <button type="button" class="preset-chip" data-preset="debug">Debug with Evidence</button>
+                </div>
+              </div>
+              <div class="prompt-lab-grid">
+                <div class="prompt-toggles">
+                  <label class="check-tile"><input type="checkbox" data-part="role" checked><span><strong>1. Role</strong> — Senior engineer / mentor persona</span></label>
+                  <label class="check-tile"><input type="checkbox" data-part="task" checked><span><strong>2. Task</strong> — Single focused objective</span></label>
+                  <label class="check-tile"><input type="checkbox" data-part="context" checked><span><strong>3. Context</strong> — Stack, docs &amp; real files</span></label>
+                  <label class="check-tile"><input type="checkbox" data-part="constraints" checked><span><strong>4. Constraints</strong> — No assumptions or scope creep</span></label>
+                  <label class="check-tile"><input type="checkbox" data-part="format" checked><span><strong>5. Output Format</strong> — Diffs, complexity &amp; report</span></label>
+                  <label class="check-tile"><input type="checkbox" data-part="examples" checked><span><strong>6. Examples</strong> — Acceptance criteria / dry run</span></label>
+                  <div class="prompt-score-box">
+                    <span>Prompt Completeness</span>
+                    <strong id="prompt-score-label">6 / 6 (Engineered)</strong>
+                  </div>
+                </div>
+                <div class="code-preview-card">
+                  <div class="code-preview-head">
+                    <span>Assembled Prompt</span>
+                    <button type="button" class="copy-pill" data-copy-id="prompt-output">Copy Prompt</button>
+                  </div>
+                  <pre id="prompt-output"><code></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Project Docs Blueprints -->
+            <div class="lab-panel" role="tabpanel" id="lab-docs" aria-labelledby="tab-docs" hidden>
+              <p>From <em>Working with AI: Student Notes</em> — create these four files before coding so AI agents never have to rediscover or guess project rules.</p>
+              <div class="docs-grid">
+                <div class="doc-card">
+                  <div class="doc-card-head">
+                    <strong>README.md</strong>
+                    <span class="doc-badge">Essential</span>
+                  </div>
+                  <p>12 verified sections: Overview, Problem, Features, Tech Stack, Prerequisites, Installation, Env Vars, Running, API Overview, DB Overview, Conventions, Current Status.</p>
+                  <small>Rule: Only verified facts, never unverified AI suggestions.</small>
+                </div>
+                <div class="doc-card">
+                  <div class="doc-card-head">
+                    <strong>architecture.md</strong>
+                    <span class="doc-badge">Essential</span>
+                  </div>
+                  <p>Documents high-level architecture, exact folder tree, and Architectural Decisions (Decision, Reason, Alternatives, Trade-offs) to keep agents consistent.</p>
+                  <small>Prevents Codex from introducing unapproved libraries.</small>
+                </div>
+                <div class="doc-card">
+                  <div class="doc-card-head">
+                    <strong>AGENTS.md</strong>
+                    <span class="doc-badge">Recommended</span>
+                  </div>
+                  <p>Repository-level rules read by Codex before any work (not an executable <code>agent.py</code>). Verify by asking: <em>"Summarize the current instructions."</em></p>
+                  <small>Eliminates repeating rules across 30+ tasks.</small>
+                </div>
+                <div class="doc-card">
+                  <div class="doc-card-head">
+                    <strong>description.md / docs/tasks/</strong>
+                    <span class="doc-badge">Most Important</span>
+                  </div>
+                  <p>Individual task specifications with Objective, Requirements, Technical Constraints, Expected Files, Acceptance Criteria, and explicit <strong>Out of Scope</strong>.</p>
+                  <small>Stops AI from guessing boundaries.</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Fact vs Assumption Classifier -->
+            <div class="lab-panel" role="tabpanel" id="lab-verify" aria-labelledby="tab-verify" hidden>
+              <p>Practice Anti-Hallucination Rule 2 from the PDF: classify each statement as <strong>Verified</strong>, <strong>Assumption</strong>, <strong>Recommendation</strong>, or <strong>Unknown</strong>.</p>
+              <div class="classifier-list" id="classifier-list">
+                <div class="classifier-item" data-expected="verified">
+                  <span>"I inspected <code>package.json</code> and confirmed Express 4.18 is installed."</span>
+                  <select aria-label="Classify statement 1">
+                    <option value="">Select label...</option>
+                    <option value="verified">Verified</option>
+                    <option value="assumption">Assumption</option>
+                    <option value="recommendation">Recommendation</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </div>
+                <div class="classifier-item" data-expected="assumption">
+                  <span>"Users probably authenticate with email and password rather than OAuth."</span>
+                  <select aria-label="Classify statement 2">
+                    <option value="">Select label...</option>
+                    <option value="verified">Verified</option>
+                    <option value="assumption">Assumption</option>
+                    <option value="recommendation">Recommendation</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </div>
+                <div class="classifier-item" data-expected="recommendation">
+                  <span>"We could add rate-limiting middleware on <code>/api/login</code>."</span>
+                  <select aria-label="Classify statement 3">
+                    <option value="">Select label...</option>
+                    <option value="verified">Verified</option>
+                    <option value="assumption">Assumption</option>
+                    <option value="recommendation">Recommendation</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </div>
+                <div class="classifier-item" data-expected="unknown">
+                  <span>"The specification does not mention whether refresh tokens are required."</span>
+                  <select aria-label="Classify statement 4">
+                    <option value="">Select label...</option>
+                    <option value="verified">Verified</option>
+                    <option value="assumption">Assumption</option>
+                    <option value="recommendation">Recommendation</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </div>
+              </div>
+              <div class="classifier-footer">
+                <button type="button" class="btn-dark-pill" id="verify-claims-btn">Check Classifications</button>
+                <span class="classifier-msg" id="classifier-msg" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Tab 4: Pre-Submission Checklist -->
+            <div class="lab-panel" role="tabpanel" id="lab-checklist" aria-labelledby="tab-checklist" hidden>
+              <div class="checklist-topbar">
+                <span>Part 11 Final Assessment Checklist — saved in localStorage</span>
+                <strong id="checklist-badge">0 / 18 Verified</strong>
+              </div>
+              <div class="checklist-grid" id="checklist-grid">
+                <div class="check-group">
+                  <h4>1. Before Starting</h4>
+                  <label><input type="checkbox" data-chk="c1"> Dedicated planning conversation created</label>
+                  <label><input type="checkbox" data-chk="c2"> Full requirements &amp; constraints shared</label>
+                  <label><input type="checkbox" data-chk="c3"> Senior engineer AI role &amp; gaps clarified</label>
+                </div>
+                <div class="check-group">
+                  <h4>2. Project Setup</h4>
+                  <label><input type="checkbox" data-chk="c4"> Repository inspected read-only first</label>
+                  <label><input type="checkbox" data-chk="c5"> <code>README.md</code>, <code>architecture.md</code> &amp; <code>AGENTS.md</code> ready</label>
+                  <label><input type="checkbox" data-chk="c6"> Git checkpoints &amp; <code>.env</code> secrets isolated</label>
+                </div>
+                <div class="check-group">
+                  <h4>3. Before Each Feature</h4>
+                  <label><input type="checkbox" data-chk="c7"> Feature split into a small task spec</label>
+                  <label><input type="checkbox" data-chk="c8"> Acceptance criteria &amp; out-of-scope defined</label>
+                  <label><input type="checkbox" data-chk="c9"> Focused Codex prompt &amp; plan reviewed</label>
+                </div>
+                <div class="check-group">
+                  <h4>4. During Implementation</h4>
+                  <label><input type="checkbox" data-chk="c10"> Agent inspected files before editing</label>
+                  <label><input type="checkbox" data-chk="c11"> Existing conventions kept; minimal diff only</label>
+                  <label><input type="checkbox" data-chk="c12"> Diff inspected &amp; relevant tests executed</label>
+                </div>
+                <div class="check-group">
+                  <h4>5. After Implementation</h4>
+                  <label><input type="checkbox" data-chk="c13"> Output checked against requirements &amp; logs</label>
+                  <label><input type="checkbox" data-chk="c14"> Issues fixed &amp; documentation updated</label>
+                  <label><input type="checkbox" data-chk="c15"> Verified changes committed cleanly</label>
+                </div>
+                <div class="check-group">
+                  <h4>6. Before Submission</h4>
+                  <label><input type="checkbox" data-chk="c16"> Full app &amp; test suite run cleanly</label>
+                  <label><input type="checkbox" data-chk="c17"> Security, auth &amp; error handling checked</label>
+                  <label><input type="checkbox" data-chk="c18"> You can explain every key code path yourself</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Complete 24-Lesson Progressive Roadmap Directory -->
+          <section class="curriculum-accordion" id="curriculum-accordion" aria-labelledby="roadmap-heading">
+            <div class="section-bar">
+              <div>
+                <h2 id="roadmap-heading">Complete 24-Lesson Roadmap</h2>
+                <p class="section-caption">Click any lesson to expand its objectives or load it directly into the Active Lesson Reader above.</p>
+              </div>
+            </div>
+            <div class="roadmap-tracks" id="roadmap-tracks"></div>
+          </section>
+        </main>
+
+        <!-- ==================== RIGHT PROFILE & ACTIVITY PANEL ==================== -->
+        <aside class="right-panel" id="right-panel" aria-label="Student profile and learning activity">
+          <div class="right-top-actions">
+            <button type="button" class="plain-icon-btn" id="notif-toggle-btn" title="Learning notifications" aria-label="Learning notifications">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </button>
+            <button type="button" class="plain-icon-btn" id="panel-settings-btn" title="Profile &amp; progress settings" aria-label="Profile &amp; progress settings">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Profile Identity -->
+          <div class="profile-card">
+            <div class="profile-avatar" aria-hidden="true">
+              <svg viewBox="0 0 88 88" width="78" height="78">
+                <rect width="88" height="88" rx="44" fill="#D9CCF5"/>
+                <path d="M44 0h44v88H44z" fill="#F4C7D2"/>
+                <circle cx="44" cy="34" r="14" fill="#1F2937"/>
+                <path d="M19 80c3-14.5 12.5-22 25-22s22 7.5 25 22" fill="#1F2937"/>
+              </svg>
+            </div>
+            <h2 class="profile-name" id="profile-name">Alex Morgan</h2>
+            <p class="profile-role">AI Engineering Student</p>
+          </div>
+
+          <!-- Streak & Overall Course Progress Pill -->
+          <div class="streak-pill-card">
+            <div class="streak-left">
+              <span class="streak-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"/>
+                </svg>
+              </span>
+              <div>
+                <strong id="streak-text">7-Day Streak</strong>
+                <small id="overall-progress-text">0 / 24 lessons (0%)</small>
+              </div>
+            </div>
+            <div class="mini-avatars" aria-hidden="true">
+              <span class="mini-dot dot-pink">A</span>
+              <span class="mini-dot dot-mint">K</span>
+              <span class="mini-dot dot-lav">R</span>
+            </div>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div class="overall-meter-card">
+            <div class="meter-row">
+              <span>Course Progress</span>
+              <strong id="overall-percent-label">0%</strong>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
+              <div class="meter-fill" id="overall-meter-fill"></div>
+            </div>
+            <div class="level-mini-stats">
+              <span>Beg: <strong id="beg-progress">0/7</strong></span>
+              <span>Int: <strong id="int-progress">0/8</strong></span>
+              <span>Adv: <strong id="adv-progress">0/9</strong></span>
+            </div>
+          </div>
+
+          <!-- Activity Card with Stacked Pastel Capsule Chart -->
+          <div class="activity-card">
+            <div class="activity-head">
+              <span class="activity-title">Activity</span>
+              <button type="button" class="period-toggle" id="period-toggle" aria-label="Switch activity timeframe">
+                <span id="period-label">Month</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 6l4 4 4-4"/>
+                </svg>
+              </button>
+            </div>
+            <div class="activity-metric-row">
+              <strong class="activity-hours" id="activity-hours">3.5h</strong>
+              <span class="result-badge" id="activity-badge">Great result!</span>
+            </div>
+            <div class="capsule-chart" id="activity-chart" role="img" aria-label="Learning activity chart"></div>
+          </div>
+
+          <!-- Currently Learning (My Courses) -->
+          <div class="my-courses-block">
+            <div class="block-head">
+              <h3>Currently Learning</h3>
+              <span class="quiz-pill" id="quizzes-passed-pill">0 Quizzes</span>
+            </div>
+            <div class="my-courses-list" id="currently-learning-list"></div>
+          </div>
+
+          <!-- Recently Accessed -->
+          <div class="recent-block">
+            <h3>Recently Accessed</h3>
+            <ul class="recent-list" id="recent-lessons-list"></ul>
           </div>
         </aside>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- Progressive Learning Roadmap -->
-    <section class="section section-tinted" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Progressive Learning Path</p>
-            <h2 id="roadmap-title">Curriculum Roadmap</h2>
-            <p class="section-intro">Filter by skill level or search for a topic. Complete lessons in order or jump directly to the workflow you need.</p>
-          </div>
-
-          <div class="roadmap-controls">
-            <div class="filter-group" role="group" aria-label="Filter lessons by level">
-              <button type="button" class="filter-btn is-active" data-level="all">All (12)</button>
-              <button type="button" class="filter-btn" data-level="beginner">Beginner (4)</button>
-              <button type="button" class="filter-btn" data-level="intermediate">Intermediate (3)</button>
-              <button type="button" class="filter-btn" data-level="advanced">Advanced (5)</button>
-            </div>
-            <div class="search-wrap">
-              <label class="sr-only" for="lesson-search">Search lessons</label>
-              <input type="search" id="lesson-search" placeholder="Search lessons (e.g., Codex, tokens, prompt)..." autocomplete="off">
-            </div>
-          </div>
-        </div>
-
-        <div class="roadmap-grid" id="roadmap-grid">
-          <article class="roadmap-card" data-level="beginner" data-lesson-id="lesson-1" data-keywords="intro ai narrow agi machine learning deep learning llm tokens how ai works">
-            <div class="card-top">
-              <span class="level-tag level-beginner">Beginner · 01</span>
-              <span class="status-pill" data-status-for="lesson-1">Not started</span>
-            </div>
-            <h3>Introduction to AI &amp; How AI Works</h3>
-            <p>Understand what AI is, Narrow AI vs. General AI, ML and LLMs, and how models predict tokens.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-1">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-1" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="beginner" data-lesson-id="lesson-2" data-keywords="terminology glossary token context window hallucination repository rest api jwt diff env">
-            <div class="card-top">
-              <span class="level-tag level-beginner">Beginner · 02</span>
-              <span class="status-pill" data-status-for="lesson-2">Not started</span>
-            </div>
-            <h3>AI Fundamentals &amp; Terminology</h3>
-            <p>Master essential AI and engineering vocabulary: tokens, hallucinations, repositories, REST APIs, diffs, and acceptance criteria.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-2">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-2" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="beginner" data-lesson-id="lesson-3" data-keywords="types of ai conversational chatgpt coding agents codex generative agentic use cases">
-            <div class="card-top">
-              <span class="level-tag level-beginner">Beginner · 03</span>
-              <span class="status-pill" data-status-for="lesson-3">Not started</span>
-            </div>
-            <h3>Types of AI &amp; Real-World Uses</h3>
-            <p>Compare conversational assistants with repository-aware coding agents and see how each solves real problems.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-3">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-3" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="beginner" data-lesson-id="lesson-4" data-keywords="first chat framework alignment operating instructions template interview preparation 65 questions">
-            <div class="card-top">
-              <span class="level-tag level-beginner">Beginner · 04</span>
-              <span class="status-pill" data-status-for="lesson-4">Not started</span>
-            </div>
-            <h3>The First Chat Framework</h3>
-            <p>Align AI with your goal before starting using the 8-part onboarding framework and permanent operating instructions.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-4">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-4" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="intermediate" data-lesson-id="lesson-5" data-keywords="prompt engineering six components role task context constraints output format examples builder">
-            <div class="card-top">
-              <span class="level-tag level-intermediate">Intermediate · 05</span>
-              <span class="status-pill" data-status-for="lesson-5">Not started</span>
-            </div>
-            <h3>Prompt Engineering &amp; 6 Components</h3>
-            <p>Structure prompts with Role, Task, Context, Constraints, Output Format, and Examples using our interactive Prompt Lab.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-5">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-5" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="intermediate" data-lesson-id="lesson-6" data-keywords="context engineering project context senior engineer role groups individual">
-            <div class="card-top">
-              <span class="level-tag level-intermediate">Intermediate · 06</span>
-              <span class="status-pill" data-status-for="lesson-6">Not started</span>
-            </div>
-            <h3>Context Engineering</h3>
-            <p>Go beyond task-only prompts by defining project purpose, constraints, and a senior engineer role for the AI.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-6">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-6" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="intermediate" data-lesson-id="lesson-7" data-keywords="ai tools software development workflow requirements clarification repository inspection architecture tasks">
-            <div class="card-top">
-              <span class="level-tag level-intermediate">Intermediate · 07</span>
-              <span class="status-pill" data-status-for="lesson-7">Not started</span>
-            </div>
-            <h3>AI-Assisted Software Development</h3>
-            <p>Follow the 5-step engineering workflow: clarify requirements, inspect code first, align architecture, and split tasks.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-7">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-7" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="advanced" data-lesson-id="lesson-8" data-keywords="coding agents chatgpt codex workflow master prompt review implementation">
-            <div class="card-top">
-              <span class="level-tag level-advanced">Advanced · 08</span>
-              <span class="status-pill" data-status-for="lesson-8">Not started</span>
-            </div>
-            <h3>Coding Agents: ChatGPT &amp; Codex Loop</h3>
-            <p>Separate reasoning from repository execution: plan with ChatGPT, execute with Codex, and review every diff.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-8">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-8" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="advanced" data-lesson-id="lesson-9" data-keywords="documentation readme architecture agents.md description.md tasks project structure">
-            <div class="card-top">
-              <span class="level-tag level-advanced">Advanced · 09</span>
-              <span class="status-pill" data-status-for="lesson-9">Not started</span>
-            </div>
-            <h3>Project Documentation as AI Memory</h3>
-            <p>Author README.md, architecture.md, AGENTS.md, and task specs so agents never have to guess project rules.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-9">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-9" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="advanced" data-lesson-id="lesson-10" data-keywords="hallucinations debugging verification git checkpoints evidence package check testing">
-            <div class="card-top">
-              <span class="level-tag level-advanced">Advanced · 10</span>
-              <span class="status-pill" data-status-for="lesson-10">Not started</span>
-            </div>
-            <h3>Hallucinations, Debugging &amp; Verification</h3>
-            <p>Apply 10 anti-hallucination rules, Git checkpoints, evidence-based debugging, and execution verification.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-10">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-10" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="advanced" data-lesson-id="lesson-11" data-keywords="token efficiency context summary security env gitignore traceability testing">
-            <div class="card-top">
-              <span class="level-tag level-advanced">Advanced · 11</span>
-              <span class="status-pill" data-status-for="lesson-11">Not started</span>
-            </div>
-            <h3>Tokens, Summaries &amp; Security Hygiene</h3>
-            <p>Deliver sufficient context without token waste, write context summaries, trace requirements, and protect secrets.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-11">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-11" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-
-          <article class="roadmap-card" data-level="advanced" data-lesson-id="lesson-12" data-keywords="capstone checklist practice exercise todo app final assessment submission">
-            <div class="card-top">
-              <span class="level-tag level-advanced">Advanced · 12</span>
-              <span class="status-pill" data-status-for="lesson-12">Not started</span>
-            </div>
-            <h3>Capstone Practice &amp; Final Checklist</h3>
-            <p>Walk through the end-to-end "Build a to-do app" exercise and use the 6-phase pre-submission checklist.</p>
-            <div class="card-actions">
-              <a class="card-link" href="#lesson-12">Read lesson &rarr;</a>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-12" aria-pressed="false">Mark done</button>
-            </div>
-          </article>
-        </div>
-        <p class="empty-state hidden" id="roadmap-empty">No lessons match your current filter. Try clearing the search box or switching to "All".</p>
+  <!-- Settings / Reset Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settings-modal-title">Learning Preferences</h3>
+        <button type="button" class="plain-icon-btn" id="close-modal-btn" aria-label="Close settings">&times;</button>
       </div>
-    </section>
-
-    <!-- Main Curriculum Layout -->
-    <div class="container curriculum-shell">
-      <!-- Sticky Sidebar Syllabus -->
-      <aside class="sidebar-toc" aria-label="Curriculum table of contents">
-        <div class="toc-card">
-          <h2>Syllabus</h2>
-          <div class="toc-group">
-            <p class="toc-heading">Beginner</p>
-            <ul>
-              <li><a href="#lesson-1" data-toc-link="lesson-1">01. Intro &amp; How AI Works</a></li>
-              <li><a href="#lesson-2" data-toc-link="lesson-2">02. Core Terminology</a></li>
-              <li><a href="#lesson-3" data-toc-link="lesson-3">03. Types of AI &amp; Uses</a></li>
-              <li><a href="#lesson-4" data-toc-link="lesson-4">04. First Chat Framework</a></li>
-            </ul>
-          </div>
-          <div class="toc-group">
-            <p class="toc-heading">Intermediate</p>
-            <ul>
-              <li><a href="#lesson-5" data-toc-link="lesson-5">05. Prompt Engineering (6 Parts)</a></li>
-              <li><a href="#lesson-6" data-toc-link="lesson-6">06. Context Engineering</a></li>
-              <li><a href="#lesson-7" data-toc-link="lesson-7">07. AI Software Workflow</a></li>
-            </ul>
-          </div>
-          <div class="toc-group">
-            <p class="toc-heading">Advanced</p>
-            <ul>
-              <li><a href="#lesson-8" data-toc-link="lesson-8">08. ChatGPT + Codex Loop</a></li>
-              <li><a href="#lesson-9" data-toc-link="lesson-9">09. Project Docs &amp; AGENTS.md</a></li>
-              <li><a href="#lesson-10" data-toc-link="lesson-10">10. Hallucinations &amp; Debug</a></li>
-              <li><a href="#lesson-11" data-toc-link="lesson-11">11. Tokens &amp; Security</a></li>
-              <li><a href="#lesson-12" data-toc-link="lesson-12">12. Capstone &amp; Checklist</a></li>
-            </ul>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Lessons Stream -->
-      <div class="lessons-stream">
-
-        <!-- ==================== BEGINNER TRACK ==================== -->
-        <section class="track-section" id="beginner" aria-labelledby="beginner-track-title">
-          <header class="track-header">
-            <span class="level-tag level-beginner">Level 1 · Beginner</span>
-            <h2 id="beginner-track-title">AI Fundamentals &amp; First-Chat Alignment</h2>
-            <p>Build an accurate mental model of what AI is, how language models process text, and how to orient an AI assistant before doing real work.</p>
-          </header>
-
-          <!-- Lesson 1 -->
-          <article class="lesson-card" id="lesson-1" data-level="beginner">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 01</span>
-              <span class="lesson-duration">8 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-1" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Introduction to AI &amp; How AI Works</h3>
-            <p class="lesson-lead">
-              <strong>Artificial Intelligence (AI)</strong> refers to computer systems designed to perform tasks that normally require human intelligence — such as recognizing patterns, understanding language, summarizing documents, or writing code.
-            </p>
-
-            <div class="concept-grid">
-              <div class="concept-box">
-                <h4>How Modern AI Relates</h4>
-                <ul>
-                  <li><strong>Artificial Intelligence (AI):</strong> The broad field of building intelligent machines.</li>
-                  <li><strong>Machine Learning (ML):</strong> Systems that learn patterns from data instead of following only hand-written <code>if/else</code> rules.</li>
-                  <li><strong>Deep Learning:</strong> ML built with multi-layered neural networks inspired by interconnected neurons.</li>
-                  <li><strong>Large Language Models (LLMs):</strong> Deep learning models trained on vast text and code corpora to understand and generate language.</li>
-                </ul>
-              </div>
-              <div class="concept-box">
-                <h4>How an LLM Actually Generates Answers</h4>
-                <ol>
-                  <li><strong>Tokenization:</strong> Your prompt is split into small chunks of text called <em>tokens</em> (words, sub-words, or symbols).</li>
-                  <li><strong>Context Attention:</strong> The model weighs relationships across all tokens currently inside its context window.</li>
-                  <li><strong>Next-Token Prediction:</strong> It predicts the most statistically plausible next token, one piece at a time.</li>
-                  <li><strong>Alignment:</strong> Instruction-tuned models follow conversational roles, rules, and formatting cues you provide.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="example-block">
-              <div class="block-label">Practical Example · Why Mental Models Matter</div>
-              <p>Because an LLM predicts plausible continuations rather than verifying truth against a live compiler or database by default, asking a vague question like <em>"Write the login API for my app"</em> forces the model to guess your framework, database, and rules. When you supply exact context first, those predictions align with your real project.</p>
-            </div>
-
-            <div class="usecase-box">
-              <h4>Real-World Use Cases</h4>
-              <ul>
-                <li><strong>Study &amp; Concept Tutoring:</strong> Breaking down unfamiliar algorithms with step-by-step dry runs.</li>
-                <li><strong>Document Synthesis:</strong> Turning long technical specs into structured task lists.</li>
-                <li><strong>Code Explanation:</strong> Explaining unfamiliar functions inside an existing repository before you modify them.</li>
-              </ul>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>AI is a statistical pattern engine, not an infallible oracle or mind-reader.</li>
-                <li>Better inputs and clearer context directly steer what tokens the model generates next.</li>
-                <li>Never confuse fluent, confident prose with verified factual or technical accuracy.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q1">
-              <p class="quiz-title">Knowledge Check 01</p>
-              <p class="quiz-question">Why does an LLM sometimes invent a library method or file path when asked a vague coding question?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Because LLMs compile and execute your entire hard drive silently before answering.</button>
-                <button type="button" class="quiz-option" data-correct="true">Because it generates plausible next tokens from patterns, and missing context forces it to guess.</button>
-                <button type="button" class="quiz-option" data-correct="false">Because AI models cannot read programming languages at all.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 2 -->
-          <article class="lesson-card" id="lesson-2" data-level="beginner">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 02</span>
-              <span class="lesson-duration">7 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-2" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>AI Fundamentals &amp; Core Terminology</h3>
-            <p class="lesson-lead">
-              To collaborate effectively with AI — especially in technical interviews and software projects — you need a shared vocabulary covering both AI mechanics and software delivery concepts from the student notes.
-            </p>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Term</th>
-                    <th>Plain-English Meaning</th>
-                    <th>Why It Matters in Practice</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Hallucination</strong></td>
-                    <td>A confident AI answer that is false or invented.</td>
-                    <td>Requires you to verify code, packages, and facts instead of trusting tone.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Token (AI)</strong></td>
-                    <td>A small unit of text that a model reads or writes.</td>
-                    <td>Longer prompts cost more tokens and can crowd out crucial instructions.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Repository</strong></td>
-                    <td>The project's files together with their version history.</td>
-                    <td>Coding agents inspect the repository to understand real code instead of guessing.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Diff</strong></td>
-                    <td>The lines added and removed between two versions.</td>
-                    <td>Asking for diffs saves tokens and lets you inspect exact AI edits safely.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Acceptance Criteria</strong></td>
-                    <td>Measurable conditions that must be met for a task to count as done.</td>
-                    <td>Prevents AI from declaring victory before edge cases and tests actually pass.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>REST API</strong></td>
-                    <td>A standard way for programs to exchange data over HTTP.</td>
-                    <td>Frontend and backend contracts must be verified, never invented by AI.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>JWT</strong></td>
-                    <td>JSON Web Token, a signed token often used to prove identity.</td>
-                    <td>Requires careful architecture decisions around storage and expiration.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Authentication vs. Authorization</strong></td>
-                    <td>Checking <em>who</em> a user is vs. checking <em>what</em> a user is allowed to do.</td>
-                    <td>Security reviews must test both so logged-in users cannot access others' data.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Environment Variable</strong></td>
-                    <td>A configuration value kept outside the source code.</td>
-                    <td>Keeps API keys and database passwords out of prompts and Git commits.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="example-block">
-              <div class="block-label">Practical Example · Turning Vague Wishes into Acceptance Criteria</div>
-              <div class="compare-grid">
-                <div class="compare-bad">
-                  <span class="compare-tag">Vague Goal</span>
-                  <p>"Make login work properly."</p>
-                </div>
-                <div class="compare-good">
-                  <span class="compare-tag">Measurable Acceptance Criteria</span>
-                  <p>"Valid login returns a signed token; invalid password returns 401; duplicate email registration is rejected; tests pass."</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Precise terminology removes ambiguity when you instruct an AI assistant.</li>
-                <li>Always distinguish <strong>authentication</strong> (identity) from <strong>authorization</strong> (permissions).</li>
-                <li>Use <strong>diffs</strong> and <strong>acceptance criteria</strong> to inspect and verify every AI change.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q2">
-              <p class="quiz-title">Knowledge Check 02</p>
-              <p class="quiz-question">Which term describes the exact lines added and removed between two file versions?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Hallucination</button>
-                <button type="button" class="quiz-option" data-correct="true">Diff</button>
-                <button type="button" class="quiz-option" data-correct="false">Environment variable</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 3 -->
-          <article class="lesson-card" id="lesson-3" data-level="beginner">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 03</span>
-              <span class="lesson-duration">7 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-3" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Types of AI &amp; Real-World Applications</h3>
-            <p class="lesson-lead">
-              Not all AI tools work the same way. Choosing the right category of AI — and knowing what each tool can and cannot see — prevents wasted effort and broken workflows.
-            </p>
-
-            <div class="concept-grid">
-              <div class="concept-box">
-                <h4>By Capability Scope</h4>
-                <ul>
-                  <li><strong>Narrow AI:</strong> Built for a specific job (spam filters, recommendation engines, voice transcription, fraud detection).</li>
-                  <li><strong>General AI (AGI):</strong> A theoretical system able to reason across any human intellectual task; today's tools are <em>not</em> AGI.</li>
-                  <li><strong>Generative AI:</strong> Models that create new text, code, images, or summaries based on prompts and context.</li>
-                  <li><strong>Agentic AI:</strong> AI systems equipped with tools to inspect files, edit code, run tests, and verify outcomes iteratively.</li>
-                </ul>
-              </div>
-              <div class="concept-box">
-                <h4>By Developer Workspace Access</h4>
-                <ul>
-                  <li><strong>Conversational AI (e.g., ChatGPT):</strong> Lives in a chat window. Ideal for planning, clarifying requirements, interview coaching, and reviewing reports — <em>cannot see your repository unless you paste context</em>.</li>
-                  <li><strong>Repository Coding Agents (e.g., Codex):</strong> Connected to your project workspace. Can read existing files, follow <code>AGENTS.md</code>, edit code, and run tests directly.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="usecase-box">
-              <h4>Real-World Use Cases Across Roles</h4>
-              <ul>
-                <li><strong>Students &amp; Job Seekers:</strong> Using a conversational partner for structured interview preparation, mock rounds, and gap analysis.</li>
-                <li><strong>Software Engineers:</strong> Pairing a planning chat for architectural reasoning with a coding agent for repository inspection and targeted edits.</li>
-                <li><strong>Teams:</strong> Standardizing repository rules in documentation so every team member's AI agent respects the same architecture.</li>
-              </ul>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Chat windows lack live repository visibility unless you supply verified context.</li>
-                <li>Coding agents can inspect files and run commands, making them suited for execution — not unguided guessing.</li>
-                <li>Matching the tool to the stage (planning vs. execution) is the foundation of modern AI workflows.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q3">
-              <p class="quiz-title">Knowledge Check 03</p>
-              <p class="quiz-question">What is the key operational difference between a standalone ChatGPT conversation and a coding agent like Codex?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true">Codex has repository access to inspect real files and run tests, while a separate chat does not know what is inside your codebase.</button>
-                <button type="button" class="quiz-option" data-correct="false">ChatGPT only works for Python, while Codex only works for HTML.</button>
-                <button type="button" class="quiz-option" data-correct="false">Coding agents never hallucinate and never need verification.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 4 -->
-          <article class="lesson-card" id="lesson-4" data-level="beginner">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 04</span>
-              <span class="lesson-duration">10 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-4" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>The First Chat Framework &amp; Operating Instructions</h3>
-            <p class="lesson-lead">
-              Most students open a new chat and immediately ask a disconnected question. The <strong>First Chat Framework</strong> teaches you to align AI with your goal first — illustrated with a complete interview preparation workflow.
-            </p>
-
-            <h4>The 5-Stage Collaboration Method</h4>
-            <div class="pipeline" role="list" aria-label="Five stage collaboration method">
-              <div class="pipeline-step" role="listitem">
-                <span class="step-num">1</span>
-                <strong>Context</strong>
-                <p>Share company, role, student background, and objectives.</p>
-              </div>
-              <div class="pipeline-step" role="listitem">
-                <span class="step-num">2</span>
-                <strong>Alignment</strong>
-                <p>Ask AI to summarize understanding, spot missing info, and propose a plan.</p>
-              </div>
-              <div class="pipeline-step" role="listitem">
-                <span class="step-num">3</span>
-                <strong>Execution</strong>
-                <p>Learn concepts, solve problems, and run mock interviews.</p>
-              </div>
-              <div class="pipeline-step" role="listitem">
-                <span class="step-num">4</span>
-                <strong>Evaluation</strong>
-                <p>Ask AI to critique performance, spot mistakes, and track progress.</p>
-              </div>
-              <div class="pipeline-step" role="listitem">
-                <span class="step-num">5</span>
-                <strong>Improvement</strong>
-                <p>Use feedback to continuously adjust your preparation roadmap.</p>
-              </div>
-            </div>
-
-            <h4>The 8 Pillars of First-Chat Alignment</h4>
-            <p>Before asking AI to teach or build, answer these 8 categories (covering 65 diagnostic questions in the student notes):</p>
-            <div class="pillars-grid">
-              <div class="pillar-item"><strong>1. Background &amp; Objective</strong><span>Company, role, purpose, expected outcome, individual or group size, and timeline.</span></div>
-              <div class="pillar-item"><strong>2. Company Understanding</strong><span>Website, core products, industry, customers, tech stack, differentiators, engineering culture.</span></div>
-              <div class="pillar-item"><strong>3. Role &amp; Job Description</strong><span>Exact title, responsibilities, required languages/frameworks, must-have vs. good-to-have skills.</span></div>
-              <div class="pillar-item"><strong>4. Selection Process</strong><span>Number and format of rounds (coding, DSA, technical, HR), difficulty, time limits, criteria.</span></div>
-              <div class="pillar-item"><strong>5. Student Capabilities</strong><span>Education, known languages, skill level, strong vs. weak subjects, projects, daily study hours.</span></div>
-              <div class="pillar-item"><strong>6. Preparation Strategy</strong><span>Target date, prioritized topics, day-wise roadmap, mock interviews, progress tracking.</span></div>
-              <div class="pillar-item"><strong>7. AI's Role</strong><span>Mentor, interviewer, or trainer; challenge wrong assumptions; give hints before answers.</span></div>
-              <div class="pillar-item"><strong>8. Response Preferences</strong><span>Language, beginner vs. advanced depth, answer length, complexity analysis, follow-up tests.</span></div>
-            </div>
-
-            <div class="rules-callout">
-              <h4>Give AI Permanent Operating Instructions</h4>
-              <p>Tell the AI explicitly how to behave across the entire conversation:</p>
-              <ul class="check-list">
-                <li>Never assume I already know a concept; always explain the reasoning behind a solution.</li>
-                <li>Prioritize the target job description over generic material and focus on practical industry knowledge.</li>
-                <li>Do not blindly agree — challenge incorrect assumptions, identify weak areas, and ask follow-up questions.</li>
-                <li>If unsure about company-specific facts, say so clearly instead of inventing details.</li>
-                <li>For groups, distinguish shared preparation goals from each student's individual strengths and weaknesses.</li>
-              </ul>
-            </div>
-
-            <div class="code-card">
-              <div class="code-header">
-                <span>Ready-to-Use First Chat Template (Interview Prep)</span>
-                <button type="button" class="copy-btn" data-copy-target="first-chat-template">Copy template</button>
-              </div>
-              <pre id="first-chat-template"><code>Project Initialization – AI Interview Preparation
-I want you to act as my AI Interview Preparation Partner. Before we begin actual preparation, understand the complete context.
-
-1. Opportunity Details: Company Name, Website, Job Role, Job Description, Expected Outcome.
-2. Company Information: What it does, industry, products, tech stack &amp; culture.
-3. Selection Process: Number &amp; types of rounds, expected topics, interview dates.
-4. Student Information: Number of students, background, languages known, strong/weak areas, projects.
-5. Preparation Requirements: Total time, daily hours, priority topics, learning objectives.
-6. Your Responsibilities: Act as mentor &amp; interviewer; create roadmap; give hints; evaluate honestly; track progress.
-7. Communication Preferences: Language, answer length, coding language, dry runs required?
-8. Important Instructions:
-- Do not blindly agree with my answers or invent company-specific info.
-- Your first task: Summarize your understanding, identify missing info, analyze gaps, and suggest a strategy.
-- Do not start teaching individual topics until we have aligned on the overall strategy.</code></pre>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Never dump random information into the first chat — structure it by purpose, facts, roles, and constraints.</li>
-                <li>Instruct the AI to <strong>summarize and align first</strong> before teaching or generating solutions.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q4">
-              <p class="quiz-title">Knowledge Check 04</p>
-              <p class="quiz-question">In the First Chat Framework, what should the AI's very first task be after you share your context?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Immediately generate 50 practice coding solutions.</button>
-                <button type="button" class="quiz-option" data-correct="true">Summarize its understanding, identify missing information, and propose a preparation strategy for alignment.</button>
-                <button type="button" class="quiz-option" data-correct="false">Agree with every assumption you made so you feel confident.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-        </section>
-
-        <!-- ==================== INTERMEDIATE TRACK ==================== -->
-        <section class="track-section" id="intermediate" aria-labelledby="intermediate-track-title">
-          <header class="track-header">
-            <span class="level-tag level-intermediate">Level 2 · Intermediate</span>
-            <h2 id="intermediate-track-title">Prompt Engineering, Context Engineering &amp; AI Development</h2>
-            <p>Move from ad-hoc chat prompts to structured engineering instructions using the six core prompt components and repository-first workflows.</p>
-          </header>
-
-          <!-- Lesson 5 -->
-          <article class="lesson-card" id="lesson-5" data-level="intermediate">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 05</span>
-              <span class="lesson-duration">12 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-5" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Prompt Engineering &amp; The Six Components of a Good Prompt</h3>
-            <p class="lesson-lead">
-              <strong>Prompt Engineering</strong> is the craft of designing clear, unambiguous instructions so an AI produces accurate, appropriately scoped output. Every reliable prompt combines six core components.
-            </p>
-
-            <div class="six-grid">
-              <div class="component-card">
-                <span class="comp-num">1</span>
-                <h4>Role</h4>
-                <p>Who should the AI act as? Defining expertise shapes tone, rigor, and standards (e.g., <em>"Senior Software Engineer &amp; Code Reviewer"</em> or <em>"Technical Interviewer"</em>).</p>
-              </div>
-              <div class="component-card">
-                <span class="comp-num">2</span>
-                <h4>Task</h4>
-                <p>One clear, specific objective. Avoid asking for an entire app in one prompt; specify the exact action (e.g., <em>"Inspect auth files and identify missing validation"</em>).</p>
-              </div>
-              <div class="component-card">
-                <span class="comp-num">3</span>
-                <h4>Context</h4>
-                <p>The background that explains why the task matters: tech stack, existing architecture, user level, and relevant files.</p>
-              </div>
-              <div class="component-card">
-                <span class="comp-num">4</span>
-                <h4>Constraints</h4>
-                <p>Hard boundaries on what the AI must <em>not</em> do: no new dependencies, no inventing APIs, minimal edits only, out-of-scope features.</p>
-              </div>
-              <div class="component-card">
-                <span class="comp-num">5</span>
-                <h4>Output Format</h4>
-                <p>How the answer should be structured: concise bullet points, a git-style diff, time/space complexity, or a completion report.</p>
-              </div>
-              <div class="component-card">
-                <span class="comp-num">6</span>
-                <h4>Examples</h4>
-                <p>Concrete demonstrations of expected style or format — such as a sample specification template, dry run, or expected input/output pair.</p>
-              </div>
-            </div>
-
-            <!-- Interactive Prompt Lab -->
-            <div class="prompt-lab" id="prompt-lab">
-              <div class="lab-header">
-                <div>
-                  <span class="level-tag level-intermediate">Interactive Lab</span>
-                  <h4>6-Component Prompt Builder</h4>
-                  <p>Toggle components on/off or switch presets to see how structured prompts outperform vague requests.</p>
-                </div>
-                <div class="lab-presets" role="group" aria-label="Prompt presets">
-                  <button type="button" class="preset-btn is-active" data-preset="feature">Codex Feature Task</button>
-                  <button type="button" class="preset-btn" data-preset="interview">Interview Mock Partner</button>
-                  <button type="button" class="preset-btn" data-preset="debug">Evidence-Based Debug</button>
-                </div>
-              </div>
-
-              <div class="lab-body">
-                <div class="lab-controls">
-                  <label class="toggle-item"><input type="checkbox" data-part="role" checked> <span><strong>1. Role:</strong> Define persona &amp; mindset</span></label>
-                  <label class="toggle-item"><input type="checkbox" data-part="task" checked> <span><strong>2. Task:</strong> Single focused objective</span></label>
-                  <label class="toggle-item"><input type="checkbox" data-part="context" checked> <span><strong>3. Context:</strong> Stack, files &amp; background</span></label>
-                  <label class="toggle-item"><input type="checkbox" data-part="constraints" checked> <span><strong>4. Constraints:</strong> Rules &amp; out-of-scope limits</span></label>
-                  <label class="toggle-item"><input type="checkbox" data-part="format" checked> <span><strong>5. Output Format:</strong> Structured report / diff</span></label>
-                  <label class="toggle-item"><input type="checkbox" data-part="examples" checked> <span><strong>6. Examples:</strong> Acceptance criteria / template</span></label>
-                  <div class="lab-strength">
-                    <span>Prompt Completeness:</span>
-                    <strong id="lab-score">6 / 6 (Engineered)</strong>
-                  </div>
-                </div>
-
-                <div class="lab-preview">
-                  <div class="code-header">
-                    <span>Assembled Prompt Preview</span>
-                    <button type="button" class="copy-btn" data-copy-target="lab-output">Copy prompt</button>
-                  </div>
-                  <pre id="lab-output"><code></code></pre>
-                </div>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Missing <strong>Constraints</strong> and <strong>Context</strong> are the top causes of over-engineered, hallucinated AI output.</li>
-                <li>An <strong>Example</strong> or template removes guesswork about structure far faster than long prose explanations.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q5">
-              <p class="quiz-title">Knowledge Check 05</p>
-              <p class="quiz-question">Which prompt component explicitly stops an AI from installing unapproved packages or modifying unrelated files?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Examples</button>
-                <button type="button" class="quiz-option" data-correct="true">Constraints</button>
-                <button type="button" class="quiz-option" data-correct="false">Output Format</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 6 -->
-          <article class="lesson-card" id="lesson-6" data-level="intermediate">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 06</span>
-              <span class="lesson-duration">9 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-6" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Context Engineering vs. Simple Prompting</h3>
-            <p class="lesson-lead">
-              There is a decisive leap between writing a clever one-line prompt and <strong>engineering context</strong> for an AI system.
-            </p>
-
-            <blockquote class="lesson-quote">
-              "Don't just tell AI what task to perform. First explain why the task matters, what success looks like, who is involved, and what constraints exist. The better the context, the better the collaboration."
-            </blockquote>
-
-            <div class="concept-grid">
-              <div class="concept-box">
-                <h4>Part 1: 10 Questions to Establish Project Context</h4>
-                <ol class="compact-ol">
-                  <li>What is the project?</li>
-                  <li>What problem are we solving?</li>
-                  <li>Who are the intended users?</li>
-                  <li>What are the functional requirements?</li>
-                  <li>What technology stack are we using?</li>
-                  <li>What is the expected architecture?</li>
-                  <li>What are the constraints?</li>
-                  <li>What is the assessment objective?</li>
-                  <li>What is the expected quality of implementation?</li>
-                  <li>What should the AI avoid doing?</li>
-                </ol>
-              </div>
-              <div class="concept-box">
-                <h4>Part 2: Communicate Like Collaborating with a Senior Engineer</h4>
-                <ul>
-                  <li>Act as a senior software engineer, not a passive code generator.</li>
-                  <li>Challenge incorrect assumptions and never blindly agree.</li>
-                  <li>Never invent APIs, libraries, functions, or requirements.</li>
-                  <li>Inspect existing code before proposing modifications.</li>
-                  <li>Prefer existing project conventions over new patterns.</li>
-                  <li>Explain important architectural decisions and ask when unclear.</li>
-                  <li><strong>Never claim code works without verification.</strong></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="example-block">
-              <div class="block-label">Real-World Contrast · Simple Prompting vs. Context Engineering</div>
-              <div class="compare-grid">
-                <div class="compare-bad">
-                  <span class="compare-tag">Simple Prompting</span>
-                  <p>"Build an analytics dashboard for tracking sales."</p>
-                  <small>Result: AI invents React + Redux + fake schemas without knowing your backend or metrics.</small>
-                </div>
-                <div class="compare-good">
-                  <span class="compare-tag">Context Engineering</span>
-                  <p>"Here is our MERN stack, REST APIs, Context API state choice, and target date filters. First list unclear requirements and inspect existing files before proposing a plan."</p>
-                  <small>Result: AI aligns with your architecture and catches ambiguities early.</small>
-                </div>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Context engineering turns simple code generation into true engineering collaboration.</li>
-                <li>Defining what the AI should <em>avoid doing</em> is just as important as defining the feature itself.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q6">
-              <p class="quiz-title">Knowledge Check 06</p>
-              <p class="quiz-question">Which instruction turns an AI from a "code-generation machine" into a senior engineering collaborator?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">"Write all files as fast as possible without asking questions."</button>
-                <button type="button" class="quiz-option" data-correct="true">"Challenge incorrect assumptions, inspect existing code first, and never claim code works without verification."</button>
-                <button type="button" class="quiz-option" data-correct="false">"Always introduce the newest framework even if the project uses something else."</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 7 -->
-          <article class="lesson-card" id="lesson-7" data-level="intermediate">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 07</span>
-              <span class="lesson-duration">10 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-7" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>AI Tools &amp; The AI-Assisted Software Development Workflow</h3>
-            <p class="lesson-lead">
-              Professional AI-assisted development follows a disciplined sequence. Never ask an AI to build an entire application in a single prompt — break the work into inspectable stages.
-            </p>
-
-            <div class="workflow-steps">
-              <div class="wf-step">
-                <div class="wf-badge">Step 1</div>
-                <div class="wf-content">
-                  <h4>Understand the Project &amp; Clarify Requirements</h4>
-                  <p>Share the full project description and ask AI to extract functional/non-functional requirements, user roles, entities, APIs, security needs, and <strong>unclear requirements</strong>.</p>
-                  <p class="wf-rule"><strong>Senior engineer rule:</strong> Never start implementation when requirements are not sufficiently understood.</p>
-                </div>
-              </div>
-              <div class="wf-step">
-                <div class="wf-badge">Step 2</div>
-                <div class="wf-content">
-                  <h4>Inspect the Existing Repository (Read-Only)</h4>
-                  <p>Give your coding agent an <em>inspection-only</em> task first: analyze folder structure, frameworks, dependencies, existing endpoints, models, auth, reusable utilities, and tests — without modifying any files.</p>
-                </div>
-              </div>
-              <div class="wf-step">
-                <div class="wf-badge">Step 3</div>
-                <div class="wf-content">
-                  <h4>Establish the Verified Architecture</h4>
-                  <p><strong>Guiding principle:</strong> Extend the existing architecture before introducing a new one. If an app uses React, Node, Express, and MongoDB, don't add Next.js, Redis, or microservices without justification. Document it in <code>architecture.md</code>.</p>
-                </div>
-              </div>
-              <div class="wf-step">
-                <div class="wf-badge">Step 4</div>
-                <div class="wf-content">
-                  <h4>Break the Application into Smaller Tasks</h4>
-                  <p>Split big projects into focused modules (e.g., 1. Setup &rarr; 2. Auth &rarr; 3. Data Ingestion &rarr; 4. Dashboard APIs &rarr; 5. Frontend &rarr; 6. Integration &rarr; 7. Testing). Each task gets one clear objective, scope, acceptance criteria, and test requirements.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="code-card">
-              <div class="code-header">
-                <span>Step 2 Prompt · Read-Only Repository Inspection</span>
-                <button type="button" class="copy-btn" data-copy-target="repo-inspect-prompt">Copy prompt</button>
-              </div>
-              <pre id="repo-inspect-prompt"><code>Inspect the existing repository without modifying any files.
-Analyze:
-1. Frontend and backend structure.
-2. Frameworks, libraries, and package dependencies.
-3. Existing API endpoints, database models, and authentication setup.
-4. Reusable components, utilities, testing setup, and architectural patterns.
-
-Do not install packages or modify files.
-Return a structured report containing: Verified findings, Important files, Existing conventions, Potential issues, Missing information, and Recommendations. Clearly distinguish verified findings from assumptions.</code></pre>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Always run a read-only inspection before asking an agent to write code.</li>
-                <li>Small, single-objective tasks prevent the AI from making dozens of conflicting assumptions at once.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q7">
-              <p class="quiz-title">Knowledge Check 07</p>
-              <p class="quiz-question">When inspecting an existing React + Express + MongoDB app, what does the guiding architectural principle recommend?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true">Extend the existing architecture before introducing new frameworks or databases unless requirements justify it.</button>
-                <button type="button" class="quiz-option" data-correct="false">Rewrite everything into microservices on Day 1 for future scalability.</button>
-                <button type="button" class="quiz-option" data-correct="false">Skip inspection and let the AI pick whatever stack it prefers.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-        </section>
-
-        <!-- ==================== ADVANCED TRACK ==================== -->
-        <section class="track-section" id="advanced" aria-labelledby="advanced-track-title">
-          <header class="track-header">
-            <span class="level-tag level-advanced">Level 3 · Advanced</span>
-            <h2 id="advanced-track-title">AI Coding Agents, Documentation &amp; Production Verification</h2>
-            <p>Orchestrate ChatGPT and Codex together, maintain repository documentation as persistent AI memory, eliminate hallucinations, manage tokens, and ship verified software.</p>
-          </header>
-
-          <!-- Lesson 8 -->
-          <article class="lesson-card" id="lesson-8" data-level="advanced">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 08</span>
-              <span class="lesson-duration">11 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-8" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>AI Coding Agents &amp; The ChatGPT + Codex Workflow</h3>
-            <p class="lesson-lead">
-              A high-reliability engineering loop separates <strong>planning and review</strong> (conversational reasoning in ChatGPT) from <strong>repository execution</strong> (code inspection, editing, and test execution in Codex).
-            </p>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Stage</th>
-                    <th>Tool</th>
-                    <th>Responsibility</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>1. Planning &amp; Reasoning</strong></td>
-                    <td>ChatGPT</td>
-                    <td>Clarify requirements, weigh architectural trade-offs, identify edge cases, write precise task instructions, and review output.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>2. Repository Execution</strong></td>
-                    <td>Codex</td>
-                    <td>Inspect real source files, follow <code>AGENTS.md</code>, modify targeted files, run commands &amp; tests, and return a factual completion report.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>3. Review &amp; Verification</strong></td>
-                    <td>ChatGPT + You</td>
-                    <td>Audit Codex's diff and test output against acceptance criteria, catch gaps or security flaws, update docs, and prepare the next task.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="concept-grid">
-              <div class="concept-box">
-                <h4>What Every Codex Prompt Needs</h4>
-                <ul>
-                  <li><strong>Objective:</strong> Single feature goal.</li>
-                  <li><strong>Context:</strong> Which docs (<code>README.md</code>, <code>architecture.md</code>, <code>AGENTS.md</code>, task spec) and source files to inspect first.</li>
-                  <li><strong>Instructions &amp; Restrictions:</strong> Step-by-step rules, no unrelated edits, no hardcoded secrets, no unapproved dependencies.</li>
-                  <li><strong>Testing &amp; Completion Report:</strong> Specific cases to test plus required report fields (files changed, actual test results, assumptions).</li>
-                </ul>
-              </div>
-              <div class="concept-box">
-                <h4>7-Point Codex Response Review</h4>
-                <ol>
-                  <li>Check whether all requested requirements were implemented.</li>
-                  <li>Identify missing functionality or edge cases.</li>
-                  <li>Spot potential bugs and security vulnerabilities.</li>
-                  <li>Verify architectural conventions were followed.</li>
-                  <li>Confirm reported tests actually provide coverage.</li>
-                  <li>Surface assumptions that need verification.</li>
-                  <li>Approve next task only after reviewing the diff &amp; test logs.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="code-card">
-              <div class="code-header">
-                <span>Structured Codex Implementation Prompt Example</span>
-                <button type="button" class="copy-btn" data-copy-target="codex-auth-prompt">Copy prompt</button>
-              </div>
-              <pre id="codex-auth-prompt"><code># Task: Implement User Authentication
-
-## Objective
-Implement user registration and login in the existing application.
-
-## Context
-Read before implementation: README.md, docs/architecture.md, AGENTS.md, docs/tasks/task-02-authentication.md
-Inspect existing authentication-related files.
-
-## Instructions
-1. Follow current backend architecture and reuse existing database models.
-2. Hash passwords securely and validate incoming requests.
-3. Handle duplicate registrations and return consistent API responses.
-
-## Restrictions
-- Do not introduce unnecessary dependencies or modify unrelated functionality.
-- Do not hardcode credentials or silently alter database schemas.
-
-## Testing
-Test: successful registration, duplicate registration, invalid credentials, successful login, missing/invalid inputs.
-
-## Completion Report
-Report: files created/modified, summary, dependencies added, tests executed with actual results, known limitations, and assumptions.
-Do not claim that a test passed unless you executed it and observed the result.</code></pre>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Ask ChatGPT to write the <em>implementation specification</em> for Codex — don't ask ChatGPT to blindly write full code for files it cannot inspect.</li>
-                <li>Never assume Codex completed a requirement accurately just because it reported success; review the diff and test output.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q8">
-              <p class="quiz-title">Knowledge Check 08</p>
-              <p class="quiz-question">When using ChatGPT alongside Codex, what should you ask ChatGPT to produce for a feature like authentication?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">All backend files written from memory without seeing the repository.</button>
-                <button type="button" class="quiz-option" data-correct="true">A structured Codex implementation prompt containing context, files to inspect, constraints, acceptance criteria, and testing requirements.</button>
-                <button type="button" class="quiz-option" data-correct="false">A single sentence saying "Implement authentication."</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 9 -->
-          <article class="lesson-card" id="lesson-9" data-level="advanced">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 09</span>
-              <span class="lesson-duration">11 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-9" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Project Documentation as AI Memory</h3>
-            <p class="lesson-lead">
-              Without persistent repository documentation, you have to re-explain architecture and coding rules across every single prompt. Four dedicated files give AI agents instant, consistent memory before coding begins.
-            </p>
-
-            <!-- Interactive Document Blueprint Tabs -->
-            <div class="tabs-widget" data-tabs>
-              <div class="tab-list" role="tablist" aria-label="Core documentation files">
-                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-readme" id="tab-btn-readme">README.md</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arch" id="tab-btn-arch">architecture.md</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-agents" id="tab-btn-agents">AGENTS.md</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-desc" id="tab-btn-desc">description.md / tasks</button>
-              </div>
-
-              <div class="tab-panel is-active" role="tabpanel" id="tab-readme" aria-labelledby="tab-btn-readme">
-                <p><strong>Role:</strong> Project knowledge &amp; development guide (Essential). A new senior developer — or AI — should read it to learn what the app does, how to run it, and what is finished.</p>
-                <p><strong>12 Key Sections:</strong> Project overview, Problem statement, Features, Tech stack, Prerequisites, Installation, Environment variables, Running the app, API overview, Database overview, Development conventions, Current status.</p>
-                <p class="important-note"><strong>Important rule:</strong> <code>README.md</code> must contain <em>verified</em> facts from the codebase, not unverified AI suggestions.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="tab-arch" aria-labelledby="tab-btn-arch" hidden>
-                <p><strong>Role:</strong> Technical design &amp; architectural decisions (Essential). Documents high-level system design, folder structure, and why key choices were made (alternatives + trade-offs).</p>
-                <div class="code-card">
-                  <div class="code-header">
-                    <span>Architectural Decision Record (ADR) Format</span>
-                    <button type="button" class="copy-btn" data-copy-target="adr-sample">Copy snippet</button>
-                  </div>
-                  <pre id="adr-sample"><code>## Authentication Strategy
-Decision: Use JWT-based authentication.
-Reason: Frontend and backend communicate through stateless REST APIs.
-Alternatives: Session-based authentication, OAuth.
-Trade-offs: Simplifies stateless API auth, but token storage and expiration must be handled carefully.</code></pre>
-                </div>
-                <p><em>Why it matters:</em> If Codex tries to introduce Redux when your project uses Context API, point it directly to <code>architecture.md</code>.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="tab-agents" aria-labelledby="tab-btn-agents" hidden>
-                <p><strong>Role:</strong> Repository-level instructions for coding agents (Strongly recommended). Placed in the project root — it is a markdown instruction file, <em>not</em> an executable Python <code>agent.py</code> script.</p>
-                <div class="code-card">
-                  <div class="code-header">
-                    <span>AGENTS.md Blueprint</span>
-                    <button type="button" class="copy-btn" data-copy-target="agents-sample">Copy AGENTS.md</button>
-                  </div>
-                  <pre id="agents-sample"><code># Instructions for AI Coding Agents
-## Role: Act as a senior full-stack developer.
-## Project Rules
-- Follow existing architecture; do not introduce unnecessary dependencies.
-- Reuse existing utilities; do not duplicate logic or touch unrelated files.
-## Before Implementation
-1. Inspect relevant files. 2. Understand existing code. 3. Explain plan.
-## After Implementation
-1. Run relevant tests. 2. Check for errors. 3. Report changes &amp; unverified assumptions.
-## Restrictions
-- Never hardcode secrets, invent API endpoints, or silently change database schemas.</code></pre>
-                </div>
-                <p class="important-note"><strong>Verification Tip:</strong> In Codex, ask <em>"Summarize the current instructions."</em> Your <code>AGENTS.md</code> rules should appear in its answer. A generic <code>agent.py</code> is not automatically loaded as instructions.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="tab-desc" aria-labelledby="tab-btn-desc" hidden>
-                <p><strong>Role:</strong> Individual task specifications (Essential — the most important file in the ChatGPT-to-Codex workflow). Keep separate specs inside <code>docs/tasks/</code> instead of overwriting a single file.</p>
-                <div class="code-card">
-                  <div class="code-header">
-                    <span>Task Specification Blueprint (docs/tasks/task-02-authentication.md)</span>
-                    <button type="button" class="copy-btn" data-copy-target="task-spec-sample">Copy spec</button>
-                  </div>
-                  <pre id="task-spec-sample"><code># Task: User Authentication
-## Objective: Implement user registration and login.
-## Requirements: 1. Register 2. Validate email 3. Hash passwords 4. Login 5. Issue tokens 6. Handle invalid credentials.
-## Technical Constraints: Use existing Express architecture &amp; database; no unapproved auth libraries.
-## Expected Files: auth.routes.js, auth.controller.js, auth.service.js, auth.middleware.js
-## Acceptance Criteria: Registration works; duplicate email rejected; password hashed; valid login returns token; tests pass.
-## Out of Scope: Google OAuth, Password reset, Two-factor authentication.</code></pre>
-                </div>
-              </div>
-            </div>
-
-            <div class="example-block">
-              <div class="block-label">Recommended Project Structure (Adapt to Your Project)</div>
-              <pre class="tree-block"><code>my-project/
-├── client/src/
-├── server/src/
-├── docs/
-│   ├── architecture.md
-│   ├── decisions.md
-│   └── tasks/
-│       ├── task-01-setup.md
-│       ├── task-02-authentication.md
-│       ├── task-03-dashboard.md
-│       └── task-04-testing.md
-├── tests/
-├── AGENTS.md
-├── README.md
-├── .env.example
-├── .gitignore
-└── package.json</code></pre>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li><code>AGENTS.md</code> eliminates repeating coding standards across 30+ tasks; verify your agent loads it.</li>
-                <li>Task specs with explicit <strong>Out of Scope</strong> sections stop agents from over-building features you didn't ask for.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q9">
-              <p class="quiz-title">Knowledge Check 09</p>
-              <p class="quiz-question">How can you verify that Codex is actually loading your repository's <code>AGENTS.md</code> instructions?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Rename the file to <code>agent.py</code> and run Python.</button>
-                <button type="button" class="quiz-option" data-correct="true">Ask Codex to "Summarize the current instructions" and confirm your project rules appear.</button>
-                <button type="button" class="quiz-option" data-correct="false">Paste the entire file at the top of <code>package.json</code>.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 10 -->
-          <article class="lesson-card" id="lesson-10" data-level="advanced">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 10</span>
-              <span class="lesson-duration">12 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-10" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Reducing Hallucinations, Debugging with Evidence &amp; Verification</h3>
-            <p class="lesson-lead">
-              Hallucinations cannot be eliminated completely, but context management, disciplined verification, and controlled execution reduce them dramatically. Follow these 10 engineering safeguards.
-            </p>
-
-            <div class="rules-grid">
-              <div class="rule-item"><strong>1. Never Assume Missing Info</strong><span>Ask Codex to inspect first and ask before guessing payment providers, APIs, or configs.</span></div>
-              <div class="rule-item"><strong>2. Separate Facts &amp; Assumptions</strong><span>Classify every claim as <em>Verified</em>, <em>Assumption</em>, <em>Recommendation</em>, or <em>Unknown</em>.</span></div>
-              <div class="rule-item"><strong>3. Inspect Existing Code</strong><span>Search for existing helpers and endpoints before creating duplicates.</span></div>
-              <div class="rule-item"><strong>4. Ask for Minimal Changes</strong><span>"Make the smallest possible changes required; do not refactor unrelated code."</span></div>
-              <div class="rule-item"><strong>5. Use Acceptance Criteria</strong><span>Measurable conditions determine "done" — not the AI's opinion.</span></div>
-              <div class="rule-item"><strong>6. Verify Through Execution</strong><span>Non-negotiable: run the app, run tests, check API responses, inspect logs, test edge cases.</span></div>
-              <div class="rule-item"><strong>7. Use Git Checkpoints</strong><span>Branch and commit before big AI edits so you can inspect diffs and roll back cleanly.</span></div>
-              <div class="rule-item"><strong>8. Self-Review Challenge</strong><span>Ask AI to act as a reviewer finding bugs &amp; security risks with severity and evidence first.</span></div>
-              <div class="rule-item"><strong>9. Debug with Evidence</strong><span>Share exact error, reproduction steps, expected vs. actual behavior, and recent diffs.</span></div>
-              <div class="rule-item"><strong>10. Check Packages First</strong><span>Verify exact name, publisher, docs, maintenance status, and existing deps before installing.</span></div>
-            </div>
-
-            <div class="concept-grid">
-              <div class="code-card">
-                <div class="code-header">
-                  <span>Git Checkpoints Before &amp; After AI Edits</span>
-                  <button type="button" class="copy-btn" data-copy-target="git-checkpoint-cmds">Copy commands</button>
-                </div>
-                <pre id="git-checkpoint-cmds"><code>git status                        # check what has changed
-git switch -c feature/auth        # work on a separate branch
-git add -p                        # review and stage tracked changes
-git commit -m "Checkpoint before authentication"
-git diff                          # inspect AI edits afterwards
-git restore &lt;file&gt;                # discard uncommitted edits to a file</code></pre>
-                <p class="code-caution"><strong>Caution:</strong> <code>git add -p</code> skips new untracked files (add those by name), and <code>git restore</code> permanently discards uncommitted edits.</p>
-              </div>
-
-              <div class="code-card">
-                <div class="code-header">
-                  <span>Rule 9 · Evidence-Based Debugging Prompt</span>
-                  <button type="button" class="copy-btn" data-copy-target="debug-evidence-prompt">Copy prompt</button>
-                </div>
-                <pre id="debug-evidence-prompt"><code>Something is failing. Do not change any code yet.
-Exact error message: &lt;paste&gt;
-Steps to reproduce: &lt;list&gt;
-Expected behaviour: &lt;describe&gt;
-Actual behaviour: &lt;describe&gt;
-Recent changes: &lt;diff or summary&gt;
-
-Identify the most likely root cause, show the evidence for it, and say how to confirm it.
-Propose the smallest fix only after that.</code></pre>
-              </div>
-            </div>
-
-            <!-- Interactive Claim Classifier -->
-            <div class="classifier-widget" id="claim-classifier">
-              <h4>Practice: Classify Statement Reliability (Rule 2)</h4>
-              <p>Before accepting an AI response, label each statement accurately so recommendations aren't treated as requirements:</p>
-              <div class="classifier-rows">
-                <div class="classifier-row" data-answer="verified">
-                  <span class="claim-text">"I read <code>package.json</code> and confirmed Express 4.18 is installed."</span>
-                  <select aria-label="Classify statement 1">
-                    <option value="">Choose label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-row" data-answer="assumption">
-                  <span class="claim-text">"Users probably log in with email and password instead of phone numbers."</span>
-                  <select aria-label="Classify statement 2">
-                    <option value="">Choose label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-row" data-answer="recommendation">
-                  <span class="claim-text">"Consider adding rate limiting on <code>/api/login</code> to block brute-force attempts."</span>
-                  <select aria-label="Classify statement 3">
-                    <option value="">Choose label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-                <div class="classifier-row" data-answer="unknown">
-                  <span class="claim-text">"The assessment specification does not state whether JWT refresh tokens are needed."</span>
-                  <select aria-label="Classify statement 4">
-                    <option value="">Choose label...</option>
-                    <option value="verified">Verified</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="unknown">Unknown</option>
-                  </select>
-                </div>
-              </div>
-              <div class="classifier-actions">
-                <button type="button" class="btn btn-secondary" id="check-classifications-btn">Check Classifications</button>
-                <span class="classifier-result" id="classifier-result" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>A generated response is never proof of working software — execution and test observation are non-negotiable.</li>
-                <li>Always separate root-cause diagnosis ("do not change code yet") from applying the smallest verified fix.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q10">
-              <p class="quiz-title">Knowledge Check 10</p>
-              <p class="quiz-question">Before using <code>git restore &lt;file&gt;</code> or <code>git add -p</code> around AI-generated code, what important Git behavior must you remember?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false"><code>git add -p</code> automatically stages brand-new untracked files.</button>
-                <button type="button" class="quiz-option" data-correct="true"><code>git add -p</code> skips new untracked files, and <code>git restore</code> permanently discards uncommitted edits.</button>
-                <button type="button" class="quiz-option" data-correct="false"><code>git restore</code> pushes your checkpoint directly to GitHub.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 11 -->
-          <article class="lesson-card" id="lesson-11" data-level="advanced">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 11</span>
-              <span class="lesson-duration">10 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-11" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Token Management, Context Summaries &amp; Security Hygiene</h3>
-            <p class="lesson-lead">
-              Longer prompts do not produce better answers. Aim for <strong>sufficient context, not maximum context</strong>, while enforcing security, traceability, and developer comprehension.
-            </p>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Token-Saving Practice</th>
-                    <th>Engineering Benefit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Dedicated project conversation</td><td>Preserves relevant architectural context without re-onboarding.</td></tr>
-                  <tr><td>Maintain <code>README.md</code> &amp; <code>AGENTS.md</code></td><td>Avoids repeating project background and repository rules every prompt.</td></tr>
-                  <tr><td>Task-specific prompts &amp; small tasks</td><td>Reduces irrelevant context and prevents sprawling code generation.</td></tr>
-                  <tr><td>Targeted file inspection &amp; diffs</td><td>Avoids dumping entire repositories or regenerating complete files.</td></tr>
-                  <tr><td>Concise responses &amp; summaries</td><td>Eliminates duplicate prose and keeps multi-hour threads manageable.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="concept-grid">
-              <div class="code-card">
-                <div class="code-header">
-                  <span>Project Context Summary Template</span>
-                  <button type="button" class="copy-btn" data-copy-target="context-summary-template">Copy summary</button>
-                </div>
-                <pre id="context-summary-template"><code># Current Project Context
-## Project: Analytics Dashboard (React, Node.js, Express, MongoDB)
-## Completed: Project setup, Authentication, Dashboard API
-## Current Task: Implement date-based analytics filtering
-## Important Decisions: JWT auth; existing DB models retained; Context API
-## Pending: Date filtering, Integration testing
-## Known Issues: Pagination needs optimization
-## Next Action: Implement date filtering without touching auth module.</code></pre>
-                <p class="important-note"><strong>Reminder:</strong> A summary is a convenience — <em>never</em> a replacement for real source code, <code>AGENTS.md</code>, or verified docs.</p>
-              </div>
-
-              <div class="concept-box">
-                <h4>Five Essential Production Practices</h4>
-                <ol>
-                  <li><strong>Git Version Control:</strong> Checkpoint major milestones and inspect diffs before committing.</li>
-                  <li><strong>Automated Testing:</strong> Test AI code with real runs, never just conversational review.</li>
-                  <li><strong>Security Review &amp; Secret Protection:</strong> Check auth, authorization, input validation, and DB queries. Keep secrets in <code>.env</code>, list <code>.env</code> in <code>.gitignore</code>, commit only <code>.env.example</code>, and <em>never paste real passwords or API keys into AI prompts</em>.</li>
-                  <li><strong>Requirement Traceability:</strong> Map every requirement &rarr; implementation file &rarr; test &rarr; status.</li>
-                  <li><strong>Developer Understanding:</strong> You must be able to explain every line and decision you submit.</li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="example-block">
-              <div class="block-label">Requirement Traceability Matrix Example</div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr><th>Requirement</th><th>Implementation</th><th>Test</th><th>Status</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Duplicate email is rejected</td><td><code>auth.service.js</code></td><td>Register the same email twice</td><td>Pending &rarr; Verified</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Send only task-relevant files and ask for diffs to protect focus and save tokens.</li>
-                <li>Never paste real credentials, API keys, or personal data into prompts; isolate them in <code>.env</code>.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q11">
-              <p class="quiz-title">Knowledge Check 11</p>
-              <p class="quiz-question">What is the safe way to handle API keys and database passwords when working with AI tools?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false">Paste your real <code>.env</code> file into ChatGPT so it can configure the server accurately.</button>
-                <button type="button" class="quiz-option" data-correct="true">Keep secrets in <code>.env</code>, add <code>.env</code> to <code>.gitignore</code>, commit only <code>.env.example</code> placeholders, and never paste real secrets into prompts.</button>
-                <button type="button" class="quiz-option" data-correct="false">Hardcode secrets inside <code>AGENTS.md</code> so Codex never forgets them.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-
-          <!-- Lesson 12 -->
-          <article class="lesson-card" id="lesson-12" data-level="advanced">
-            <div class="lesson-meta">
-              <span class="lesson-number">Lesson 12</span>
-              <span class="lesson-duration">10 min read</span>
-              <button type="button" class="complete-toggle" data-complete-btn="lesson-12" aria-pressed="false">Mark as complete</button>
-            </div>
-            <h3>Capstone Practice &amp; Final Assessment Checklist</h3>
-            <p class="lesson-lead">
-              Put the entire beginner-to-advanced methodology together with the student notes' hands-on practice exercise and the complete 6-phase Pre-Submission Checklist.
-            </p>
-
-            <div class="example-block">
-              <div class="block-label">Guided Practice Exercise · Client Request: "Build a to-do app."</div>
-              <ol class="walkthrough-list">
-                <li><strong>Write 5+ clarifying questions before any code:</strong> Is it single-user or multi-user? Web or CLI? Where should tasks persist (localStorage vs. database)? Are due dates/priorities needed? What frameworks are allowed?</li>
-                <li><strong>Make reasonable answers &amp; mark each as an Assumption:</strong> e.g., <em>Assumption: Single-user browser app using localStorage, pure HTML/CSS/JS, core CRUD + completion toggle only.</em></li>
-                <li><strong>Write <code>docs/tasks/task-01-setup.md</code>:</strong> Define Objective, Requirements, Technical Constraints, Acceptance Criteria, and Out of Scope (no user accounts or cloud sync yet).</li>
-                <li><strong>Turn it into a Codex prompt:</strong> Include files to inspect, testing steps, and completion report requirements.</li>
-                <li><strong>Peer review:</strong> Swap specs with a classmate and try to find <em>one thing the AI would still have to guess</em> — then tighten the spec.</li>
-              </ol>
-            </div>
-
-            <!-- Interactive 6-Phase Pre-Submission Checklist -->
-            <div class="checklist-widget" id="submission-checklist">
-              <div class="checklist-head">
-                <div>
-                  <h4>Interactive Final Assessment Checklist (Part 11)</h4>
-                  <p>Check off items as you verify your own AI-assisted software project. State is saved locally.</p>
-                </div>
-                <span class="checklist-counter" id="checklist-counter">0 / 18 Verified</span>
-              </div>
-
-              <div class="checklist-phases">
-                <div class="phase-card">
-                  <h5>1. Before Starting</h5>
-                  <label><input type="checkbox" data-check-id="c1"> Dedicated planning conversation created</label>
-                  <label><input type="checkbox" data-check-id="c2"> Complete requirements, objective &amp; constraints shared</label>
-                  <label><input type="checkbox" data-check-id="c3"> Senior-engineer AI role &amp; unclear requirements clarified</label>
-                </div>
-                <div class="phase-card">
-                  <h5>2. Project Setup</h5>
-                  <label><input type="checkbox" data-check-id="c4"> Existing repository inspected read-only</label>
-                  <label><input type="checkbox" data-check-id="c5"> <code>README.md</code>, <code>architecture.md</code> &amp; <code>AGENTS.md</code> created/updated</label>
-                  <label><input type="checkbox" data-check-id="c6"> Git checkpoints &amp; <code>.env</code> hygiene configured</label>
-                </div>
-                <div class="phase-card">
-                  <h5>3. Before Each Feature</h5>
-                  <label><input type="checkbox" data-check-id="c7"> Feature split into a small, focused task spec</label>
-                  <label><input type="checkbox" data-check-id="c8"> Relevant files &amp; measurable acceptance criteria defined</label>
-                  <label><input type="checkbox" data-check-id="c9"> Focused Codex prompt &amp; implementation plan reviewed</label>
-                </div>
-                <div class="phase-card">
-                  <h5>4. During Implementation</h5>
-                  <label><input type="checkbox" data-check-id="c10"> Agent inspected files before modifying code</label>
-                  <label><input type="checkbox" data-check-id="c11"> Existing conventions followed; minimal changes only</label>
-                  <label><input type="checkbox" data-check-id="c12"> Git diff inspected &amp; relevant tests executed</label>
-                </div>
-                <div class="phase-card">
-                  <h5>5. After Implementation</h5>
-                  <label><input type="checkbox" data-check-id="c13"> Output compared against requirements &amp; actual test logs</label>
-                  <label><input type="checkbox" data-check-id="c14"> Issues fixed, docs &amp; architecture decisions updated</label>
-                  <label><input type="checkbox" data-check-id="c15"> Verified changes committed cleanly</label>
-                </div>
-                <div class="phase-card">
-                  <h5>6. Before Submission</h5>
-                  <label><input type="checkbox" data-check-id="c16"> Full application &amp; test suite run cleanly</label>
-                  <label><input type="checkbox" data-check-id="c17"> Integration, security &amp; error handling checked</label>
-                  <label><input type="checkbox" data-check-id="c18"> You can explain every important code path yourself</label>
-                </div>
-              </div>
-            </div>
-
-            <div class="takeaways-box">
-              <h4>Key Takeaways</h4>
-              <ul>
-                <li>Finding what an AI would have to guess <em>before</em> coding is the ultimate test of a specification.</li>
-                <li>Never submit code you cannot explain line by line in an interview or code review.</li>
-              </ul>
-            </div>
-
-            <div class="quiz-box" data-quiz="q12">
-              <p class="quiz-title">Knowledge Check 12</p>
-              <p class="quiz-question">A client says "Build a to-do app." According to the practice exercise, what is your very first step?</p>
-              <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true">Write clarifying questions before any code, document reasonable assumptions, and draft a scoped task specification.</button>
-                <button type="button" class="quiz-option" data-correct="false">Ask Codex to generate React, Redux, and MongoDB authentication immediately.</button>
-                <button type="button" class="quiz-option" data-correct="false">Skip acceptance criteria because a to-do app is simple.</button>
-              </div>
-              <p class="quiz-feedback" aria-live="polite"></p>
-            </div>
-          </article>
-        </section>
+      <div class="modal-body">
+        <label class="modal-field">
+          <span>Student Display Name</span>
+          <input type="text" id="student-name-input" value="Alex Morgan" maxlength="32">
+        </label>
+        <p class="modal-note">All lesson completions, quiz answers, activity updates, and checklist items are saved locally in your browser.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline-danger" id="reset-all-btn">Reset All Progress</button>
+        <button type="button" class="btn-dark-pill" id="save-settings-btn">Save</button>
       </div>
     </div>
-
-    <!-- Searchable Glossary Section -->
-    <section class="section section-tinted" id="glossary" aria-labelledby="glossary-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Quick Reference</p>
-            <h2 id="glossary-title">AI &amp; Engineering Glossary</h2>
-            <p class="section-intro">Filter key terms from AI fundamentals and the <em>Working with AI</em> student notes.</p>
-          </div>
-          <div class="search-wrap">
-            <label class="sr-only" for="glossary-search">Filter glossary terms</label>
-            <input type="search" id="glossary-search" placeholder="Filter glossary (e.g., JWT, token, diff)..." autocomplete="off">
-          </div>
-        </div>
-
-        <div class="glossary-grid" id="glossary-grid">
-          <div class="glossary-card" data-term="hallucination confident false invented">
-            <h3>Hallucination</h3>
-            <p>A confident AI answer that is false or invented — such as non-existent library methods or assumed API endpoints.</p>
-          </div>
-          <div class="glossary-card" data-term="token ai unit text">
-            <h3>Token (AI)</h3>
-            <p>A small unit of text (word, sub-word, or punctuation) that a language model reads or writes.</p>
-          </div>
-          <div class="glossary-card" data-term="context window memory">
-            <h3>Context Window</h3>
-            <p>The maximum amount of text (in tokens) an AI model can consider at once across conversation history and files.</p>
-          </div>
-          <div class="glossary-card" data-term="repository files version history git">
-            <h3>Repository</h3>
-            <p>A project's files together with their complete Git version history.</p>
-          </div>
-          <div class="glossary-card" data-term="diff lines added removed">
-            <h3>Diff</h3>
-            <p>The exact lines added and removed between two versions of a file.</p>
-          </div>
-          <div class="glossary-card" data-term="acceptance criteria done measurable">
-            <h3>Acceptance Criteria</h3>
-            <p>Concrete, measurable conditions that must be met for a task to count as complete.</p>
-          </div>
-          <div class="glossary-card" data-term="rest api http exchange">
-            <h3>REST API</h3>
-            <p>A standard architectural approach for programs to exchange data over HTTP requests and responses.</p>
-          </div>
-          <div class="glossary-card" data-term="jwt json web token identity">
-            <h3>JWT</h3>
-            <p>JSON Web Token — a signed token commonly used to prove a user's identity in stateless APIs.</p>
-          </div>
-          <div class="glossary-card" data-term="authentication who user">
-            <h3>Authentication</h3>
-            <p>Verifying <em>who</em> a user is (for example, checking email and hashed password on login).</p>
-          </div>
-          <div class="glossary-card" data-term="authorization allowed permissions">
-            <h3>Authorization</h3>
-            <p>Verifying <em>what</em> an authenticated user is permitted to access or modify.</p>
-          </div>
-          <div class="glossary-card" data-term="environment variable env config secrets">
-            <h3>Environment Variable</h3>
-            <p>A configuration value (such as an API key or database URL) kept outside source code inside <code>.env</code>.</p>
-          </div>
-          <div class="glossary-card" data-term="agents.md instructions codex">
-            <h3>AGENTS.md</h3>
-            <p>A repository-root markdown convention providing persistent coding rules and restrictions to AI agents.</p>
-          </div>
-        </div>
-        <p class="empty-state hidden" id="glossary-empty">No glossary terms match your search.</p>
-      </div>
-    </section>
-
-    <!-- Final Mastery Assessment -->
-    <section class="section" id="assessment" aria-labelledby="assessment-title">
-      <div class="container assessment-container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Comprehensive Self-Check</p>
-            <h2 id="assessment-title">Final Mastery Check</h2>
-            <p class="section-intro">Test your command of Beginner, Intermediate, and Advanced concepts across 6 real-world scenarios.</p>
-          </div>
-          <div class="assessment-score-pill" id="final-score-pill">Score: 0 / 6</div>
-        </div>
-
-        <form class="final-quiz" id="final-quiz">
-          <fieldset class="fq-item">
-            <legend>1. What is the core principle behind the "Working with AI" methodology?</legend>
-            <label><input type="radio" name="fq1" value="a"> Ask for full code in the first message, then fix errors later.</label>
-            <label><input type="radio" name="fq1" value="b"> Make the AI understand the project, goals, and constraints before asking it to implement anything.</label>
-            <label><input type="radio" name="fq1" value="c"> Paste your entire codebase and secrets into every chat prompt.</label>
-          </fieldset>
-
-          <fieldset class="fq-item">
-            <legend>2. Which of the following is NOT one of the six components of a well-structured prompt?</legend>
-            <label><input type="radio" name="fq2" value="a"> Role and Task</label>
-            <label><input type="radio" name="fq2" value="b"> Constraints and Output Format</label>
-            <label><input type="radio" name="fq2" value="c"> Automatic Deployment</label>
-          </fieldset>
-
-          <fieldset class="fq-item">
-            <legend>3. Why should a separate ChatGPT conversation prepare implementation specs rather than generating unverified files blindly?</legend>
-            <label><input type="radio" name="fq3" value="a"> Because ChatGPT without repository access does not know what real files and conventions exist in your codebase.</label>
-            <label><input type="radio" name="fq3" value="b"> Because ChatGPT cannot output markdown.</label>
-            <label><input type="radio" name="fq3" value="c"> Because specifications are required to run HTML in a browser.</label>
-          </fieldset>
-
-          <fieldset class="fq-item">
-            <legend>4. Which documentation file defines repository-level AI coding rules and restrictions (and is NOT a Python script)?</legend>
-            <label><input type="radio" name="fq4" value="a"> <code>agent.py</code></label>
-            <label><input type="radio" name="fq4" value="b"> <code>AGENTS.md</code></label>
-            <label><input type="radio" name="fq4" value="c"> <code>.env.example</code></label>
-          </fieldset>
-
-          <fieldset class="fq-item">
-            <legend>5. When something breaks in your app, what is the best evidence-based debugging prompt?</legend>
-            <label><input type="radio" name="fq5" value="a"> "It doesn't work, rewrite the whole file."</label>
-            <label><input type="radio" name="fq5" value="b"> Provide exact error message, repro steps, expected vs. actual behavior, and recent diff — and ask for root cause before changing code.</label>
-            <label><input type="radio" name="fq5" value="c"> Install three new packages recommended by the AI immediately.</label>
-          </fieldset>
-
-          <fieldset class="fq-item">
-            <legend>6. What is the correct status of an AI's claim that "authentication works" if no tests have been run yet?</legend>
-            <label><input type="radio" name="fq6" value="a"> Verified fact.</label>
-            <label><input type="radio" name="fq6" value="b"> Unverified assumption — execution and observed test results are non-negotiable.</label>
-            <label><input type="radio" name="fq6" value="c"> Ready for final submission.</label>
-          </fieldset>
-
-          <div class="fq-actions">
-            <button type="submit" class="btn btn-primary">Grade Final Check</button>
-            <button type="button" class="btn btn-secondary" id="reset-final-quiz">Clear Answers</button>
-          </div>
-          <div class="fq-result" id="final-quiz-result" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Working with AI</strong>
-        <p>Progressive educational curriculum from AI fundamentals to verified agentic workflows. Organized around <em>Working with AI: Student Notes</em>.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#roadmap">Roadmap</a>
-        <a href="#beginner">Beginner</a>
-        <a href="#intermediate">Intermediate</a>
-        <a href="#advanced">Advanced</a>
-        <a href="#top">Back to top &uarr;</a>
-      </div>
-    </div>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
