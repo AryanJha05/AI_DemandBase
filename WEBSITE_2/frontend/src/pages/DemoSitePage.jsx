@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Download, ArrowLeft, RefreshCw } from "lucide-react";
-import apiClient from "../api/client";
+import apiClient, { publicApiClient } from "../api/client";
 import IntentBadge from "../components/IntentBadge";
 import { ErrorAlert, SuccessAlert } from "../components/StateBlocks";
 
@@ -10,10 +10,23 @@ import { ErrorAlert, SuccessAlert } from "../components/StateBlocks";
  * Contains Homepage, Product page, Pricing page, About page, Contact page, and Brochure download option.
  * Every interaction dispatches a real POST /api/activities event to the MarketPulse backend.
  */
+const SESSION_STORAGE_KEY = "marketpulse_demo_session_id";
+const COMPANY_STORAGE_KEY = "marketpulse_demo_company_id";
+
+function getOrCreateDemoSessionId() {
+  const existing = sessionStorage.getItem(SESSION_STORAGE_KEY);
+  if (existing) return existing;
+  const fresh = `demo_sess_${Date.now().toString(36)}`;
+  sessionStorage.setItem(SESSION_STORAGE_KEY, fresh);
+  return fresh;
+}
+
 export default function DemoSitePage() {
   const [companies, setCompanies] = useState([]);
-  const [selectedCompanyId, setSelectedCompanyId] = useState("");
-  const [sessionId, setSessionId] = useState(() => `demo_sess_${Date.now().toString(36)}`);
+  const [selectedCompanyId, setSelectedCompanyId] = useState(
+    () => sessionStorage.getItem(COMPANY_STORAGE_KEY) || ""
+  );
+  const [sessionId, setSessionId] = useState(() => getOrCreateDemoSessionId());
   const [activePage, setActivePage] = useState("home");
   const [trackingLog, setTrackingLog] = useState([]);
   const [liveScore, setLiveScore] = useState(null);
@@ -31,11 +44,16 @@ export default function DemoSitePage() {
   useEffect(() => {
     async function loadDemoCompanies() {
       try {
-        const { data } = await apiClient.get("/activities/demo-companies");
+        const { data } = await publicApiClient.get("/activities/demo-companies");
         const list = data.companies || [];
         setCompanies(list);
-        if (list.length > 0) {
+        const savedId = sessionStorage.getItem(COMPANY_STORAGE_KEY);
+        const validSaved = list.find((c) => c._id === savedId);
+        if (validSaved) {
+          setSelectedCompanyId(validSaved._id);
+        } else if (list.length > 0) {
           setSelectedCompanyId(list[0]._id);
+          sessionStorage.setItem(COMPANY_STORAGE_KEY, list[0]._id);
         }
       } catch (err) {
         setError(err.message);
@@ -49,7 +67,7 @@ export default function DemoSitePage() {
       if (!selectedCompanyId) return;
       try {
         const idempotencyKey = `${sessionId}:${eventType}:${visitedPage}:${Math.floor(Date.now() / 10000)}`;
-        const { data } = await apiClient.post("/activities", {
+        const { data } = await publicApiClient.post("/activities", {
           companyId: selectedCompanyId,
           visitorId: `visitor_${selectedCompanyId.slice(-6)}`,
           eventType,
@@ -132,6 +150,7 @@ export default function DemoSitePage() {
 
   function startNewSession() {
     const nextSession = `demo_sess_${Date.now().toString(36)}`;
+    sessionStorage.setItem(SESSION_STORAGE_KEY, nextSession);
     setSessionId(nextSession);
     trackEvent("repeated_visit", `/demo/${activePage}`);
   }
@@ -152,7 +171,9 @@ export default function DemoSitePage() {
             style={{ width: "auto", padding: "0.28rem 0.55rem", fontSize: "0.82rem" }}
             value={selectedCompanyId}
             onChange={(e) => {
-              setSelectedCompanyId(e.target.value);
+              const nextId = e.target.value;
+              sessionStorage.setItem(COMPANY_STORAGE_KEY, nextId);
+              setSelectedCompanyId(nextId);
               setLiveScore(null);
             }}
           >

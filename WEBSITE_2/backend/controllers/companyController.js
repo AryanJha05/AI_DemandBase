@@ -2,6 +2,8 @@ const Company = require("../models/Company");
 const Contact = require("../models/Contact");
 const Lead = require("../models/Lead");
 const Activity = require("../models/Activity");
+const CampaignAccount = require("../models/CampaignAccount");
+const Task = require("../models/Task");
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("../utils/asyncHandler");
 const { ROLES } = require("../utils/constants");
@@ -189,6 +191,8 @@ const deleteCompany = asyncHandler(async (req, res) => {
     Contact.deleteMany({ companyId: company._id }),
     Lead.deleteMany({ companyId: company._id }),
     Activity.deleteMany({ companyId: company._id }),
+    CampaignAccount.deleteMany({ companyId: company._id }),
+    Task.updateMany({ companyId: company._id }, { $set: { companyId: null } }),
     Company.findByIdAndDelete(company._id)
   ]);
 

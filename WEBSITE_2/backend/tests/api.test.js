@@ -368,6 +368,18 @@ test("9. Campaign creation, audience filtering, and analytics", async () => {
   campaignId = campRes.body.campaign._id;
   assert.equal(campRes.body.campaign.analytics.totalTargetedCompanies, 1);
   assert.equal(campRes.body.campaign.analytics.totalContactsTargeted, 1);
+
+  const campEditRes = await request(app)
+    .put(`/api/campaigns/${campaignId}`)
+    .set("Authorization", `Bearer ${marketingToken}`)
+    .send({ description: "Updated Jewellery ERP India ABM campaign" });
+  assert.equal(campEditRes.status, 200);
+  assert.equal(campEditRes.body.campaign.description, "Updated Jewellery ERP India ABM campaign");
+
+  const demoCompaniesRes = await request(app).get("/api/activities/demo-companies");
+  assert.equal(demoCompaniesRes.status, 200);
+  assert.equal(demoCompaniesRes.body.companies.length, 1);
+  assert.equal(demoCompaniesRes.body.companies[0].annualRevenue, undefined);
 });
 
 test("10. Dashboard analytics endpoint returns 8 KPIs and 6 charts", async () => {
@@ -406,6 +418,24 @@ test("11 & 12. Task creation/completion, persisted notifications, and profile/pa
     .send({ status: "Completed" });
   assert.equal(doneRes.status, 200);
   assert.equal(doneRes.body.task.status, "Completed");
+
+  // Past-due pending task automatically transitions to Overdue on GET /api/tasks
+  const overdueTaskRes = await request(app)
+    .post("/api/tasks")
+    .set("Authorization", `Bearer ${repToken}`)
+    .send({
+      title: "Overdue follow-up check",
+      companyId,
+      dueDate: new Date(Date.now() - 86400000).toISOString(),
+      status: "Pending"
+    });
+  assert.equal(overdueTaskRes.status, 201);
+
+  const listTasksRes = await request(app)
+    .get("/api/tasks?filter=pending_or_overdue")
+    .set("Authorization", `Bearer ${repToken}`);
+  assert.equal(listTasksRes.status, 200);
+  assert.ok(listTasksRes.body.tasks.some((t) => t._id === overdueTaskRes.body.task._id && t.status === "Overdue"));
 
   const notifRes = await request(app)
     .get("/api/notifications")
@@ -450,11 +480,39 @@ test("13. Optional AI endpoints grounded in MongoDB records", async () => {
   assert.equal(sumRes.status, 200);
   assert.ok(sumRes.body.summary.includes("ABC Jewellery"));
 
+  // Cross-rep isolation on AI endpoints
+  const rep2SumRes = await request(app)
+    .get(`/api/ai/account-summary/${companyId}`)
+    .set("Authorization", `Bearer ${rep2Token}`);
+  assert.equal(rep2SumRes.status, 403);
+
+  const rep2NlRes = await request(app)
+    .post("/api/ai/nl-search")
+    .set("Authorization", `Bearer ${rep2Token}`)
+    .send({ query: "Show me jewellery companies in Mumbai with high buying intent" });
+  assert.equal(rep2NlRes.status, 200);
+  assert.equal(rep2NlRes.body.results.length, 0);
+
   // Confirm company archival works cleanly
   const archiveRes = await request(app)
     .delete(`/api/companies/${companyId}?archive=true`)
     .set("Authorization", `Bearer ${adminToken}`);
   assert.equal(archiveRes.status, 200);
   assert.equal(archiveRes.body.company.isArchived, true);
+
+  // Confirm permanent delete cleans up CampaignAccount join links
+  const tempCo = await request(app)
+    .post("/api/companies")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({ companyName: "Temp Co", industry: "Jewellery", location: "India", companySize: "Medium" });
+  assert.equal(tempCo.status, 201);
+  await CampaignAccount.create({ campaignId, companyId: tempCo.body.company._id });
+  const delCo = await request(app)
+    .delete(`/api/companies/${tempCo.body.company._id}`)
+    .set("Authorization", `Bearer ${adminToken}`);
+  assert.equal(delCo.status, 200);
+  const orphanLinks = await CampaignAccount.countDocuments({ companyId: tempCo.body.company._id });
+  assert.equal(orphanLinks, 0);
+
   assert.ok(adminId && campaignId);
 });

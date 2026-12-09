@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Sparkles, UserPlus } from "lucide-react";
 import apiClient from "../api/client";
+import { useAuth } from "../context/AuthContext";
 import { formatCurrency, formatDateTime } from "../utils/formatters";
 import IntentBadge from "../components/IntentBadge";
 import Modal from "../components/Modal";
@@ -9,6 +10,8 @@ import { LoadingState, ErrorAlert, SuccessAlert } from "../components/StateBlock
 
 export default function CompanyDetailsPage() {
   const { id } = useParams();
+  const { user } = useAuth();
+  const canManageContacts = ["admin", "sales_manager", "sales_rep"].includes(user?.role);
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -163,9 +166,11 @@ export default function CompanyDetailsPage() {
         <div className="card">
           <div className="card-header">
             <h2>Associated Contacts ({contacts.length})</h2>
-            <button type="button" className="btn btn-sm btn-secondary" onClick={() => setContactModal(true)}>
-              <UserPlus size={14} /> Add Contact
-            </button>
+            {canManageContacts && (
+              <button type="button" className="btn btn-sm btn-secondary" onClick={() => setContactModal(true)}>
+                <UserPlus size={14} /> Add Contact
+              </button>
+            )}
           </div>
           {contacts.length === 0 ? (
             <p style={{ color: "var(--text-muted)" }}>No contacts added for this company yet.</p>

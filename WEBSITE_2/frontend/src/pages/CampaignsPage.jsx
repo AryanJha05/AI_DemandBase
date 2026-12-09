@@ -1,12 +1,27 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Sparkles, Eye, Archive, Trash2 } from "lucide-react";
+import { Plus, Sparkles, Eye, Edit2, Archive, Trash2 } from "lucide-react";
 import apiClient from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { CAMPAIGN_STATUSES, COMPANY_SIZES, formatDate } from "../utils/formatters";
 import IntentBadge from "../components/IntentBadge";
 import Modal from "../components/Modal";
 import { LoadingState, EmptyState, ErrorAlert, SuccessAlert } from "../components/StateBlocks";
+
+function createDefaultCampaignForm() {
+  return {
+    campaignName: "",
+    description: "",
+    targetIndustry: "Jewellery",
+    targetLocation: "India",
+    minIntentScore: 60,
+    targetSizes: ["Medium", "Large"],
+    startDate: new Date().toISOString().slice(0, 10),
+    endDate: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
+    status: "Active",
+    targetAccountGoal: 2
+  };
+}
 
 export default function CampaignsPage() {
   const { user } = useAuth();
@@ -18,20 +33,11 @@ export default function CampaignsPage() {
   const [success, setSuccess] = useState("");
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [previewMatches, setPreviewMatches] = useState(null);
+  const [selectedCompanyIds, setSelectedCompanyIds] = useState([]);
   const [aiCopy, setAiCopy] = useState(null);
-  const [form, setForm] = useState({
-    campaignName: "",
-    description: "",
-    targetIndustry: "Jewellery",
-    targetLocation: "India",
-    minIntentScore: 60,
-    targetSizes: ["Medium", "Large"],
-    startDate: new Date().toISOString().slice(0, 10),
-    endDate: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
-    status: "Active",
-    targetAccountGoal: 2
-  });
+  const [form, setForm] = useState(createDefaultCampaignForm);
 
   const loadCampaigns = useCallback(async () => {
     setLoading(true);
@@ -50,6 +56,35 @@ export default function CampaignsPage() {
     loadCampaigns();
   }, [loadCampaigns]);
 
+  function openCreateModal() {
+    setEditingId(null);
+    setForm(createDefaultCampaignForm());
+    setPreviewMatches(null);
+    setSelectedCompanyIds([]);
+    setAiCopy(null);
+    setModalOpen(true);
+  }
+
+  function openEditModal(c) {
+    setEditingId(c._id);
+    setForm({
+      campaignName: c.campaignName,
+      description: c.description,
+      targetIndustry: c.targetIndustry || "",
+      targetLocation: c.targetLocation || "",
+      minIntentScore: c.minIntentScore ?? 0,
+      targetSizes: c.targetSizes || [],
+      startDate: c.startDate ? new Date(c.startDate).toISOString().slice(0, 10) : "",
+      endDate: c.endDate ? new Date(c.endDate).toISOString().slice(0, 10) : "",
+      status: c.status || "Draft",
+      targetAccountGoal: c.targetAccountGoal ?? 2
+    });
+    setPreviewMatches(null);
+    setSelectedCompanyIds([]);
+    setAiCopy(null);
+    setModalOpen(true);
+  }
+
   function toggleSize(sz) {
     setForm((prev) => ({
       ...prev,
@@ -57,6 +92,12 @@ export default function CampaignsPage() {
         ? prev.targetSizes.filter((s) => s !== sz)
         : [...prev.targetSizes, sz]
     }));
+  }
+
+  function toggleSelectedCompany(companyId) {
+    setSelectedCompanyIds((prev) =>
+      prev.includes(companyId) ? prev.filter((id) => id !== companyId) : [...prev, companyId]
+    );
   }
 
   async function handlePreviewAudience() {
@@ -67,7 +108,9 @@ export default function CampaignsPage() {
         minIntentScore: form.minIntentScore,
         targetSizes: form.targetSizes
       });
-      setPreviewMatches(data.companies || []);
+      const list = data.companies || [];
+      setPreviewMatches(list);
+      setSelectedCompanyIds(list.map((c) => c._id));
     } catch (err) {
       setError(err.message);
     }
@@ -92,11 +135,20 @@ export default function CampaignsPage() {
     }
   }
 
-  async function handleCreateCampaign(e) {
+  async function handleSaveCampaign(e) {
     e.preventDefault();
     try {
-      await apiClient.post("/campaigns", form);
-      setSuccess("Campaign created and target accounts matched.");
+      const payload = { ...form };
+      if (previewMatches) {
+        payload.selectedCompanyIds = selectedCompanyIds;
+      }
+      if (editingId) {
+        await apiClient.put(`/campaigns/${editingId}`, payload);
+        setSuccess("Campaign updated successfully.");
+      } else {
+        await apiClient.post("/campaigns", payload);
+        setSuccess("Campaign created and target accounts matched.");
+      }
       setModalOpen(false);
       setPreviewMatches(null);
       setAiCopy(null);
@@ -125,7 +177,7 @@ export default function CampaignsPage() {
           <p>Target accounts by industry, geography, company size, and buying intent threshold.</p>
         </div>
         {canManage && (
-          <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>
+          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
             <Plus size={16} /> Create Campaign
           </button>
         )}
@@ -158,10 +210,13 @@ export default function CampaignsPage() {
                   </Link>
                   {canManage && (
                     <>
-                      <button type="button" className="btn btn-sm btn-secondary" onClick={() => handleArchiveOrDelete(c, true)}>
+                      <button type="button" className="btn btn-sm btn-secondary" onClick={() => openEditModal(c)} title="Edit Campaign">
+                        <Edit2 size={13} />
+                      </button>
+                      <button type="button" className="btn btn-sm btn-secondary" onClick={() => handleArchiveOrDelete(c, true)} title="Archive Campaign">
                         <Archive size={13} />
                       </button>
-                      <button type="button" className="btn btn-sm btn-danger" onClick={() => handleArchiveOrDelete(c, false)}>
+                      <button type="button" className="btn btn-sm btn-danger" onClick={() => handleArchiveOrDelete(c, false)} title="Delete Campaign">
                         <Trash2 size={13} />
                       </button>
                     </>
@@ -180,8 +235,8 @@ export default function CampaignsPage() {
         </div>
       )}
 
-      <Modal isOpen={modalOpen} title="Create ABM Campaign" onClose={() => setModalOpen(false)}>
-        <form onSubmit={handleCreateCampaign}>
+      <Modal isOpen={modalOpen} title={editingId ? "Edit ABM Campaign" : "Create ABM Campaign"} onClose={() => setModalOpen(false)}>
+        <form onSubmit={handleSaveCampaign}>
           <div className="form-grid">
             <div className="form-field full">
               <label>Campaign Name *</label>
@@ -243,17 +298,27 @@ export default function CampaignsPage() {
 
           <div style={{ marginTop: "0.85rem" }}>
             <button type="button" className="btn btn-secondary btn-sm" onClick={handlePreviewAudience}>
-              Preview Matching Companies
+              Preview &amp; Select Matching Companies
             </button>
             {previewMatches && (
               <div style={{ marginTop: "0.65rem", background: "var(--bg-page)", padding: "0.75rem", borderRadius: "6px", border: "1px solid var(--border)" }}>
-                <strong>Matched Accounts ({previewMatches.length}):</strong>
+                <strong>Matched Accounts ({selectedCompanyIds.length} of {previewMatches.length} selected):</strong>
                 {previewMatches.length === 0 ? (
                   <p style={{ margin: "0.3rem 0 0", fontSize: "0.83rem" }}>No accounts match current criteria.</p>
                 ) : (
-                  <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem", fontSize: "0.84rem" }}>
+                  <ul style={{ margin: "0.4rem 0 0", paddingLeft: 0, listStyle: "none", display: "grid", gap: "0.35rem", fontSize: "0.84rem" }}>
                     {previewMatches.map((m) => (
-                      <li key={m._id}>{m.companyName} ({m.location}, {m.companySize}) — <IntentBadge score={m.intentScore} /></li>
+                      <li key={m._id}>
+                        <label style={{ display: "flex", alignItems: "center", gap: "0.45rem", cursor: "pointer" }}>
+                          <input
+                            type="checkbox"
+                            checked={selectedCompanyIds.includes(m._id)}
+                            onChange={() => toggleSelectedCompany(m._id)}
+                          />
+                          <span>{m.companyName} ({m.location}, {m.companySize}) —</span>
+                          <IntentBadge score={m.intentScore} />
+                        </label>
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -263,7 +328,7 @@ export default function CampaignsPage() {
 
           <div className="modal-actions">
             <button type="button" className="btn btn-secondary" onClick={() => setModalOpen(false)}>Cancel</button>
-            <button type="submit" className="btn btn-primary">Launch Campaign</button>
+            <button type="submit" className="btn btn-primary">{editingId ? "Update Campaign" : "Launch Campaign"}</button>
           </div>
         </form>
       </Modal>

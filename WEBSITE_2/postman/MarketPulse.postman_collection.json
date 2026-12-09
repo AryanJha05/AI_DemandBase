@@ -2,53 +2,252 @@
   "info": {
     "name": "MarketPulse MERN API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Postman collection for MarketPulse B2B Sales & Marketing Intelligence Platform"
+    "description": "Complete Postman collection for MarketPulse B2B Sales & Marketing Intelligence Platform"
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:5000/api" },
     { "key": "token", "value": "" },
-    { "key": "companyId", "value": "" }
+    { "key": "companyId", "value": "" },
+    { "key": "leadId", "value": "" },
+    { "key": "campaignId", "value": "" },
+    { "key": "taskId", "value": "" }
   ],
   "item": [
     {
-      "name": "Auth - Login",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/auth/login",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"admin@marketpulse.dev\",\n  \"password\": \"Password@123\"\n}"
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Sales Rep",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Rep\",\n  \"email\": \"newrep@marketpulse.dev\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@marketpulse.dev\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
         }
-      }
+      ]
     },
     {
-      "name": "Companies - List",
-      "request": {
-        "method": "GET",
-        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-        "url": "{{baseUrl}}/companies?page=1&limit=10&sortBy=intentScore"
-      }
-    },
-    {
-      "name": "Activities - Record Visitor Event",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/activities",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"companyId\": \"{{companyId}}\",\n  \"eventType\": \"pricing_visit\",\n  \"visitedPage\": \"/pricing\",\n  \"sessionId\": \"postman_sess_01\"\n}"
+      "name": "Users (Admin)",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Team Lead\",\n  \"email\": \"lead@marketpulse.dev\",\n  \"password\": \"Password@123\",\n  \"role\": \"sales_manager\"\n}"
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "Analytics - Dashboard",
-      "request": {
-        "method": "GET",
-        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-        "url": "{{baseUrl}}/analytics/dashboard"
-      }
+      "name": "Companies, Contacts & Leads",
+      "item": [
+        {
+          "name": "List Companies (Search, Filter, Sort, Paginate)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/companies?page=1&limit=10&sortBy=intentScore&sortOrder=desc"
+          }
+        },
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/companies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Emerald Jewels Pvt Ltd\",\n  \"industry\": \"Jewellery\",\n  \"location\": \"Mumbai, India\",\n  \"employeeCount\": 120,\n  \"annualRevenue\": 35000000,\n  \"companySize\": \"Medium\",\n  \"status\": \"Prospect\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Company Details & Intent Breakdown",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/companies/{{companyId}}"
+          }
+        },
+        {
+          "name": "List Contacts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/contacts"
+          }
+        },
+        {
+          "name": "List Leads",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/leads"
+          }
+        },
+        {
+          "name": "Update Lead Stage",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/leads/{{leadId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Proposal\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities & Intent Scoring",
+      "item": [
+        {
+          "name": "Demo Companies (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/activities/demo-companies"
+          }
+        },
+        {
+          "name": "Record Visitor Activity",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/activities",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": \"{{companyId}}\",\n  \"eventType\": \"pricing_visit\",\n  \"visitedPage\": \"/pricing\",\n  \"sessionId\": \"postman_sess_01\",\n  \"idempotencyKey\": \"postman_sess_01:pricing_visit:1\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Campaigns, Tasks, Notifications & Analytics",
+      "item": [
+        {
+          "name": "Preview Campaign Audience",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/campaigns/preview-audience",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetIndustry\": \"Jewellery\",\n  \"targetLocation\": \"India\",\n  \"minIntentScore\": 60,\n  \"targetSizes\": [\"Medium\", \"Large\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Campaign Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/campaigns/{{campaignId}}"
+          }
+        },
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Dashboard Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/analytics/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Optional AI Extensions",
+      "item": [
+        {
+          "name": "AI Account Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/ai/account-summary/{{companyId}}"
+          }
+        },
+        {
+          "name": "AI Natural Language Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/ai/nl-search",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Show me jewellery companies in Mumbai with high buying intent\"\n}"
+            }
+          }
+        }
+      ]
     }
   ]
 }

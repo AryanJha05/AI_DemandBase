@@ -173,9 +173,13 @@ function parseNaturalLanguageFilters(queryText) {
   return filters;
 }
 
-async function runNaturalLanguageSearch(queryText) {
+async function runNaturalLanguageSearch(queryText, user = null) {
   const parsed = parseNaturalLanguageFilters(queryText);
   const mongoQuery = { isArchived: false };
+
+  if (user?.role === "sales_rep") {
+    mongoQuery.assignedTo = user._id;
+  }
 
   if (parsed.industry) mongoQuery.industry = new RegExp(parsed.industry, "i");
   if (parsed.location) mongoQuery.location = new RegExp(parsed.location, "i");
