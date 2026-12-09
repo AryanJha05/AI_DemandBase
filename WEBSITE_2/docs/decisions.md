@@ -39,3 +39,11 @@ Documented per `Working with AI Student Notes.pdf` (Part 3 & Part 10) to preserv
 - **Reason:** Keeps the core platform 100% functional offline/without paid API credentials while supporting real LLM enrichment when configured, without fabricating results.
 - **Alternatives Considered:** Requiring a mandatory external LLM API key for app startup.
 - **Trade-offs:** Deterministic summaries are concise and factual rather than conversational when `GEMINI_API_KEY` is unset.
+
+## ADR-07: Docker Compose for Local Development and Unified Application Execution
+- **Decision:** Add `WEBSITE_2/compose.yaml` with `backend/Dockerfile`, `frontend/Dockerfile`, `mongo:7`, internal bridge networking (`marketpulse_net`), and named volumes (`mongo_data`, `uploads_data`), using an env-configured Vite proxy (`BACKEND_URL`) with localhost fallback.
+- **Reason:** Eliminates manual three-terminal startup (`frontend`, `backend`, `mongod`) for local development and evaluation while preserving manual execution compatibility.
+- **Alternatives Considered:** Serving a built frontend behind Nginx, introducing Kubernetes manifests, or replacing Vite dev server inside containers.
+- **Trade-offs:** Images bake in source code at build time (requiring `docker compose up --build` after code edits) and run Vite dev mode rather than a production static CDN/Nginx container; however, the logical MERN architecture, schemas, APIs, and UI remain 100% unchanged.
+- **Impact on Existing Architecture:** Zero change to application architecture, database schemas, REST endpoints, Socket.IO workflows, or manual non-Docker development.
+- **Local Development Limitations:** Requires Docker Engine + Compose v2 and free host ports `5173` and `5000`; `backend/seed.js` remains a manual initialization step (`docker compose exec backend npm run seed`) to prevent accidental data loss.

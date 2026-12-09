@@ -361,6 +361,10 @@ Keep local secrets in ignored `.env` files and commit only examples. The backend
 
 For deployment, configure the frontend origin explicitly in CORS and Socket.IO, use HTTPS, set production secrets in the hosting provider, restrict upload type/size, and use a MongoDB deployment that supports any transactions the implementation depends on. Add health/readiness checks and structured logs before production use.
 
+### 10.1 Optional Containerized Execution (Docker Compose)
+
+MarketPulse can optionally be executed as three containerized services (`frontend`, `backend`, `mongodb`) via `WEBSITE_2/compose.yaml` (see `docs/DOCKER_SETUP.md`). Docker acts strictly as an infrastructure wrapper: `frontend` runs the existing Vite server proxying `/api`, `/socket.io`, and `/uploads` to `http://backend:5000`, `backend` connects to `mongodb://mongodb:27017/marketpulse` with persistent `uploads_data`, and `mongodb` (`mongo:7`) persists data in `mongo_data`. All application layers, schemas, APIs, and business rules remain unchanged.
+
 ## 11. Known verification items / engineering risks
 
 These are explicit review targets inferred from the current code shape; they are not claims that a defect has already been reproduced:

@@ -8,6 +8,7 @@ Full-stack MERN application built from `PROJECT DOCUMENTATION.docx.pdf` (inspire
 - [Architectural Decisions (ADRs)](docs/decisions.md) — recorded technical decisions, alternatives, and trade-offs
 - [Requirement Traceability Matrix](docs/TRACEABILITY.md) — requirement-to-implementation-to-test mapping
 - [Task Specifications](docs/tasks/) — modular task specs (`task-01` through `task-05`)
+- [Docker Setup Guide](docs/DOCKER_SETUP.md) — Docker Compose topology, volumes, seeding, and troubleshooting
 - [Database Design](docs/DATABASE_DESIGN.md)
 - [REST API Documentation](docs/API_DOCUMENTATION.md)
 
@@ -42,7 +43,57 @@ WEBSITE_2/
 └── postman/           # MarketPulse.postman_collection.json
 ```
 
-## Quick Start (Local Development)
+## Running MarketPulse with Docker Compose
+
+Run the full MERN stack (`frontend`, `backend`, `mongodb`) from `WEBSITE_2/` without launching separate terminals or a host MongoDB instance. See [docs/DOCKER_SETUP.md](docs/DOCKER_SETUP.md) for full details.
+
+### Docker Prerequisites
+- Docker Engine (`docker --version`)
+- Docker Compose v2 (`docker compose version`)
+
+### 1. Environment Setup
+```bash
+cd WEBSITE_2
+cp .env.example .env
+```
+Generate a secure `JWT_SECRET` and set it in `WEBSITE_2/.env`:
+```bash
+openssl rand -hex 32
+```
+
+### 2. Build & Start
+```bash
+docker compose build
+docker compose up -d
+# Or build and start in one command:
+docker compose up --build -d
+```
+
+### 3. Initialize Demo Data (Fresh / Disposable Database Only)
+`backend/seed.js` clears existing records before seeding, so run it manually only on a fresh database:
+```bash
+docker compose exec backend npm run seed
+```
+
+### 4. Application URLs
+- **MarketPulse:** `http://localhost:5173`
+- **SwarnaERP Demo Website:** `http://localhost:5173/demo-site`
+- **Backend Health:** `http://localhost:5000/api/health`
+
+### 5. Status, Logs, Restart & Shutdown
+```bash
+docker compose ps         # Check container status & health
+docker compose logs -f    # Follow container logs
+docker compose restart    # Restart all services
+docker compose down       # Stop containers (preserves volumes)
+```
+
+### 6. Persistent Data & Troubleshooting
+- Database records (`mongo_data`) and uploaded company logos (`uploads_data`) persist across `docker compose restart` and `docker compose down`. Docker MongoDB uses its own isolated volume separate from any host MongoDB installation. **Avoid `docker compose down -v`**, which permanently deletes persistent volumes.
+- If ports `5000` or `5173` fail to bind, stop any manual local `npm run dev` servers first.
+- If the backend exits immediately with `JWT_SECRET environment variable is required`, verify `WEBSITE_2/.env` exists and sets `JWT_SECRET`.
+
+## Quick Start (Manual Local Development)
 
 ### 1. Prerequisites
 - Node.js `>= 18`
