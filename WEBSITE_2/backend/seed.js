@@ -13,6 +13,9 @@ const { syncCampaignAccounts } = require("./services/campaignService");
 const { ROLES, SCORING_RULES } = require("./utils/constants");
 
 async function seed() {
+  if (process.env.NODE_ENV === "production" && process.env.ALLOW_PROD_SEED !== "true") {
+    throw new Error("Refusing to wipe and seed database when NODE_ENV=production.");
+  }
   await connectDB();
   console.log("Connected to MongoDB. Clearing existing MarketPulse collections...");
 

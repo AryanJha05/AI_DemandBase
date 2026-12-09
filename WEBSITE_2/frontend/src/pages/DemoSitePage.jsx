@@ -48,12 +48,14 @@ export default function DemoSitePage() {
     async (eventType, visitedPage, extra = {}) => {
       if (!selectedCompanyId) return;
       try {
+        const idempotencyKey = `${sessionId}:${eventType}:${visitedPage}:${Math.floor(Date.now() / 10000)}`;
         const { data } = await apiClient.post("/activities", {
           companyId: selectedCompanyId,
           visitorId: `visitor_${selectedCompanyId.slice(-6)}`,
           eventType,
           visitedPage,
           sessionId,
+          idempotencyKey,
           ...extra
         });
 

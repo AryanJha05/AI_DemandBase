@@ -2,8 +2,12 @@
 
 Full-stack MERN application built from `PROJECT DOCUMENTATION.docx.pdf` (inspired by Demandbase — Account-Based Marketing and Go-to-Market Platform), centered on a Jewellery ERP software B2B sales workflow.
 
-## Project planning
-- [Architecture & Implementation Plan](docs/ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md) — system architecture, data relationships, role boundaries, workflows, phased delivery, acceptance criteria, testing strategy and verification risks.
+## Project planning & engineering docs
+- [AGENTS.md](AGENTS.md) — AI coding agent rules and verification checklist for `WEBSITE_2`
+- [Architecture & Implementation Plan](docs/ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md) — system architecture, data relationships, role boundaries, workflows, phased delivery, acceptance criteria, testing strategy and verification risks
+- [Architectural Decisions (ADRs)](docs/decisions.md) — recorded technical decisions, alternatives, and trade-offs
+- [Requirement Traceability Matrix](docs/TRACEABILITY.md) — requirement-to-implementation-to-test mapping
+- [Task Specifications](docs/tasks/) — modular task specs (`task-01` through `task-05`)
 - [Database Design](docs/DATABASE_DESIGN.md)
 - [REST API Documentation](docs/API_DOCUMENTATION.md)
 

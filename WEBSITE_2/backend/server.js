@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const app = require("./app");
 const connectDB = require("./config/db");
 const config = require("./config/env");
+const User = require("./models/User");
 
 async function startServer() {
   try {
@@ -19,13 +20,17 @@ async function startServer() {
       }
     });
 
-    io.use((socket, next) => {
+    io.use(async (socket, next) => {
       const token = socket.handshake.auth?.token;
       if (!token) return next(new Error("Authentication token required"));
       try {
         const decoded = jwt.verify(token, config.jwtSecret);
-        socket.userId = decoded.id;
-        socket.userRole = decoded.role;
+        const user = await User.findById(decoded.id).select("_id role isActive").lean();
+        if (!user || !user.isActive) {
+          return next(new Error("User account is inactive or no longer exists"));
+        }
+        socket.userId = String(user._id);
+        socket.userRole = user.role;
         return next();
       } catch {
         return next(new Error("Invalid socket authentication token"));

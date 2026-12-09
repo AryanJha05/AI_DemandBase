@@ -16,11 +16,13 @@ const Campaign = require("../models/Campaign");
 const CampaignAccount = require("../models/CampaignAccount");
 const Task = require("../models/Task");
 const Notification = require("../models/Notification");
+const { classifyIntent } = require("../services/intentScoringService");
 
 const TEST_DB = "mongodb://127.0.0.1:27017/marketpulse_test";
 
 let adminToken = "";
 let repToken = "";
+let rep2Token = "";
 let marketingToken = "";
 let adminId = "";
 let repId = "";
@@ -58,7 +60,7 @@ test.after(async () => {
   await mongoose.connection.close();
 });
 
-test("1. Registration with valid & invalid info", async () => {
+test("1. Registration validation, duplicate check, and privilege-escalation prevention", async () => {
   const invalidRes = await request(app).post("/api/auth/register").send({
     name: "A",
     email: "not-an-email",
@@ -67,11 +69,12 @@ test("1. Registration with valid & invalid info", async () => {
   assert.equal(invalidRes.status, 400);
   assert.equal(invalidRes.body.success, false);
 
+  // Attempting to self-assign admin role during public registration must still yield sales_rep
   const repRes = await request(app).post("/api/auth/register").send({
     name: "Test Sales Rep",
     email: "rep.test@marketpulse.dev",
     password: "Password@123",
-    role: "sales_rep"
+    role: "admin"
   });
   assert.equal(repRes.status, 201);
   assert.ok(repRes.body.token);
@@ -80,17 +83,23 @@ test("1. Registration with valid & invalid info", async () => {
   repToken = repRes.body.token;
   repId = repRes.body.user._id;
 
-  const mktRes = await request(app).post("/api/auth/register").send({
-    name: "Test Marketing Mgr",
-    email: "mkt.test@marketpulse.dev",
-    password: "Password@123",
-    role: "marketing_manager"
+  const dupEmailRes = await request(app).post("/api/auth/register").send({
+    name: "Dup Rep",
+    email: "rep.test@marketpulse.dev",
+    password: "Password@123"
   });
-  assert.equal(mktRes.status, 201);
-  marketingToken = mktRes.body.token;
+  assert.equal(dupEmailRes.status, 409);
+
+  const rep2Res = await request(app).post("/api/auth/register").send({
+    name: "Second Sales Rep",
+    email: "rep2.test@marketpulse.dev",
+    password: "Password@123"
+  });
+  assert.equal(rep2Res.status, 201);
+  rep2Token = rep2Res.body.token;
 });
 
-test("2. Login with correct & incorrect credentials", async () => {
+test("2. Login with correct & incorrect credentials + Admin provisioning Marketing Manager", async () => {
   const badRes = await request(app).post("/api/auth/login").send({
     email: "admin.test@marketpulse.dev",
     password: "WrongPassword"
@@ -104,6 +113,25 @@ test("2. Login with correct & incorrect credentials", async () => {
   assert.equal(okRes.status, 200);
   assert.ok(okRes.body.token);
   adminToken = okRes.body.token;
+
+  // Admin creates marketing_manager via /api/users
+  const createMkt = await request(app)
+    .post("/api/users")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({
+      name: "Test Marketing Mgr",
+      email: "mkt.test@marketpulse.dev",
+      password: "Password@123",
+      role: "marketing_manager"
+    });
+  assert.equal(createMkt.status, 201);
+
+  const mktLogin = await request(app).post("/api/auth/login").send({
+    email: "mkt.test@marketpulse.dev",
+    password: "Password@123"
+  });
+  assert.equal(mktLogin.status, 200);
+  marketingToken = mktLogin.body.token;
 });
 
 test("3. Unauthorized API access is blocked (401)", async () => {
@@ -135,7 +163,7 @@ test("4. Role-based permissions enforcement (403)", async () => {
   assert.equal(repCampaignCreate.status, 403);
 });
 
-test("5. Company creation, modification, ObjectId validation & search", async () => {
+test("5. Company creation, modification, ObjectId validation, search & cross-rep isolation", async () => {
   const createRes = await request(app)
     .post("/api/companies")
     .set("Authorization", `Bearer ${adminToken}`)
@@ -170,9 +198,21 @@ test("5. Company creation, modification, ObjectId validation & search", async ()
     .set("Authorization", `Bearer ${repToken}`);
   assert.equal(listRes.status, 200);
   assert.equal(listRes.body.companies.length, 1);
+
+  // Cross-rep isolation: rep2 cannot view or update rep1's assigned company
+  const rep2View = await request(app)
+    .get(`/api/companies/${companyId}`)
+    .set("Authorization", `Bearer ${rep2Token}`);
+  assert.equal(rep2View.status, 403);
+
+  const rep2Edit = await request(app)
+    .put(`/api/companies/${companyId}`)
+    .set("Authorization", `Bearer ${rep2Token}`)
+    .send({ employeeCount: 999 });
+  assert.equal(rep2Edit.status, 403);
 });
 
-test("6. Contact and lead management across stages & notes", async () => {
+test("6. Contact and lead management across stages, notes & cross-rep isolation", async () => {
   const cRes = await request(app)
     .post("/api/contacts")
     .set("Authorization", `Bearer ${repToken}`)
@@ -186,6 +226,18 @@ test("6. Contact and lead management across stages & notes", async () => {
     });
   assert.equal(cRes.status, 201);
   contactId = cRes.body.contact._id;
+
+  const rep2ContactCreate = await request(app)
+    .post("/api/contacts")
+    .set("Authorization", `Bearer ${rep2Token}`)
+    .send({
+      firstName: "Blocked",
+      lastName: "Contact",
+      email: "blocked@example.com",
+      designation: "Manager",
+      companyId
+    });
+  assert.equal(rep2ContactCreate.status, 403);
 
   const lRes = await request(app)
     .post("/api/leads")
@@ -208,6 +260,12 @@ test("6. Contact and lead management across stages & notes", async () => {
   assert.equal(stageRes.status, 200);
   assert.equal(stageRes.body.lead.status, "Proposal");
 
+  const rep2LeadUpdate = await request(app)
+    .put(`/api/leads/${leadId}`)
+    .set("Authorization", `Bearer ${rep2Token}`)
+    .send({ status: "Lost" });
+  assert.equal(rep2LeadUpdate.status, 403);
+
   const noteRes = await request(app)
     .post(`/api/leads/${leadId}/notes`)
     .set("Authorization", `Bearer ${repToken}`)
@@ -216,13 +274,20 @@ test("6. Contact and lead management across stages & notes", async () => {
   assert.equal(noteRes.body.notes.length, 1);
 });
 
-test("7 & 8. Activity recording, duplicate guard, and 80-pt Intent Score calculation", async () => {
+test("7 & 8. Activity recording, idempotencyKey & session dedupe, boundaries, and 80-pt Intent Score", async () => {
+  assert.equal(classifyIntent(0), "Low Intent");
+  assert.equal(classifyIntent(39), "Low Intent");
+  assert.equal(classifyIntent(40), "Medium Intent");
+  assert.equal(classifyIntent(69), "Medium Intent");
+  assert.equal(classifyIntent(70), "High Intent");
+  assert.equal(classifyIntent(100), "High Intent");
+
   const events = [
-    { eventType: "homepage_visit", visitedPage: "/", sessionId: "s1" },
-    { eventType: "product_visit", visitedPage: "/products", sessionId: "s1" },
-    { eventType: "pricing_visit", visitedPage: "/pricing", sessionId: "s1" },
-    { eventType: "brochure_download", visitedPage: "/brochure.pdf", sessionId: "s1" },
-    { eventType: "contact_submission", visitedPage: "/contact", sessionId: "s1" }
+    { eventType: "homepage_visit", visitedPage: "/", sessionId: "s1", idempotencyKey: "k1" },
+    { eventType: "product_visit", visitedPage: "/products", sessionId: "s1", idempotencyKey: "k2" },
+    { eventType: "pricing_visit", visitedPage: "/pricing", sessionId: "s1", idempotencyKey: "k3" },
+    { eventType: "brochure_download", visitedPage: "/brochure.pdf", sessionId: "s1", idempotencyKey: "k4" },
+    { eventType: "contact_submission", visitedPage: "/contact", sessionId: "s1", idempotencyKey: "k5" }
   ];
 
   let lastRes;
@@ -236,19 +301,39 @@ test("7 & 8. Activity recording, duplicate guard, and 80-pt Intent Score calcula
   assert.equal(lastRes.body.scoring.intentScore, 80);
   assert.equal(lastRes.body.scoring.intentClassification, "High Intent");
 
-  // Duplicate event in same session must be blocked
+  // Duplicate idempotencyKey even with a different sessionId must be blocked
+  const keyDupRes = await request(app)
+    .post("/api/activities")
+    .send({
+      companyId,
+      eventType: "pricing_visit",
+      visitedPage: "/pricing",
+      sessionId: "s_retry",
+      idempotencyKey: "k3"
+    });
+  assert.equal(keyDupRes.status, 200);
+  assert.equal(keyDupRes.body.duplicatePrevented, true);
+
+  // Duplicate event in same session without idempotencyKey must also be blocked
   const dupRes = await request(app)
     .post("/api/activities")
     .send({ companyId, eventType: "pricing_visit", visitedPage: "/pricing", sessionId: "s1" });
   assert.equal(dupRes.status, 200);
   assert.equal(dupRes.body.duplicatePrevented, true);
 
-  // Additional activity in new session increases score & caps at 100
+  // Legitimate repeat event in new session increases score & caps at 100
   const extra1 = await request(app)
     .post("/api/activities")
-    .send({ companyId, eventType: "contact_submission", visitedPage: "/contact", sessionId: "s2" });
+    .send({ companyId, eventType: "contact_submission", visitedPage: "/contact", sessionId: "s2", idempotencyKey: "k6" });
   assert.equal(extra1.status, 201);
   assert.equal(extra1.body.scoring.intentScore, 100);
+
+  // Role scoping on GET /api/activities: rep2 sees 0 activities for rep1's company
+  const rep2Acts = await request(app)
+    .get("/api/activities")
+    .set("Authorization", `Bearer ${rep2Token}`);
+  assert.equal(rep2Acts.status, 200);
+  assert.equal(rep2Acts.body.activities.length, 0);
 });
 
 test("9. Campaign creation, audience filtering, and analytics", async () => {
@@ -301,7 +386,7 @@ test("10. Dashboard analytics endpoint returns 8 KPIs and 6 charts", async () =>
   assert.ok(Array.isArray(res.body.charts.salesRepPerformance));
 });
 
-test("11 & 12. Task creation/completion and persisted notifications", async () => {
+test("11 & 12. Task creation/completion, persisted notifications, and profile/password change", async () => {
   const tRes = await request(app)
     .post("/api/tasks")
     .set("Authorization", `Bearer ${repToken}`)
@@ -332,6 +417,38 @@ test("11 & 12. Task creation/completion and persisted notifications", async () =
     .put("/api/notifications/read-all")
     .set("Authorization", `Bearer ${repToken}`);
   assert.equal(readAllRes.status, 200);
+
+  // Profile & password change
+  const profRes = await request(app)
+    .put("/api/auth/profile")
+    .set("Authorization", `Bearer ${repToken}`)
+    .send({ department: "Enterprise Jewellery ERP" });
+  assert.equal(profRes.status, 200);
+  assert.equal(profRes.body.user.department, "Enterprise Jewellery ERP");
+
+  const pwdRes = await request(app)
+    .put("/api/auth/change-password")
+    .set("Authorization", `Bearer ${repToken}`)
+    .send({ currentPassword: "Password@123", newPassword: "NewPassword@123" });
+  assert.equal(pwdRes.status, 200);
+});
+
+test("13. Optional AI endpoints grounded in MongoDB records", async () => {
+  const nlRes = await request(app)
+    .post("/api/ai/nl-search")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({ query: "Show me jewellery companies in Mumbai with high buying intent" });
+  assert.equal(nlRes.status, 200);
+  assert.equal(nlRes.body.extractedFilters.industry, "Jewellery");
+  assert.equal(nlRes.body.extractedFilters.location, "Mumbai");
+  assert.equal(nlRes.body.extractedFilters.intentTier, "High Intent");
+  assert.equal(nlRes.body.results.length, 1);
+
+  const sumRes = await request(app)
+    .get(`/api/ai/account-summary/${companyId}`)
+    .set("Authorization", `Bearer ${adminToken}`);
+  assert.equal(sumRes.status, 200);
+  assert.ok(sumRes.body.summary.includes("ABC Jewellery"));
 
   // Confirm company archival works cleanly
   const archiveRes = await request(app)

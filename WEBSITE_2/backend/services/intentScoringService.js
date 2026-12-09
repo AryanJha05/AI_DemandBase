@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Activity = require("../models/Activity");
 const Company = require("../models/Company");
 const Lead = require("../models/Lead");
@@ -15,10 +16,21 @@ function classifyIntent(score) {
 }
 
 /**
- * Checks whether an identical activity event was recently recorded for the same company & session.
- * Prevents accidental duplicate event processing (Module 5 requirement).
+ * Checks whether an activity event is a duplicate either by explicit idempotencyKey
+ * or by identical (companyId, sessionId, eventType) within the configured time window.
  */
-async function isDuplicateRecentEvent({ companyId, sessionId, eventType, windowMinutes = 5 }) {
+async function isDuplicateRecentEvent({
+  companyId,
+  sessionId,
+  eventType,
+  idempotencyKey = "",
+  windowMinutes = 1
+}) {
+  if (idempotencyKey) {
+    const byKey = await Activity.findOne({ idempotencyKey }).select("_id").lean();
+    if (byKey) return true;
+  }
+
   if (!companyId || !sessionId || windowMinutes <= 0) return false;
   const cutoff = new Date(Date.now() - windowMinutes * 60 * 1000);
   const existing = await Activity.findOne({
@@ -26,16 +38,29 @@ async function isDuplicateRecentEvent({ companyId, sessionId, eventType, windowM
     sessionId,
     eventType,
     occurredAt: { $gte: cutoff }
-  }).lean();
+  })
+    .select("_id")
+    .lean();
   return Boolean(existing);
 }
 
 /**
- * Recalculates a company's buying intent score on the backend from its MongoDB Activity records.
+ * Recalculates a company's buying intent score on the backend using a MongoDB aggregation pipeline.
  * Normalizes total score to a maximum of 100 and updates the Company document.
  */
 async function recalculateCompanyIntent(companyId) {
-  const activities = await Activity.find({ companyId }).lean();
+  const objectId = new mongoose.Types.ObjectId(companyId);
+
+  const grouped = await Activity.aggregate([
+    { $match: { companyId: objectId } },
+    {
+      $group: {
+        _id: "$eventType",
+        count: { $sum: 1 },
+        totalPoints: { $sum: "$pointsAwarded" }
+      }
+    }
+  ]);
 
   const breakdownMap = {};
   Object.entries(SCORING_RULES).forEach(([key, rule]) => {
@@ -49,21 +74,19 @@ async function recalculateCompanyIntent(companyId) {
   });
 
   let rawScore = 0;
-  for (const act of activities) {
-    const rule = SCORING_RULES[act.eventType];
+  for (const row of grouped) {
+    const rule = SCORING_RULES[row._id];
     if (!rule) continue;
-    const pts = typeof act.pointsAwarded === "number" && act.pointsAwarded > 0
-      ? act.pointsAwarded
-      : rule.points;
+    const pts = row.totalPoints > 0 ? row.totalPoints : row.count * rule.points;
     rawScore += pts;
-    breakdownMap[act.eventType].count += 1;
-    breakdownMap[act.eventType].totalPoints += pts;
+    breakdownMap[row._id].count = row.count;
+    breakdownMap[row._id].totalPoints = pts;
   }
 
   const intentScore = Math.min(100, rawScore);
   const intentClassification = classifyIntent(intentScore);
 
-  await Company.findByIdAndUpdate(companyId, {
+  await Company.findByIdAndUpdate(objectId, {
     intentScore,
     intentClassification
   });
@@ -81,13 +104,13 @@ async function recalculateCompanyIntent(companyId) {
  * directly from database records.
  */
 async function computeAdvancedIntentSignals(company) {
-  const [activities, leads] = await Promise.all([
-    Activity.find({ companyId: company._id }).sort({ occurredAt: -1 }).lean(),
-    Lead.find({ companyId: company._id }).lean()
+  const [activityCount, latestDoc, leads] = await Promise.all([
+    Activity.countDocuments({ companyId: company._id }),
+    Activity.findOne({ companyId: company._id }).sort({ occurredAt: -1 }).select("occurredAt").lean(),
+    Lead.find({ companyId: company._id }).select("status notes").lean()
   ]);
 
-  const frequency = activities.length;
-  const latestActivity = activities[0]?.occurredAt || null;
+  const latestActivity = latestDoc?.occurredAt || null;
   const daysSinceLastActivity = latestActivity
     ? Math.max(0, Math.round((Date.now() - new Date(latestActivity).getTime()) / (1000 * 60 * 60 * 24)))
     : null;
@@ -98,7 +121,7 @@ async function computeAdvancedIntentSignals(company) {
 
   return {
     baseIntentScore: company.intentScore,
-    activityFrequency: frequency,
+    activityFrequency: activityCount,
     daysSinceLastActivity,
     recencyBonus,
     sizeWeight,

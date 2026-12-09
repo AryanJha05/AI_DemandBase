@@ -73,6 +73,12 @@ const createContact = asyncHandler(async (req, res) => {
   if (!company) {
     throw new ApiError(404, "Associated company not found.");
   }
+  if (
+    req.user.role === ROLES.SALES_REP &&
+    String(company.assignedTo || "") !== String(req.user._id)
+  ) {
+    throw new ApiError(403, "You can only add contacts to companies assigned to you.");
+  }
 
   const contact = await Contact.create(req.body);
   const populated = await Contact.findById(contact._id).populate("companyId", "companyName industry");
@@ -85,12 +91,20 @@ const createContact = asyncHandler(async (req, res) => {
 });
 
 const updateContact = asyncHandler(async (req, res) => {
+  const existing = await Contact.findById(req.params.id).populate("companyId", "assignedTo");
+  if (!existing) throw new ApiError(404, "Contact not found.");
+
+  if (
+    req.user.role === ROLES.SALES_REP &&
+    String(existing.companyId?.assignedTo || "") !== String(req.user._id)
+  ) {
+    throw new ApiError(403, "You can only update contacts for companies assigned to you.");
+  }
+
   const contact = await Contact.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
     runValidators: true
   }).populate("companyId", "companyName industry");
-
-  if (!contact) throw new ApiError(404, "Contact not found.");
 
   res.json({
     success: true,
@@ -100,8 +114,17 @@ const updateContact = asyncHandler(async (req, res) => {
 });
 
 const deleteContact = asyncHandler(async (req, res) => {
-  const contact = await Contact.findByIdAndDelete(req.params.id);
-  if (!contact) throw new ApiError(404, "Contact not found.");
+  const existing = await Contact.findById(req.params.id).populate("companyId", "assignedTo");
+  if (!existing) throw new ApiError(404, "Contact not found.");
+
+  if (
+    req.user.role === ROLES.SALES_REP &&
+    String(existing.companyId?.assignedTo || "") !== String(req.user._id)
+  ) {
+    throw new ApiError(403, "You can only delete contacts for companies assigned to you.");
+  }
+
+  await Contact.findByIdAndDelete(req.params.id);
 
   res.json({
     success: true,

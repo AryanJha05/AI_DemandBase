@@ -108,8 +108,7 @@ const getCompanyById = asyncHandler(async (req, res) => {
 
   if (
     req.user.role === ROLES.SALES_REP &&
-    company.assignedTo &&
-    String(company.assignedTo._id) !== String(req.user._id)
+    String(company.assignedTo?._id || "") !== String(req.user._id)
   ) {
     throw new ApiError(403, "You are not assigned to view this company.");
   }
@@ -146,10 +145,20 @@ const updateCompany = asyncHandler(async (req, res) => {
   const existing = await Company.findById(req.params.id);
   if (!existing) throw new ApiError(404, "Company not found.");
 
+  if (
+    req.user.role === ROLES.SALES_REP &&
+    String(existing.assignedTo || "") !== String(req.user._id)
+  ) {
+    throw new ApiError(403, "You can only update companies assigned to you.");
+  }
+
   // Prevent tampering with calculated intentScore directly via PUT
   const updates = { ...req.body };
   delete updates.intentScore;
   delete updates.intentClassification;
+  if (req.user.role === ROLES.SALES_REP) {
+    delete updates.assignedTo;
+  }
 
   Object.assign(existing, updates);
   await existing.save();

@@ -6,7 +6,7 @@ Authentication: `Authorization: Bearer <JWT_TOKEN>`
 ## Endpoints
 
 ### Authentication & Profile
-- `POST /api/auth/register` — Register new user (`name`, `email`, `password`, optional `role`)
+- `POST /api/auth/register` — Register new `sales_rep` user (`name`, `email`, `password`; privileged roles require Admin via `/api/users`)
 - `POST /api/auth/login` — Authenticate user and receive JWT
 - `GET /api/auth/me` — Fetch current user profile
 - `PUT /api/auth/profile` — Update `name`, `department`, `phone`
@@ -32,8 +32,8 @@ Authentication: `Authorization: Bearer <JWT_TOKEN>`
 
 ### Activities & Intent Scoring
 - `GET /api/activities/demo-companies` — Minimal selector list for Module 4 Demo ERP Site
-- `GET /api/activities` — List recorded visitor activities
-- `POST /api/activities` — Record visitor event, block duplicates, recalculate normalized 0–100 intent score, emit Socket.IO notification if `>= 70`
+- `GET /api/activities` — List recorded visitor activities (role-scoped for `sales_rep`)
+- `POST /api/activities` — Record visitor event (supports `idempotencyKey` + session-window deduplication), recalculate normalized 0–100 intent score via MongoDB aggregation, emit Socket.IO notification if `>= 70`
 
 ### Campaigns, Tasks, Notifications & Analytics
 - `GET /api/campaigns`, `POST /api/campaigns/preview-audience`, `POST /api/campaigns`, `GET /api/campaigns/:id`, `PUT /api/campaigns/:id`, `DELETE /api/campaigns/:id`

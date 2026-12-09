@@ -12,7 +12,6 @@ export default function RegisterPage() {
     name: "",
     email: "",
     password: "",
-    role: "sales_rep",
     department: ""
   });
   const [error, setError] = useState("");
@@ -88,20 +87,6 @@ export default function RegisterPage() {
           </div>
 
           <div className="form-field" style={{ marginBottom: "0.75rem" }}>
-            <label htmlFor="reg-role">Role</label>
-            <select
-              id="reg-role"
-              className="select"
-              value={form.role}
-              onChange={(e) => setForm({ ...form, role: e.target.value })}
-            >
-              <option value="sales_rep">Sales Representative</option>
-              <option value="sales_manager">Sales Manager</option>
-              <option value="marketing_manager">Marketing Manager</option>
-            </select>
-          </div>
-
-          <div className="form-field" style={{ marginBottom: "0.75rem" }}>
             <label htmlFor="reg-dept">Department (Optional)</label>
             <input
               id="reg-dept"
@@ -112,6 +97,10 @@ export default function RegisterPage() {
               placeholder="e.g., Jewellery ERP Sales"
             />
           </div>
+
+          <p style={{ margin: "0 0 0.75rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+            Self-registered accounts are created as <strong>Sales Representative</strong>. Admins can assign elevated roles in User Management.
+          </p>
 
           <div className="form-field" style={{ marginBottom: "1rem" }}>
             <label htmlFor="reg-password">Password (min 6 characters)</label>

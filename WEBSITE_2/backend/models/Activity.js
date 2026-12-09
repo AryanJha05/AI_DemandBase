@@ -41,6 +41,10 @@ const activitySchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: {}
     },
+    idempotencyKey: {
+      type: String,
+      trim: true
+    },
     occurredAt: {
       type: Date,
       default: Date.now,
@@ -51,5 +55,6 @@ const activitySchema = new mongoose.Schema(
 );
 
 activitySchema.index({ companyId: 1, sessionId: 1, eventType: 1, occurredAt: -1 });
+activitySchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
 
 module.exports = mongoose.model("Activity", activitySchema);

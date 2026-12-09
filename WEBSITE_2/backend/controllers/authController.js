@@ -18,23 +18,20 @@ function sanitizeUser(userDoc) {
 }
 
 const register = asyncHandler(async (req, res) => {
-  const { name, email, password, role, department, phone } = req.body;
+  const { name, email, password, department, phone } = req.body;
 
   const existing = await User.findOne({ email: email.toLowerCase() });
   if (existing) {
     throw new ApiError(409, "An account with this email already exists.");
   }
 
-  // Public self-registration defaults to sales_rep unless an admin registers users via /api/users;
-  // allow selecting non-admin operational roles during educational demo registration if provided.
-  const allowedSelfRoles = [ROLES.SALES_REP, ROLES.SALES_MANAGER, ROLES.MARKETING_MANAGER];
-  const assignedRole = allowedSelfRoles.includes(role) ? role : ROLES.SALES_REP;
-
+  // Public self-registration strictly assigns the least-privileged Sales Representative role.
+  // Elevated roles (Admin, Sales Manager, Marketing Manager) must be provisioned by an Admin via /api/users.
   const user = await User.create({
     name,
     email,
     password,
-    role: assignedRole,
+    role: ROLES.SALES_REP,
     department: department || "",
     phone: phone || ""
   });

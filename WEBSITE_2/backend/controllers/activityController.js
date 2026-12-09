@@ -4,7 +4,7 @@ const Contact = require("../models/Contact");
 const Lead = require("../models/Lead");
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("../utils/asyncHandler");
-const { SCORING_RULES } = require("../utils/constants");
+const { SCORING_RULES, ROLES } = require("../utils/constants");
 const {
   isDuplicateRecentEvent,
   recalculateCompanyIntent
@@ -17,6 +17,18 @@ const getActivities = asyncHandler(async (req, res) => {
   if (companyId) query.companyId = companyId;
   if (eventType) query.eventType = eventType;
 
+  if (req.user.role === ROLES.SALES_REP) {
+    const assigned = await Company.find({ assignedTo: req.user._id }).select("_id").lean();
+    const allowedIds = assigned.map((c) => c._id);
+    if (companyId) {
+      if (!allowedIds.some((id) => String(id) === String(companyId))) {
+        return res.json({ success: true, count: 0, activities: [] });
+      }
+    } else {
+      query.companyId = { $in: allowedIds };
+    }
+  }
+
   const limitNum = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
   const activities = await Activity.find(query)
     .populate("companyId", "companyName industry intentScore intentClassification")
@@ -24,7 +36,7 @@ const getActivities = asyncHandler(async (req, res) => {
     .limit(limitNum)
     .lean();
 
-  res.json({
+  return res.json({
     success: true,
     count: activities.length,
     activities
@@ -43,6 +55,7 @@ const recordActivity = asyncHandler(async (req, res) => {
     eventType,
     visitedPage,
     sessionId,
+    idempotencyKey = "",
     metadata = {},
     createLead = false,
     enquiryName = "",
@@ -66,12 +79,13 @@ const recordActivity = asyncHandler(async (req, res) => {
 
   const prevScore = company ? company.intentScore : 0;
 
-  // Duplicate event protection (60-second window for identical company + session + eventType)
-  if (company) {
+  // Duplicate event protection (idempotencyKey OR 1-minute window for identical company + session + eventType)
+  if (company || idempotencyKey) {
     const duplicate = await isDuplicateRecentEvent({
-      companyId: company._id,
+      companyId: company?._id,
       sessionId,
       eventType,
+      idempotencyKey: idempotencyKey ? String(idempotencyKey).trim() : "",
       windowMinutes: 1
     });
 
@@ -79,13 +93,15 @@ const recordActivity = asyncHandler(async (req, res) => {
       return res.status(200).json({
         success: true,
         duplicatePrevented: true,
-        message: `Duplicate '${rule.label}' event in the same session was ignored to prevent double-counting.`,
-        company: {
-          _id: company._id,
-          companyName: company.companyName,
-          intentScore: company.intentScore,
-          intentClassification: company.intentClassification
-        }
+        message: `Duplicate '${rule.label}' event was ignored to prevent double-counting.`,
+        company: company
+          ? {
+              _id: company._id,
+              companyName: company.companyName,
+              intentScore: company.intentScore,
+              intentClassification: company.intentClassification
+            }
+          : null
       });
     }
   }
@@ -96,6 +112,7 @@ const recordActivity = asyncHandler(async (req, res) => {
     eventType,
     visitedPage,
     sessionId,
+    idempotencyKey: idempotencyKey ? String(idempotencyKey).trim() : undefined,
     pointsAwarded: rule.points,
     metadata: {
       ...metadata,

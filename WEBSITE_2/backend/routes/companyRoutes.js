@@ -22,14 +22,18 @@ const storage = multer.diskStorage({
   }
 });
 
+const ALLOWED_IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+const ALLOWED_IMAGE_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
+
 const upload = multer({
   storage,
   limits: { fileSize: 2 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (["image/png", "image/jpeg", "image/webp"].includes(file.mimetype)) {
+    const ext = path.extname(file.originalname || "").toLowerCase();
+    if (ALLOWED_IMAGE_MIMES.has(file.mimetype) && ALLOWED_IMAGE_EXTS.has(ext)) {
       cb(null, true);
     } else {
-      cb(new Error("Only PNG, JPEG, and WEBP images are allowed."));
+      cb(new Error("Only PNG, JPEG, and WEBP image files are allowed."));
     }
   }
 });
