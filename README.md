@@ -33,5 +33,8 @@ cd WEBSITE_2/backend && npm test
 cd ../frontend && npm run build
 ```
 
+## Notes : 
+- [Open Here](https://saber-columnist-50d.notion.site/Interview-handbook-2-0-6ab94730f3c349799bc81a3a97c239f9)
+
 ## Author
 **Aryan Jha** — GitHub: [@AryanJha05](https://github.com/AryanJha05)
