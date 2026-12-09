@@ -2,6 +2,11 @@
 
 Full-stack MERN application built from `PROJECT DOCUMENTATION.docx.pdf` (inspired by Demandbase — Account-Based Marketing and Go-to-Market Platform), centered on a Jewellery ERP software B2B sales workflow.
 
+## Project planning
+- [Architecture & Implementation Plan](docs/ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md) — system architecture, data relationships, role boundaries, workflows, phased delivery, acceptance criteria, testing strategy and verification risks.
+- [Database Design](docs/DATABASE_DESIGN.md)
+- [REST API Documentation](docs/API_DOCUMENTATION.md)
+
 ## Technology Stack
 - **Frontend:** React 18, Vite, React Router v6, Axios, Recharts, Socket.IO Client, Lucide Icons
 - **Backend:** Node.js, Express.js, Mongoose, JWT, bcryptjs, express-validator, Helmet, express-rate-limit, Multer, Socket.IO
@@ -27,9 +32,9 @@ WEBSITE_2/
 │       ├── api/       # Axios client with JWT interceptor
 │       ├── components/# ProtectedRoute, AppLayout, Modal, IntentBadge, Pagination, StateBlocks
 │       ├── context/   # AuthContext, NotificationContext (Socket.IO)
-│       ├── pages/     # 13 application pages + Module 4 Demo Jewellery ERP Website (/demo-site)
+│       ├── pages/     # Application pages + Module 4 Demo Jewellery ERP Website (/demo-site)
 │       └── styles/    # Responsive B2B SaaS CSS design system
-├── docs/              # Database Design & API Documentation
+├── docs/              # Architecture, implementation, database and API documentation
 └── postman/           # MarketPulse.postman_collection.json
 ```
 
@@ -63,11 +68,14 @@ cd frontend && npm run dev
 ```
 Open `http://localhost:5173` (or visit `http://localhost:5173/demo-site` for the Module 4 SwarnaERP Demo Website).
 
-### Seeded Evaluation Accounts (`Password@123` for all)
+### Seeded Evaluation Accounts (local evaluation only)
+The seed script creates demo accounts with the development password `Password@123`:
 - **Admin:** `admin@marketpulse.dev`
 - **Sales Manager:** `salesmanager@marketpulse.dev`
 - **Sales Representative:** `salesrep@marketpulse.dev`
 - **Marketing Manager:** `marketing@marketpulse.dev`
+
+Do not use seeded credentials in production. Change/remove demo accounts and use unique credentials before any public deployment.
 
 ## Automated Tests
 ```bash
