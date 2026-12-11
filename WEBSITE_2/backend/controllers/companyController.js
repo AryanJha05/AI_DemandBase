@@ -1,3 +1,4 @@
+const User = require("../models/User");
 const Company = require("../models/Company");
 const Contact = require("../models/Contact");
 const Lead = require("../models/Lead");
@@ -88,9 +89,13 @@ const getCompanies = asyncHandler(async (req, res) => {
 
 const createCompany = asyncHandler(async (req, res) => {
   const payload = { ...req.body };
-  if (req.user.role === ROLES.SALES_REP && !payload.assignedTo) {
+  delete payload.intentScore;
+  delete payload.intentClassification;
+  if (req.user.role === ROLES.SALES_REP) {
+    if (payload.assignedTo && String(payload.assignedTo) !== String(req.user._id)) throw new ApiError(403, "You can only assign companies to yourself.");
     payload.assignedTo = req.user._id;
   }
+  if (payload.assignedTo && !await User.exists({ _id: payload.assignedTo, isActive: true })) throw new ApiError(400, "Assignee must be an active user.");
   const company = await Company.create(payload);
   res.status(201).json({
     success: true,
@@ -163,6 +168,7 @@ const updateCompany = asyncHandler(async (req, res) => {
     delete updates.assignedTo;
   }
 
+  if (updates.assignedTo && !await User.exists({ _id: updates.assignedTo, isActive: true })) throw new ApiError(400, "Assignee must be an active user.");
   Object.assign(existing, updates);
   await existing.save();
 

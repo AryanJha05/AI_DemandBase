@@ -24,7 +24,7 @@ const getAccountSummary = asyncHandler(async (req, res) => {
 
 const askAssistant = asyncHandler(async (req, res) => {
   const { question } = req.body;
-  if (!question || !question.trim()) {
+  if (typeof question !== "string" || !question.trim() || question.length > 4000) {
     throw new ApiError(400, "Please enter a question for the AI Sales Assistant.");
   }
   const result = await runSalesAssistant({ question: question.trim(), user: req.user });
@@ -33,7 +33,7 @@ const askAssistant = asyncHandler(async (req, res) => {
 
 const naturalLanguageSearch = asyncHandler(async (req, res) => {
   const { query } = req.body;
-  if (!query || !query.trim()) {
+  if (typeof query !== "string" || !query.trim() || query.length > 4000) {
     throw new ApiError(400, "Please provide a natural language search query.");
   }
   const result = await runNaturalLanguageSearch(query.trim(), req.user);

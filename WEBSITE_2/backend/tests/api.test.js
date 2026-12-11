@@ -552,3 +552,14 @@ test("Regression: intent recalculation repairs stale stored scores and aligns ad
   assert.equal(detail.body.advancedSignals.baseIntentScore, detail.body.company.intentScore);
   assert.equal(detail.body.company.intentScore, result.intentScore);
 });
+
+
+test("Regression: invalid CRM references and malformed AI inputs are rejected", async () => {
+  const missing = new mongoose.Types.ObjectId().toString();
+  const company = await request(app).post("/api/companies").set("Authorization", `Bearer ${adminToken}`).send({ companyName: "Invalid assignment", industry: "Jewellery", location: "India", assignedTo: missing });
+  assert.equal(company.status, 400);
+  const task = await request(app).post("/api/tasks").set("Authorization", `Bearer ${adminToken}`).send({ title: "Invalid reference", companyId: missing, dueDate: new Date().toISOString() });
+  assert.equal(task.status, 400);
+  const ai = await request(app).post("/api/ai/assistant").set("Authorization", `Bearer ${adminToken}`).send({ question: 123 });
+  assert.equal(ai.status, 400);
+});

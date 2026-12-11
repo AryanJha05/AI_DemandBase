@@ -1,3 +1,4 @@
+const User = require("../models/User");
 const Task = require("../models/Task");
 const Company = require("../models/Company");
 const Lead = require("../models/Lead");
@@ -7,10 +8,15 @@ const { ROLES } = require("../utils/constants");
 const { createAndEmitNotifications } = require("../services/notificationService");
 
 async function validateTaskScope(user, { assignedTo, companyId, leadId }) {
-  if (user.role !== ROLES.SALES_REP) return;
+  if (user.role !== ROLES.SALES_REP) {
+    if (companyId && !await Company.exists({ _id: companyId })) throw new ApiError(400, "Company does not exist.");
+    if (leadId && !await Lead.exists({ _id: leadId, ...(companyId ? { companyId } : {}) })) throw new ApiError(400, "Lead does not exist or belongs to another company.");
+  } else {
   if (String(assignedTo || "") !== String(user._id)) throw new ApiError(403, "You can only assign tasks to yourself.");
   if (companyId && !await Company.exists({ _id: companyId, assignedTo: user._id })) throw new ApiError(403, "Company is outside your assigned scope.");
   if (leadId && !await Lead.exists({ _id: leadId, assignedTo: user._id, ...(companyId ? { companyId } : {}) })) throw new ApiError(403, "Lead is outside your assigned scope or company.");
+  }
+  if (!assignedTo || !await User.exists({ _id: assignedTo, isActive: true })) throw new ApiError(400, "Assignee must be an active user.");
 }
 
 const getTasks = asyncHandler(async (req, res) => {

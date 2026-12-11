@@ -1,3 +1,4 @@
+const User = require("../models/User");
 const Lead = require("../models/Lead");
 const Company = require("../models/Company");
 const Contact = require("../models/Contact");
@@ -65,6 +66,7 @@ const createLead = asyncHandler(async (req, res) => {
 
   const assignedTo = req.body.assignedTo || (req.user.role === ROLES.SALES_REP ? req.user._id : company.assignedTo);
 
+  if (assignedTo && !await User.exists({ _id: assignedTo, isActive: true })) throw new ApiError(400, "Assignee must be an active user.");
   const lead = await Lead.create({
     ...req.body,
     assignedTo: assignedTo || null
@@ -112,6 +114,7 @@ const updateLead = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Contact must belong to the lead company.");
   }
 
+  if (req.body.assignedTo && !await User.exists({ _id: req.body.assignedTo, isActive: true })) throw new ApiError(400, "Assignee must be an active user.");
   const previousStatus = lead.status;
   const previousAssignee = lead.assignedTo ? String(lead.assignedTo) : null;
 
