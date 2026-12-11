@@ -1,5 +1,6 @@
 const Lead = require("../models/Lead");
 const Company = require("../models/Company");
+const Contact = require("../models/Contact");
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("../utils/asyncHandler");
 const { ROLES } = require("../utils/constants");
@@ -52,6 +53,16 @@ const createLead = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Associated company not found.");
   }
 
+  if (req.user.role === ROLES.SALES_REP && String(company.assignedTo || "") !== String(req.user._id)) {
+    throw new ApiError(403, "You can only create leads for companies assigned to you.");
+  }
+  if (req.user.role === ROLES.SALES_REP && req.body.assignedTo && String(req.body.assignedTo) !== String(req.user._id)) {
+    throw new ApiError(403, "You can only assign leads to yourself.");
+  }
+  if (req.body.contactId && !await Contact.exists({ _id: req.body.contactId, companyId: company._id })) {
+    throw new ApiError(400, "Contact must belong to the lead company.");
+  }
+
   const assignedTo = req.body.assignedTo || (req.user.role === ROLES.SALES_REP ? req.user._id : company.assignedTo);
 
   const lead = await Lead.create({
@@ -89,10 +100,16 @@ const updateLead = asyncHandler(async (req, res) => {
 
   if (
     req.user.role === ROLES.SALES_REP &&
-    lead.assignedTo &&
-    String(lead.assignedTo) !== String(req.user._id)
+    String(lead.assignedTo || "") !== String(req.user._id)
   ) {
     throw new ApiError(403, "You can only update leads assigned to you.");
+  }
+
+  if (req.user.role === ROLES.SALES_REP && req.body.assignedTo !== undefined && String(req.body.assignedTo || "") !== String(req.user._id)) {
+    throw new ApiError(403, "You cannot reassign this lead.");
+  }
+  if (req.body.contactId && !await Contact.exists({ _id: req.body.contactId, companyId: lead.companyId?._id })) {
+    throw new ApiError(400, "Contact must belong to the lead company.");
   }
 
   const previousStatus = lead.status;
@@ -156,8 +173,7 @@ const addLeadNote = asyncHandler(async (req, res) => {
 
   if (
     req.user.role === ROLES.SALES_REP &&
-    lead.assignedTo &&
-    String(lead.assignedTo) !== String(req.user._id)
+    String(lead.assignedTo || "") !== String(req.user._id)
   ) {
     throw new ApiError(403, "You can only add notes to leads assigned to you.");
   }
