@@ -528,3 +528,13 @@ test("Regression: representatives cannot create cross-account leads or tasks, or
   const blockedTaskAssignment = await request(app).post("/api/tasks").set("Authorization", `Bearer ${repToken}`).send({ title: "Forbidden", assignedTo: adminId, dueDate: new Date(Date.now() + 86400000).toISOString() });
   assert.equal(blockedTaskAssignment.status, 403);
 });
+
+
+test("Regression: simultaneous tracker retries with one key are acknowledged once", async () => {
+  await Activity.init();
+  const payload = { eventType: "homepage_visit", visitedPage: "/", sessionId: "parallel-retry", idempotencyKey: "parallel-retry-key" };
+  const responses = await Promise.all(Array.from({ length: 5 }, () => request(app).post("/api/activities").send(payload)));
+  assert.equal(responses.filter(r => r.status === 201).length, 1);
+  assert.equal(responses.filter(r => r.status === 200 && r.body.duplicatePrevented === true).length, 4);
+  assert.equal(await Activity.countDocuments({ idempotencyKey: payload.idempotencyKey }), 1);
+});

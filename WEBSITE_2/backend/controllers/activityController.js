@@ -78,19 +78,9 @@ const recordActivity = asyncHandler(async (req, res) => {
   }
 
   const prevScore = company ? company.intentScore : 0;
-
-  // Duplicate event protection (idempotencyKey OR 1-minute window for identical company + session + eventType)
-  if (company || idempotencyKey) {
-    const duplicate = await isDuplicateRecentEvent({
-      companyId: company?._id,
-      sessionId,
-      eventType,
-      idempotencyKey: idempotencyKey ? String(idempotencyKey).trim() : "",
-      windowMinutes: 1
-    });
-
-    if (duplicate) {
-      return res.status(200).json({
+  const normalizedKey = idempotencyKey ? String(idempotencyKey).trim() : "";
+  const respondDuplicate = () => {
+    return res.status(200).json({
         success: true,
         duplicatePrevented: true,
         message: `Duplicate '${rule.label}' event was ignored to prevent double-counting.`,
@@ -103,22 +93,45 @@ const recordActivity = asyncHandler(async (req, res) => {
             }
           : null
       });
+  };
+
+  // Duplicate event protection (idempotencyKey OR 1-minute window for identical company + session + eventType)
+  if (company || idempotencyKey) {
+    const duplicate = await isDuplicateRecentEvent({
+      companyId: company?._id,
+      sessionId,
+      eventType,
+      idempotencyKey: normalizedKey,
+      windowMinutes: 1
+    });
+
+    if (duplicate) {
+      return respondDuplicate();
     }
   }
 
-  const activity = await Activity.create({
+  let activity;
+  try {
+    activity = await Activity.create({
     companyId: company ? company._id : null,
     visitorId: visitorId || sessionId,
     eventType,
     visitedPage,
     sessionId,
-    idempotencyKey: idempotencyKey ? String(idempotencyKey).trim() : undefined,
+    idempotencyKey: normalizedKey || undefined,
     pointsAwarded: rule.points,
     metadata: {
       ...metadata,
       enquiryMessage: enquiryMessage || undefined
     }
-  });
+    });
+  } catch (err) {
+    // A concurrent request may win the unique-key insert after our pre-check.
+    if (normalizedKey && err.code === 11000 && err.keyPattern?.idempotencyKey) {
+      return respondDuplicate();
+    }
+    throw err;
+  }
 
   let scoring = null;
   let updatedCompany = null;
