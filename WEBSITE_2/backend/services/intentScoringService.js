@@ -48,7 +48,7 @@ async function isDuplicateRecentEvent({
  * Recalculates a company's buying intent score on the backend using a MongoDB aggregation pipeline.
  * Normalizes total score to a maximum of 100 and updates the Company document.
  */
-async function recalculateCompanyIntent(companyId) {
+async function calculateIntentSnapshot(companyId) {
   const objectId = new mongoose.Types.ObjectId(companyId);
 
   const grouped = await Activity.aggregate([
@@ -86,17 +86,27 @@ async function recalculateCompanyIntent(companyId) {
   const intentScore = Math.min(100, rawScore);
   const intentClassification = classifyIntent(intentScore);
 
-  await Company.findByIdAndUpdate(objectId, {
-    intentScore,
-    intentClassification
-  });
-
   return {
     rawScore,
     intentScore,
     intentClassification,
     breakdown: Object.values(breakdownMap)
   };
+}
+
+// Compare-and-set prevents an older aggregate from overwriting a newer score.
+async function recalculateCompanyIntent(companyId) {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const before = await Company.findById(companyId).select("intentScore intentClassification updatedAt").lean();
+    if (!before) throw new Error("Company no longer exists during intent recalculation.");
+    const snapshot = await calculateIntentSnapshot(companyId);
+    const result = await Company.updateOne(
+      { _id: before._id, intentScore: before.intentScore, intentClassification: before.intentClassification, updatedAt: before.updatedAt },
+      { $set: { intentScore: snapshot.intentScore, intentClassification: snapshot.intentClassification } }
+    );
+    if (result.matchedCount === 1) return snapshot;
+  }
+  throw new Error("Concurrent intent updates exceeded retry limit; retry recalculation.");
 }
 
 /**

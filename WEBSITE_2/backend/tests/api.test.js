@@ -16,7 +16,7 @@ const Campaign = require("../models/Campaign");
 const CampaignAccount = require("../models/CampaignAccount");
 const Task = require("../models/Task");
 const Notification = require("../models/Notification");
-const { classifyIntent } = require("../services/intentScoringService");
+const { classifyIntent, recalculateCompanyIntent } = require("../services/intentScoringService");
 
 const TEST_DB = "mongodb://127.0.0.1:27017/marketpulse_test";
 
@@ -537,4 +537,18 @@ test("Regression: simultaneous tracker retries with one key are acknowledged onc
   assert.equal(responses.filter(r => r.status === 201).length, 1);
   assert.equal(responses.filter(r => r.status === 200 && r.body.duplicatePrevented === true).length, 4);
   assert.equal(await Activity.countDocuments({ idempotencyKey: payload.idempotencyKey }), 1);
+});
+
+
+test("Regression: intent recalculation repairs stale stored scores and aligns advanced signals", async () => {
+  await Company.updateOne({ _id: companyId }, { $set: { intentScore: 0, intentClassification: "Low Intent" } });
+  const result = await recalculateCompanyIntent(companyId);
+  const stored = await Company.findById(companyId).lean();
+  assert.equal(stored.intentScore, result.intentScore);
+  assert.equal(stored.intentClassification, result.intentClassification);
+  await Company.updateOne({ _id: companyId }, { $set: { intentScore: 0, intentClassification: "Low Intent" } });
+  const detail = await request(app).get(`/api/companies/${companyId}`).set("Authorization", `Bearer ${adminToken}`);
+  assert.equal(detail.status, 200);
+  assert.equal(detail.body.advancedSignals.baseIntentScore, detail.body.company.intentScore);
+  assert.equal(detail.body.company.intentScore, result.intentScore);
 });

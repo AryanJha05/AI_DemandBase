@@ -115,7 +115,7 @@ const getCompanyById = asyncHandler(async (req, res) => {
     throw new ApiError(403, "You are not assigned to view this company.");
   }
 
-  const [contacts, leads, activities, scoring, advancedSignals] = await Promise.all([
+  const [contacts, leads, activities, scoring] = await Promise.all([
     Contact.find({ companyId: company._id }).sort({ createdAt: -1 }).lean(),
     Lead.find({ companyId: company._id })
       .populate("contactId", "firstName lastName designation")
@@ -123,9 +123,10 @@ const getCompanyById = asyncHandler(async (req, res) => {
       .sort({ createdAt: -1 })
       .lean(),
     Activity.find({ companyId: company._id }).sort({ occurredAt: -1 }).limit(50).lean(),
-    recalculateCompanyIntent(company._id),
-    computeAdvancedIntentSignals(company)
+    recalculateCompanyIntent(company._id)
   ]);
+
+  const advancedSignals = await computeAdvancedIntentSignals({ ...company, intentScore: scoring.intentScore });
 
   res.json({
     success: true,
