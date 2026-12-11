@@ -1,8 +1,17 @@
 const Task = require("../models/Task");
+const Company = require("../models/Company");
+const Lead = require("../models/Lead");
 const ApiError = require("../utils/ApiError");
 const asyncHandler = require("../utils/asyncHandler");
 const { ROLES } = require("../utils/constants");
 const { createAndEmitNotifications } = require("../services/notificationService");
+
+async function validateTaskScope(user, { assignedTo, companyId, leadId }) {
+  if (user.role !== ROLES.SALES_REP) return;
+  if (String(assignedTo || "") !== String(user._id)) throw new ApiError(403, "You can only assign tasks to yourself.");
+  if (companyId && !await Company.exists({ _id: companyId, assignedTo: user._id })) throw new ApiError(403, "Company is outside your assigned scope.");
+  if (leadId && !await Lead.exists({ _id: leadId, assignedTo: user._id, ...(companyId ? { companyId } : {}) })) throw new ApiError(403, "Lead is outside your assigned scope or company.");
+}
 
 const getTasks = asyncHandler(async (req, res) => {
   const { status = "", filter = "" } = req.query;
@@ -44,6 +53,7 @@ const getTasks = asyncHandler(async (req, res) => {
 
 const createTask = asyncHandler(async (req, res) => {
   const assignedTo = req.body.assignedTo || req.user._id;
+  await validateTaskScope(req.user, { ...req.body, assignedTo });
   const task = await Task.create({
     ...req.body,
     assignedTo
@@ -90,6 +100,7 @@ const updateTask = asyncHandler(async (req, res) => {
   allowed.forEach((f) => {
     if (req.body[f] !== undefined) task[f] = req.body[f];
   });
+  await validateTaskScope(req.user, task);
   await task.save();
 
   const populated = await Task.findById(task._id)

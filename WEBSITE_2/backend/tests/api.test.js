@@ -516,3 +516,15 @@ test("13. Optional AI endpoints grounded in MongoDB records", async () => {
 
   assert.ok(adminId && campaignId);
 });
+
+
+test("Regression: representatives cannot create cross-account leads or tasks, or reassign leads", async () => {
+  const blockedLead = await request(app).post("/api/leads").set("Authorization", `Bearer ${rep2Token}`).send({ title: "Forbidden", companyId });
+  assert.equal(blockedLead.status, 403);
+  const blockedAssignment = await request(app).put(`/api/leads/${leadId}`).set("Authorization", `Bearer ${repToken}`).send({ assignedTo: adminId });
+  assert.equal(blockedAssignment.status, 403);
+  const blockedTask = await request(app).post("/api/tasks").set("Authorization", `Bearer ${rep2Token}`).send({ title: "Forbidden", companyId, dueDate: new Date(Date.now() + 86400000).toISOString() });
+  assert.equal(blockedTask.status, 403);
+  const blockedTaskAssignment = await request(app).post("/api/tasks").set("Authorization", `Bearer ${repToken}`).send({ title: "Forbidden", assignedTo: adminId, dueDate: new Date(Date.now() + 86400000).toISOString() });
+  assert.equal(blockedTaskAssignment.status, 403);
+});

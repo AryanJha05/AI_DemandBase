@@ -101,7 +101,16 @@ const updateContact = asyncHandler(async (req, res) => {
     throw new ApiError(403, "You can only update contacts for companies assigned to you.");
   }
 
-  const contact = await Contact.findByIdAndUpdate(req.params.id, req.body, {
+  const allowed = ["firstName", "lastName", "email", "phone", "designation", "companyId"];
+  const updates = Object.fromEntries(allowed.filter(field => req.body[field] !== undefined).map(field => [field, req.body[field]]));
+  if (updates.companyId !== undefined) {
+    const target = await Company.findById(updates.companyId);
+    if (!target) throw new ApiError(404, "Associated company not found.");
+    if (req.user.role === ROLES.SALES_REP && String(target.assignedTo || "") !== String(req.user._id)) {
+      throw new ApiError(403, "You can only move contacts to companies assigned to you.");
+    }
+  }
+  const contact = await Contact.findByIdAndUpdate(req.params.id, updates, {
     new: true,
     runValidators: true
   }).populate("companyId", "companyName industry");
