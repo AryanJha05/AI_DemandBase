@@ -4,7 +4,8 @@ Full-stack MERN application built from `PROJECT DOCUMENTATION.docx.pdf` (inspire
 
 ## Project planning & engineering docs
 - [AGENTS.md](AGENTS.md) — AI coding agent rules and verification checklist for `WEBSITE_2`
-- [Architecture & Implementation Plan](docs/ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md) — system architecture, data relationships, role boundaries, workflows, phased delivery, acceptance criteria, testing strategy and verification risks
+- [Architecture](docs/ARCHITECTURE.md) — system architecture, data relationships, role boundaries and workflows
+- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md) — current baseline, phased delivery, acceptance criteria and verification
 - [Architectural Decisions (ADRs)](docs/decisions.md) — recorded technical decisions, alternatives, and trade-offs
 - [Requirement Traceability Matrix](docs/TRACEABILITY.md) — requirement-to-implementation-to-test mapping
 - [Task Specifications](docs/tasks/) — modular task specs (`task-01` through `task-05`)

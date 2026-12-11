@@ -10,7 +10,7 @@ Act as a senior MERN full-stack engineer maintaining MarketPulse in `WEBSITE_2/`
 - **RBAC Policy:** Public registration (`POST /api/auth/register`) strictly creates `sales_rep` accounts. Elevated roles (`admin`, `sales_manager`, `marketing_manager`) are managed exclusively by `admin` via `/api/users`.
 
 ## Before Modifying Code
-1. Read `docs/ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/DATABASE_DESIGN.md`, and `docs/API_DOCUMENTATION.md`.
+1. Read `docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/DATABASE_DESIGN.md`, and `docs/API_DOCUMENTATION.md`.
 2. Inspect the target controller, service, model, and test files before editing.
 3. Keep changes minimal and scoped to `WEBSITE_2/`. Never modify `WEBSITE_1/` or `PROJECT DOCUMENTATION.docx.pdf`.
 
